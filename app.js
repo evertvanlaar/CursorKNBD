@@ -792,7 +792,7 @@ function rewriteDomPixImagesToSameOrigin(root = document) {
 }
 
 // --- STAP 2: VERSIE-BEHEER (SLECHTS OP 1 PLEK AANPASSEN) ---
-const APP_VERSION = '3.1.149'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
+const APP_VERSION = '3.1.150'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
 let CURRENT_APP_VERSION = APP_VERSION; 
 
 if ('serviceWorker' in navigator) {
@@ -840,7 +840,15 @@ if ('serviceWorker' in navigator) {
         window.setTimeout(tryReload, SW_RELOAD_DELAY_MS);
     };
 
-    navigator.serviceWorker.register(swUrl)
+    // Bestaande registratie hergebruiken: opnieuw register() met een nieuwe ?v= telt voor de browser als
+    // een andere SW → na de update-herlaad nóg een installatie → banner + herlaad 2x. update() vergelijkt
+    // de bytes van het geregistreerde script; dat is genoeg om een deploy te zien.
+    navigator.serviceWorker.getRegistration('/')
+        .then(existing => {
+            const ours = existing && [existing.active, existing.waiting, existing.installing]
+                .some(w => w && new URL(w.scriptURL).pathname === '/service-worker.js');
+            return ours ? existing : navigator.serviceWorker.register(swUrl);
+        })
         .then(reg => {
             console.log(`Service Worker registratie gepusht naar v${APP_VERSION}`);
 
