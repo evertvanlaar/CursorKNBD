@@ -788,13 +788,52 @@ function absolutePhotoUrl(photoField) {
  * Ontbreekt een variant → cardImgError valt terug op het origineel, daarna op nophoto.jpg.
  */
 const CARD_IMG_SIZES = '(min-width: 768px) 50vw, 100vw';
-function cardImgAttrs(url, altText, sizes = CARD_IMG_SIZES) {
+
+/**
+ * Vooraf vastgelegde zwaartepunten (data/photo-focus.json, gemaakt door tools/images/compute-focus.mjs in intern).
+ * Bekende foto's krijgen hun object-position direct → geen verspringen, geen smartcrop-download/rekenwerk.
+ * Onbekende foto's (bv. nieuwe upload) gaan nog via smartcrop in de browser.
+ */
+const PHOTO_FOCUS_URL = '/data/photo-focus.json';
+let photoFocusMap = null;
+let photoFocusPromise = null;
+function loadPhotoFocus() {
+    if (typeof window !== 'undefined' && window.__KALANERA_FOCUS_OFF) return Promise.resolve(null); // meten in intern
+    if (!photoFocusPromise) {
+        photoFocusPromise = fetch(PHOTO_FOCUS_URL)
+            .then((r) => (r.ok ? r.json() : null))
+            .then((j) => { photoFocusMap = (j && j.photos) || null; return photoFocusMap; })
+            .catch(() => null);
+    }
+    return photoFocusPromise;
+}
+loadPhotoFocus();
+/** 0 = mobiel (<768), 1 = tablet (768–991), 2 = desktop (≥992) — zelfde breakpoints als de CSS. */
+function photoFocusBreakpoint() {
+    if (!window.matchMedia) return 0;
+    if (window.matchMedia('(min-width:992px)').matches) return 2;
+    if (window.matchMedia('(min-width:768px)').matches) return 1;
+    return 0;
+}
+function photoFileFromSrc(src) {
+    return String(src || '').split('/').pop().split(/[?#]/)[0];
+}
+/** kind: 'magazine' | 'detail' */
+function precomputedPhotoFocus(src, kind) {
+    const entry = photoFocusMap && photoFocusMap[photoFileFromSrc(src)];
+    const arr = entry && entry[kind];
+    return (arr && arr[photoFocusBreakpoint()]) || null;
+}
+
+function cardImgAttrs(url, altText, sizes = CARD_IMG_SIZES, focusKind = '') {
     const m = /^\/pix\/([^/?#]+)\.(jpe?g|png)$/i.exec(url || '');
     const variants = m && !/^(nophoto|.*qr.*|google-play-badge.*)$/i.test(m[1]);
     const srcset = variants
         ? ` srcset="/pix/w480/${m[1]}.webp 480w, /pix/w960/${m[1]}.webp 960w" sizes="${sizes}"`
         : '';
-    return `src="${url}"${srcset} onerror="cardImgError(this)" alt="${altText}"`;
+    const pos = focusKind ? precomputedPhotoFocus(url, focusKind) : null;
+    const focus = pos ? ` style="object-position:${pos}" data-smartcrop-applied="1"` : '';
+    return `src="${url}"${srcset}${focus} onerror="cardImgError(this)" alt="${altText}"`;
 }
 function cardImgError(img) {
     if (img.hasAttribute('srcset')) {
@@ -817,7 +856,7 @@ function rewriteDomPixImagesToSameOrigin(root = document) {
 }
 
 // --- STAP 2: VERSIE-BEHEER (SLECHTS OP 1 PLEK AANPASSEN) ---
-const APP_VERSION = '3.1.151'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
+const APP_VERSION = '3.1.152'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
 let CURRENT_APP_VERSION = APP_VERSION; 
 
 if ('serviceWorker' in navigator) {
@@ -2272,7 +2311,7 @@ function renderBusinesses(data) {
     <div class="biz-card-mini biz-card-mini--magazine${highlightClass}" id="${bizId}">
         <div class="magazine-preview">
             <a class="magazine-link" href="${detailHref}" onclick="gtag('event', 'click_image', {'biz_name': '${safeBizName}'})">
-                <img ${cardImgAttrs(finalImageUrl, escapeHtml(displayName))}>
+                <img ${cardImgAttrs(finalImageUrl, escapeHtml(displayName), CARD_IMG_SIZES, 'magazine')} loading="lazy" decoding="async">
             </a>
             ${newBadgeHtml}
             ${shareHtml}
@@ -2300,7 +2339,7 @@ grid.innerHTML += `
     <div class="biz-card-mini is-media${highlightClass}" id="${bizId}" style="border-left: 4px solid ${catColor}">
         <div class="mini-preview">
             <a class="media-link" href="business/${bizId}${currentLang === 'el' ? '-el' : ''}.html" onclick="gtag('event', 'click_image', {'biz_name': '${safeBizName}'})">
-                <img ${cardImgAttrs(finalImageUrl, displayName)}>
+                <img ${cardImgAttrs(finalImageUrl, displayName)} loading="lazy" decoding="async">
             </a>
             ${newBadgeHtml}
             <div class="media-overlay">
@@ -2590,6 +2629,7 @@ function initHubWebcam() {
         if (!open) wrap.classList.remove('is-zoomed');
         trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
         panel.hidden = !open;
+        if (open) refreshWebcam(); // mobiel: pas bij openen het eerste beeld laden
     };
 
     trigger.addEventListener('click', (e) => {
@@ -5988,6 +6028,23 @@ function applySmartCropObjectPosition(img) {
     if (!SMART_CROP_ENABLED || !img || img.dataset.smartcropApplied === '1') return Promise.resolve();
     if (shouldSkipSmartCrop(img)) return Promise.resolve();
 
+    // Vooraf vastgelegd zwaartepunt (data/photo-focus.json)? Dan geen smartcrop nodig.
+    const focusKind = img.closest('.magazine-preview') ? 'magazine'
+        : img.classList.contains('biz-detail-card__image') ? 'detail' : '';
+    return loadPhotoFocus().then(() => {
+        const pos = focusKind ? precomputedPhotoFocus(img.getAttribute('src'), focusKind) : null;
+        if (pos) {
+            img.style.objectPosition = pos;
+            img.dataset.smartcropApplied = '1';
+            img.classList.add('is-smartcrop-ready');
+            return;
+        }
+        return runtimeSmartCropObjectPosition(img);
+    });
+}
+
+/** Smartcrop in de browser — alleen nog voor foto's die niet in photo-focus.json staan. */
+function runtimeSmartCropObjectPosition(img) {
     return loadSmartCropLibrary()
         .then(() => loadImageForSmartCropAnalysis(img))
         .then((analysisImg) => {
@@ -6039,6 +6096,15 @@ function drainSmartCropQueue() {
 
 function queueSmartCropForImage(img) {
     if (!SMART_CROP_ENABLED || !img || img.dataset.smartcropApplied === '1' || shouldSkipSmartCrop(img)) {
+        return;
+    }
+    // Lazy foto nog niet geladen: pas in de rij zetten na laden (anders haalt de analyse het 1600px-origineel op
+    // en blokkeert een wachtende foto de rij).
+    if (!img.complete) {
+        if (!img.dataset.smartcropPending) {
+            img.dataset.smartcropPending = '1';
+            img.addEventListener('load', () => queueSmartCropForImage(img), { once: true });
+        }
         return;
     }
     smartCropWaitQueue.push(img);
@@ -7548,16 +7614,28 @@ window.addEventListener('load', () => {
 
 
 
+/**
+ * Webcam (~350 KB per beeld): alleen verversen als het paneel echt zichtbaar is en de app op de voorgrond staat.
+ * Mobiel: paneel is dicht tot de camera-knop → niets laden. Desktop: paneel altijd zichtbaar.
+ */
+function isWebcamVisible(img) {
+    if (document.visibilityState !== 'visible') return false;
+    const panel = document.getElementById('webcam-hub-panel');
+    if (panel && panel.hidden) return false;
+    return img.offsetParent !== null || img.getClientRects().length > 0;
+}
+
 function refreshWebcam() {
     const img = document.getElementById('webcamImage');
     const status = document.getElementById('cam-status');
-    if (!img) return;
-    
+    if (!img || !isWebcamVisible(img)) return;
+
     // Maak een unieke tijdstempel om caching te voorkomen
     const timestamp = new Date().getTime();
-    
+
     // Update de bron van de afbeelding
-    img.src = "https://www.meteology.gr/cam/milina/index.php?t=" + timestamp;
+    const base = img.dataset.webcamSrc || 'https://www.meteology.gr/cam/milina/index.php';
+    img.src = base + '?t=' + timestamp;
     
     // Even een visuele hint dat hij ververst
     if (status) {
@@ -7570,8 +7648,10 @@ function refreshWebcam() {
 if (document.getElementById('webcamImage')) {
     // Ververs elke 10 seconden (10000 milliseconden)
     setInterval(refreshWebcam, 10000);
-    // Start de eerste keer direct bij laden
+    // Start de eerste keer direct bij laden (alleen als zichtbaar, bv. desktop)
     window.addEventListener('load', refreshWebcam);
+    // Terug naar de app → meteen een vers beeld
+    document.addEventListener('visibilitychange', refreshWebcam);
 }
 
 
