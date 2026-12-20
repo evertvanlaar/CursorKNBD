@@ -1,6 +1,6 @@
 // service-worker.js
-const VERSION = '3.1.155'; // Dit sturen we naar de Sheet
-const CACHE_NAME = 'kalanera-cache-v3.1.155'; // Per versie: app.js/style.css?v=…, manifest, iconen
+const VERSION = '3.1.156'; // Dit sturen we naar de Sheet
+const CACHE_NAME = 'kalanera-cache-v3.1.156'; // Per versie: app.js/style.css?v=…, manifest, iconen
 
 // Vaste namen (niet per versie): blijven na een deploy staan, zodat de app offline blijft werken.
 // Network-first houdt ze online actueel. Bij een wijziging van de cache-opbouw: -v1 ophogen.
@@ -234,6 +234,11 @@ async function warmOffline() {
   // Tweede ronde: afbeeldingen die in de pagina's stonden.
   jobs.push(...laterImages);
   await Promise.all(Array.from({ length: WARM_CONCURRENCY }, worker));
+  // style.css laadt zelf nog een Google Fonts-stylesheet (@import, Kalam).
+  try {
+    const css = await fetch(`/style.css?v=${VERSION}`).then((x) => x.text());
+    for (const m of css.matchAll(/@import\s+url\(\s*['"]?(https:\/\/fonts\.googleapis\.com\/[^'")]+)['"]?\s*\)/g)) extCss.add(m[1]);
+  } catch { /* ignore */ }
   if (!(await warmExternal(extCss))) failed++;
   await caches.open(PIX_CACHE).then((c) => trimCache(c, PIX_CACHE_MAX_ENTRIES));
   await caches.open(IMAGE_CACHE).then((c) => trimCache(c, IMAGE_CACHE_MAX_ENTRIES));
@@ -257,6 +262,8 @@ async function warmExternal(cssUrls) {
       const css = await res.clone().text();
       await cache.put(cssUrl, res);
       const fonts = new Set();
+      // Alle woff2-bronnen: ook Google's "/l/font?kit=…" (geen .woff2 in de naam, wel format('woff2')).
+      for (const m of css.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)\s*format\(\s*['"]?woff2/g)) fonts.add(new URL(m[1], cssUrl).href);
       for (const m of css.matchAll(/url\(\s*['"]?([^'")]+\.woff2)['"]?\s*\)/g)) fonts.add(new URL(m[1], cssUrl).href);
       for (const f of fonts) {
         if (await cache.match(f)) continue; // vaste URL: hebben we al
