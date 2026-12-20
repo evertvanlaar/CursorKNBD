@@ -727,7 +727,7 @@ function renderJustAddedStrip() {
         return `
             <a class="just-added-card" href="${detailHref}" onclick="gtag('event', 'click_just_added', {'biz_name': '${safeName}'})">
                 <span class="just-added-card__media">
-                    <img src="${img}" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/pix/nophoto.jpg'">
+                    <img ${cardImgAttrs(img, '', '200px')} loading="lazy" decoding="async">
                     <span class="biz-new-badge" aria-hidden="true">${labelNew}</span>
                 </span>
                 <span class="just-added-card__name">${escapeHtml(displayName)}</span>
@@ -783,6 +783,31 @@ function absolutePhotoUrl(photoField) {
     return sameOriginPixUrl(photoField);
 }
 
+/**
+ * Kaart-foto: kleine WebP-varianten (pix/w480, pix/w960; gemaakt door tools/images in intern) via srcset.
+ * Ontbreekt een variant → cardImgError valt terug op het origineel, daarna op nophoto.jpg.
+ */
+const CARD_IMG_SIZES = '(min-width: 768px) 50vw, 100vw';
+function cardImgAttrs(url, altText, sizes = CARD_IMG_SIZES) {
+    const m = /^\/pix\/([^/?#]+)\.(jpe?g|png)$/i.exec(url || '');
+    const variants = m && !/^(nophoto|.*qr.*|google-play-badge.*)$/i.test(m[1]);
+    const srcset = variants
+        ? ` srcset="/pix/w480/${m[1]}.webp 480w, /pix/w960/${m[1]}.webp 960w" sizes="${sizes}"`
+        : '';
+    return `src="${url}"${srcset} onerror="cardImgError(this)" alt="${altText}"`;
+}
+function cardImgError(img) {
+    if (img.hasAttribute('srcset')) {
+        // Variant ontbreekt of faalt: srcset weg → browser laadt src (origineel) opnieuw.
+        img.removeAttribute('srcset');
+        img.removeAttribute('sizes');
+        return;
+    }
+    img.onerror = null;
+    if (!(img.getAttribute('src') || '').includes('nophoto')) img.src = '/pix/nophoto.jpg';
+}
+window.cardImgError = cardImgError;
+
 /** Static business HTML may still ship https://www.kalanera.gr/pix/… — rewrite before Smart Crop / display. */
 function rewriteDomPixImagesToSameOrigin(root = document) {
     root.querySelectorAll('img[src*="kalanera.gr/pix/"]').forEach((img) => {
@@ -792,7 +817,7 @@ function rewriteDomPixImagesToSameOrigin(root = document) {
 }
 
 // --- STAP 2: VERSIE-BEHEER (SLECHTS OP 1 PLEK AANPASSEN) ---
-const APP_VERSION = '3.1.150'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
+const APP_VERSION = '3.1.151'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
 let CURRENT_APP_VERSION = APP_VERSION; 
 
 if ('serviceWorker' in navigator) {
@@ -2247,7 +2272,7 @@ function renderBusinesses(data) {
     <div class="biz-card-mini biz-card-mini--magazine${highlightClass}" id="${bizId}">
         <div class="magazine-preview">
             <a class="magazine-link" href="${detailHref}" onclick="gtag('event', 'click_image', {'biz_name': '${safeBizName}'})">
-                <img src="${finalImageUrl}" onerror="this.onerror=null;this.src='/pix/nophoto.jpg'" alt="${escapeHtml(displayName)}">
+                <img ${cardImgAttrs(finalImageUrl, escapeHtml(displayName))}>
             </a>
             ${newBadgeHtml}
             ${shareHtml}
@@ -2275,7 +2300,7 @@ grid.innerHTML += `
     <div class="biz-card-mini is-media${highlightClass}" id="${bizId}" style="border-left: 4px solid ${catColor}">
         <div class="mini-preview">
             <a class="media-link" href="business/${bizId}${currentLang === 'el' ? '-el' : ''}.html" onclick="gtag('event', 'click_image', {'biz_name': '${safeBizName}'})">
-                <img src="${finalImageUrl}" onerror="this.onerror=null;this.src='/pix/nophoto.jpg'" alt="${displayName}">
+                <img ${cardImgAttrs(finalImageUrl, displayName)}>
             </a>
             ${newBadgeHtml}
             <div class="media-overlay">
