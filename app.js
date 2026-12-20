@@ -856,7 +856,7 @@ function rewriteDomPixImagesToSameOrigin(root = document) {
 }
 
 // --- STAP 2: VERSIE-BEHEER (SLECHTS OP 1 PLEK AANPASSEN) ---
-const APP_VERSION = '3.1.153'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
+const APP_VERSION = '3.1.154'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
 let CURRENT_APP_VERSION = APP_VERSION; 
 
 if ('serviceWorker' in navigator) {
@@ -940,9 +940,30 @@ if ('serviceWorker' in navigator) {
         if (swHadController) swScheduleReload();
     });
 
+    // Offline-voorraad: na het laden (niet tijdens) de SW alle pagina's EN+EL, data en kaartfoto's laten ophalen.
+    // De SW onthoudt per versie of dat gelukt is; bij een volgende versie alleen verversen (meestal 304).
+    const SW_WARM_DELAY_MS = 4000;
+    const swRequestWarm = () => {
+        if (!navigator.onLine) return;
+        navigator.serviceWorker.ready.then(reg => {
+            if (!reg.active) return;
+            const mc = new MessageChannel();
+            mc.port1.onmessage = (e) => {
+                if (e.data && e.data.status && e.data.status !== 'done') {
+                    console.info('[Kalanera] Offline-voorraad:', e.data.status, e.data.version);
+                }
+            };
+            reg.active.postMessage({ type: 'WARM_OFFLINE' }, [mc.port2]);
+        }).catch(() => {});
+    };
+    const swScheduleWarm = () => window.setTimeout(swRequestWarm, SW_WARM_DELAY_MS);
+    if (document.readyState === 'complete') swScheduleWarm();
+    else window.addEventListener('load', swScheduleWarm, { once: true });
+    window.addEventListener('online', swScheduleWarm);
+
     navigator.serviceWorker.ready.then(reg => {
         if (!navigator.serviceWorker.controller) return;
-        
+
         const mc = new MessageChannel();
         mc.port1.onmessage = (e) => {
             if (e.data && e.data.version) {
@@ -5704,18 +5725,8 @@ async function initBusSchedule() {
             return;
         }
 
-        if (!navigator.onLine) {
-            // Offline: show cache if possible, else error.
-            if (!renderFromCacheIfAny()) {
-                if (isCombinedBusPage) {
-                    if (nextContainer) busRenderError(nextContainer, retryBtn);
-                    if (fullContainer) busRenderError(fullContainer, retryBtn);
-                } else {
-                    busRenderError(container, retryBtn);
-                }
-            }
-            return;
-        }
+        // Offline ook gewoon ophalen: de statische data/bus-schedule.json komt dan uit de service worker
+        // (offline-voorraad, 3.1.154). Lukt dat niet, dan hieronder de eigen kopie (localStorage) of de foutmelding.
 
         if (isCombinedBusPage) {
             if (nextContainer) busRenderSkeleton(nextContainer);
