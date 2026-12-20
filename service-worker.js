@@ -46,6 +46,8 @@ const WARM_DATA = [
   '/locales/bus-strings.json'
 ];
 const WARM_SCRIPTS = [`/events-page.js?v=${VERSION}`, `/flights-page.js?v=${VERSION}`];
+// Afbeeldingen uit style.css (hero, achtergrond). Eigen <img> op de pagina's worden er tijdens het ophalen bij gezocht.
+const WARM_IMAGES = ['/villageoverview.jpg', '/pix/bg.webp', '/logo.png', '/favicon.png'];
 const WARM_MARKER = '/__offline-warm';   // in PAGES_CACHE: welke versie is al volledig opgehaald
 const WARM_CONCURRENCY = 3;
 
@@ -126,10 +128,16 @@ function staleWhileRevalidate(event, cacheName, maxEntries, asCors) {
   );
 }
 
-/** /pix/naam.jpg offline niet gezien? Dan de kaart-variant (w960/w480 .webp), anders de placeholder. */
+/**
+ * Foto offline niet in deze maat bewaard? Dan een andere maat van dezelfde foto: kaart-varianten
+ * (w960/w480 .webp) of het origineel; anders de placeholder. Geldt voor /pix/naam.jpg én /pix/w960/naam.webp:
+ * welke maat de browser kiest (srcset) hangt af van scherm en pixeldichtheid.
+ */
 function pixFallback(pathname, isImage) {
-  const m = pathname.match(/^\/pix\/([^/]+)\.(jpe?g|png|webp)$/i);
-  const keys = m ? [`/pix/w960/${m[1]}.webp`, `/pix/w480/${m[1]}.webp`] : [];
+  const m = pathname.match(/^\/pix\/(?:w\d+\/)?([^/]+)\.(jpe?g|png|webp)$/i);
+  const keys = m
+    ? [`/pix/w960/${m[1]}.webp`, `/pix/w480/${m[1]}.webp`, `/pix/${m[1]}.jpg`, `/pix/${m[1]}.jpeg`, `/pix/${m[1]}.png`, `/pix/${m[1]}.webp`]
+    : [];
   if (isImage) keys.push('/pix/nophoto.jpg');
   return matchFirst([PIX_CACHE], keys);
 }
@@ -140,6 +148,11 @@ function pageKey(url) {
 }
 
 // ---------------------------------------------------------------- offline-voorraad
+
+/** Ophaal-opdracht voor een eigen afbeelding: /pix/ in PIX_CACHE, de rest in IMAGE_CACHE (op pad). */
+function imageJob(pathname) {
+  return { url: pathname, cache: pathname.startsWith('/pix/') ? PIX_CACHE : IMAGE_CACHE, optional: true };
+}
 
 let warming = null;
 
@@ -160,6 +173,7 @@ async function warmOffline() {
   for (const u of urls) jobs.push({ url: u, cache: PAGES_CACHE });
   for (const u of WARM_DATA) jobs.push({ url: u, cache: PAGES_CACHE });
   for (const u of WARM_SCRIPTS) jobs.push({ url: u, cache: CACHE_NAME });
+  for (const u of WARM_IMAGES) jobs.push(imageJob(u));
 
   // Kaartfoto's (klein, ~30 KB) van alle bedrijven: offline valt /pix/x.jpg hierop terug.
   try {
@@ -179,6 +193,8 @@ async function warmOffline() {
   } catch { /* ignore */ }
 
   const extCss = new Set();   // stylesheets van Google Fonts / Font Awesome die de pagina's gebruiken
+  const seenImages = new Set(jobs.map((j) => j.url));
+  const laterImages = [];     // gevonden in de HTML; na de pagina's ophalen
   let failed = 0;
   let i = 0;
   async function worker() {
@@ -188,13 +204,21 @@ async function warmOffline() {
         // no-cache: revalideren (304 is goedkoop als de browser hem al heeft).
         const res = await fetch(job.url, { cache: 'no-cache', credentials: 'same-origin' });
         if (res.ok) {
-          const key = job.cache === PAGES_CACHE || job.cache === PIX_CACHE ? new URL(job.url, self.location.origin).pathname : job.url;
+          const key = job.cache === CACHE_NAME ? job.url : new URL(job.url, self.location.origin).pathname;
           // Na een redirect opnieuw verpakken: een "redirected" antwoord mag niet voor een navigatie dienen.
           const body = res.redirected
             ? new Response(await res.blob(), { status: res.status, statusText: res.statusText, headers: res.headers })
             : res;
           if (/\.html$/.test(key) || key === '/') {
             const html = await body.clone().text();
+            // Eigen afbeeldingen op de pagina (logo, vlaggen, badges, bedrijfsfoto): ook bewaren.
+            for (const m of html.matchAll(/<img\b[^>]*?\ssrc="([^"]+)"/g)) {
+              let u;
+              try { u = new URL(m[1].replace(/&amp;/g, '&'), self.location.origin + key); } catch { continue; }
+              if (u.origin !== self.location.origin || u.pathname.startsWith('/photogallery/full/')) continue;
+              if (!/\.(jpe?g|png|gif|webp|svg|avif)$/i.test(u.pathname)) continue;
+              if (!seenImages.has(u.pathname)) { seenImages.add(u.pathname); laterImages.push(imageJob(u.pathname)); }
+            }
             for (const m of html.matchAll(/href="(https:\/\/(?:fonts\.googleapis\.com|cdnjs\.cloudflare\.com)\/[^"]+)"/g)) {
               extCss.add(m[1].replace(/&amp;/g, '&'));
             }
@@ -206,6 +230,9 @@ async function warmOffline() {
       }
     }
   }
+  await Promise.all(Array.from({ length: WARM_CONCURRENCY }, worker));
+  // Tweede ronde: afbeeldingen die in de pagina's stonden.
+  jobs.push(...laterImages);
   await Promise.all(Array.from({ length: WARM_CONCURRENCY }, worker));
   if (!(await warmExternal(extCss))) failed++;
   await caches.open(PIX_CACHE).then((c) => trimCache(c, PIX_CACHE_MAX_ENTRIES));
