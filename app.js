@@ -792,18 +792,81 @@ function rewriteDomPixImagesToSameOrigin(root = document) {
 }
 
 // --- STAP 2: VERSIE-BEHEER (SLECHTS OP 1 PLEK AANPASSEN) ---
-const APP_VERSION = '3.1.146'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
+const APP_VERSION = '3.1.147'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
 let CURRENT_APP_VERSION = APP_VERSION; 
 
 if ('serviceWorker' in navigator) {
     // We plakken de variabele automatisch achter de URL
     const swUrl = `/service-worker.js?v=${APP_VERSION}`;
 
+    // --- Auto-update: open app pikt een nieuwe deploy op en herlaadt (SW doet al skipWaiting + clients.claim) ---
+    const SW_CHECK_MS = 60000;
+    const SW_RELOAD_DELAY_MS = 900;
+    const SW_EDIT_RETRY_MS = 1500;
+    // Eerste installatie heeft nog geen controller: dan niet herladen.
+    const swHadController = Boolean(navigator.serviceWorker.controller);
+    let swReloadStarted = false;
+
+    /** Niet herladen terwijl de gebruiker in een veld typt of kiest. */
+    const swIsEditing = () => {
+        const el = document.activeElement;
+        if (!el) return false;
+        const tag = el.tagName;
+        return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
+    };
+
+    const swShowUpdateBanner = () => {
+        if (!document.body || document.querySelector('.pwa-update-banner')) return;
+        const isEl = (document.documentElement.lang || '').toLowerCase().startsWith('el');
+        const banner = document.createElement('div');
+        banner.className = 'pwa-update-banner';
+        banner.setAttribute('role', 'status');
+        banner.setAttribute('aria-live', 'polite');
+        banner.textContent = isEl ? 'Νέα έκδοση — επαναφόρτωση' : 'New version — reloading';
+        document.body.prepend(banner);
+    };
+
+    const swScheduleReload = () => {
+        swShowUpdateBanner();
+        if (swReloadStarted) return;
+        swReloadStarted = true;
+        const tryReload = () => {
+            if (swIsEditing() && document.visibilityState === 'visible') {
+                window.setTimeout(tryReload, SW_EDIT_RETRY_MS);
+                return;
+            }
+            window.location.reload();
+        };
+        window.setTimeout(tryReload, SW_RELOAD_DELAY_MS);
+    };
+
     navigator.serviceWorker.register(swUrl)
         .then(reg => {
             console.log(`Service Worker registratie gepusht naar v${APP_VERSION}`);
-            reg.update(); 
-        });
+
+            reg.addEventListener('updatefound', () => {
+                const installing = reg.installing;
+                if (!installing) return;
+                installing.addEventListener('statechange', () => {
+                    // Update terwijl deze pagina al door een SW werd bediend → nieuwe versie
+                    if (installing.state === 'installed' && navigator.serviceWorker.controller) {
+                        swScheduleReload();
+                    }
+                });
+            });
+
+            const check = () => { reg.update().catch(() => {}); };
+            check();
+            window.setInterval(check, SW_CHECK_MS);
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') check();
+            });
+        })
+        .catch(() => { /* insecure origin (LAN HTTP) of geblokkeerd */ });
+
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (swHadController) swScheduleReload();
+    });
 
     navigator.serviceWorker.ready.then(reg => {
         if (!navigator.serviceWorker.controller) return;

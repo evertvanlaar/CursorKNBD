@@ -1,4 +1,4 @@
-/* version 3.1.146 */
+/* version 3.1.147 */
 @import url('https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap');
 @keyframes slideDown{from{transform: translateY(-100%)}to{transform: translateY(0)}}
 
@@ -4464,3 +4464,6 @@ body.bus-page-poc .bus-timeline__item--next::before{
 @media (min-width:768px){
   body.bus-page-poc .bus-page-footnote{max-width:min(100% - 2rem,42rem)}
 }
+/* PWA auto-update: melding bovenaan vlak voor automatisch herladen (app.js) */
+.pwa-update-banner{position:fixed;top:0;left:0;right:0;z-index:10002;padding:calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;background:var(--primary-olive-dark);color:var(--card-bg);font-family:inherit;font-size:14px;font-weight:700;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.15);animation:slideDown .25s ease-out}
+@media (prefers-reduced-motion:reduce){.pwa-update-banner{animation:none}}
