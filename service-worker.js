@@ -1,7 +1,27 @@
 // service-worker.js
-const VERSION = '3.1.148'; // Dit sturen we naar de Sheet
-const CACHE_NAME = 'kalanera-cache-v3.1.148'; // Dit dwingt de code-update af
-const IMAGE_CACHE = 'kalanera-images-v3.1.148'; // Afbeeldingen apart cachen voor snelheid
+const VERSION = '3.1.149'; // Dit sturen we naar de Sheet
+const CACHE_NAME = 'kalanera-cache-v3.1.149'; // Dit dwingt de code-update af
+const IMAGE_CACHE = 'kalanera-images-v3.1.149'; // Afbeeldingen apart cachen voor snelheid
+// Foto's onder /pix/: vaste naam (niet per versie), zodat bekeken foto's na een deploy offline blijven werken.
+// Network-first houdt ze online actueel. Bij een wijziging van de cache-opbouw: -v1 ophogen.
+const PIX_CACHE = 'kalanera-pix-v1';
+const PIX_CACHE_MAX_ENTRIES = 300;
+// Klein en overal nodig: bij installatie alvast ophalen (best effort, mag de installatie niet breken).
+const PIX_PRECACHE = [
+  '/pix/nophoto.jpg',
+  '/pix/flags/gr.svg',
+  '/pix/flags/gb.svg',
+  '/pix/google-play-badge-en.png',
+  '/pix/google-play-badge-el.png'
+];
+
+/** Houd een cache onder maxEntries: oudste (eerst toegevoegde) items eerst weg. */
+function trimCache(cache, maxEntries) {
+  return cache.keys().then((keys) => {
+    if (keys.length <= maxEntries) return;
+    return Promise.all(keys.slice(0, keys.length - maxEntries).map((k) => cache.delete(k)));
+  });
+}
 
 // VOEG DIT TOE: Luister naar vragen van de app
 self.addEventListener('message', (event) => {
@@ -21,7 +41,12 @@ const STATIC_ASSETS = [
 // Single install handler: precache + immediate activation.
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(STATIC_ASSETS))
+    Promise.all([
+      caches.open(CACHE_NAME).then(cache => cache.addAll(STATIC_ASSETS)),
+      caches.open(PIX_CACHE).then(cache =>
+        Promise.all(PIX_PRECACHE.map(u => cache.add(u).catch(() => {})))
+      )
+    ])
   );
   self.skipWaiting();
 });
@@ -31,7 +56,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then(keys => {
       return Promise.all(
-        keys.filter(key => key !== CACHE_NAME && key !== IMAGE_CACHE)
+        keys.filter(key => key !== CACHE_NAME && key !== IMAGE_CACHE && key !== PIX_CACHE)
             .map(key => caches.delete(key))
       );
     }).then(() => self.clients.claim())
@@ -44,8 +69,34 @@ self.addEventListener('fetch', event => {
   // Alleen exact dezelfde origin (niet apex vs www: includes('kalanera.gr') matcht ook www.kalanera.gr).
   if (url.origin !== self.location.origin) return;
 
-  // Businessfoto's: niet via SW (mobiel/PWA: parallelle /pix/-loads anders deels geblokkeerd of time-out).
-  if (url.pathname.startsWith('/pix/')) return;
+  // Businessfoto's (/pix/): network-first, offline uit PIX_CACHE.
+  // Voorheen niet via de SW (parallelle loads liepen vast op mobiel bij foto's van 3–5 MB, met arrayBuffer-kopie).
+  // Nu: foto's ≤ ~0,5 MB (3.1.148) en een streamende clone() i.p.v. arrayBuffer.
+  if (url.pathname.startsWith('/pix/')) {
+    if (event.request.method !== 'GET') return;
+    event.respondWith(
+      fetch(event.request)
+        .then((networkResponse) => {
+          if (networkResponse.ok && networkResponse.type === 'basic') {
+            const copy = networkResponse.clone(); // meteen clonen, vóór de pagina de body leest
+            event.waitUntil(
+              caches.open(PIX_CACHE)
+                .then((cache) => cache.put(url.pathname, copy).then(() => trimCache(cache, PIX_CACHE_MAX_ENTRIES)))
+                .catch(() => {})
+            );
+          }
+          return networkResponse;
+        })
+        .catch(() =>
+          caches.open(PIX_CACHE).then((cache) =>
+            cache.match(url.pathname)
+              .then((hit) => hit || (event.request.destination === 'image' ? cache.match('/pix/nophoto.jpg') : undefined))
+              .then((hit) => hit || Response.error())
+          )
+        )
+    );
+    return;
+  }
 
   // Manifest: network-first zodat background_color / icons altijd actueel zijn (geen witte splash uit oude cache)
   if (url.pathname === '/manifest.json') {
