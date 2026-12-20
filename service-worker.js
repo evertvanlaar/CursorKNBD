@@ -1,7 +1,7 @@
 // service-worker.js
-const VERSION = '3.1.152'; // Dit sturen we naar de Sheet
-const CACHE_NAME = 'kalanera-cache-v3.1.152'; // Dit dwingt de code-update af
-const IMAGE_CACHE = 'kalanera-images-v3.1.152'; // Afbeeldingen apart cachen voor snelheid
+const VERSION = '3.1.153'; // Dit sturen we naar de Sheet
+const CACHE_NAME = 'kalanera-cache-v3.1.153'; // Dit dwingt de code-update af
+const IMAGE_CACHE = 'kalanera-images-v3.1.153'; // Afbeeldingen apart cachen voor snelheid
 // Foto's onder /pix/: vaste naam (niet per versie), zodat bekeken foto's na een deploy offline blijven werken.
 // Network-first houdt ze online actueel. Bij een wijziging van de cache-opbouw: -v1 ophogen.
 const PIX_CACHE = 'kalanera-pix-v1';

@@ -856,7 +856,7 @@ function rewriteDomPixImagesToSameOrigin(root = document) {
 }
 
 // --- STAP 2: VERSIE-BEHEER (SLECHTS OP 1 PLEK AANPASSEN) ---
-const APP_VERSION = '3.1.152'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
+const APP_VERSION = '3.1.153'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
 let CURRENT_APP_VERSION = APP_VERSION; 
 
 if ('serviceWorker' in navigator) {
@@ -6028,6 +6028,12 @@ function applySmartCropObjectPosition(img) {
     if (!SMART_CROP_ENABLED || !img || img.dataset.smartcropApplied === '1') return Promise.resolve();
     if (shouldSkipSmartCrop(img)) return Promise.resolve();
 
+    // Bedrijfspagina met zwaartepunt al in de HTML (--focus-m/t/d, CSS kiest per breedte)? Niets te doen.
+    if (!window.__KALANERA_FOCUS_OFF && img.style.getPropertyValue('--focus-m')) {
+        img.dataset.smartcropApplied = '1';
+        img.classList.add('is-smartcrop-ready');
+        return Promise.resolve();
+    }
     // Vooraf vastgelegd zwaartepunt (data/photo-focus.json)? Dan geen smartcrop nodig.
     const focusKind = img.closest('.magazine-preview') ? 'magazine'
         : img.classList.contains('biz-detail-card__image') ? 'detail' : '';
