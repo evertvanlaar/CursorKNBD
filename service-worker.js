@@ -1,19 +1,24 @@
 // service-worker.js
-const VERSION = '3.1.159'; // Dit sturen we naar de Sheet
-const CACHE_NAME = 'kalanera-cache-v3.1.159'; // Per versie: app.js/style.css?v=…, manifest, iconen
+const VERSION = '3.1.160'; // Dit sturen we naar de Sheet
+const CACHE_NAME = 'kalanera-cache-v3.1.160'; // Per versie: app.js/style.css?v=…, manifest, iconen
 
 // Vaste namen (niet per versie): blijven na een deploy staan, zodat de app offline blijft werken.
 // Network-first houdt ze online actueel. Bij een wijziging van de cache-opbouw: -v1 ophogen.
 const PAGES_CACHE = 'kalanera-pages-v1';   // HTML (EN + EL, ook business/*), data/*.json, locales/*
 const PIX_CACHE = 'kalanera-pix-v1';       // /pix/ (bedrijfsfoto's + kaart-varianten)
 const IMAGE_CACHE = 'kalanera-images-v1';  // overige eigen afbeeldingen (galerij, hero, logo's)
-const EXT_CACHE = 'kalanera-ext-v1';       // Google Fonts + Font Awesome (cdnjs): vaste, versiegebonden URL's
+const EXT_CACHE = 'kalanera-ext-v1';       // eigen lettertypen /fonts/ (naam uit de tijd van Google Fonts/cdnjs)
 const KEEP_CACHES = [CACHE_NAME, PAGES_CACHE, PIX_CACHE, IMAGE_CACHE, EXT_CACHE];
 
 const PIX_CACHE_MAX_ENTRIES = 600;   // originelen + kaart-varianten (w480/w960)
 const IMAGE_CACHE_MAX_ENTRIES = 300;
 const EXT_CACHE_MAX_ENTRIES = 60;
-const EXT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudflare.com'];
+// Haperend bereik (stap 6c): na zoveel ms de bewaarde pagina/gegevens tonen; het netwerk werkt de kopie op de achtergrond bij.
+const NET_TIMEOUT_MS = 3000;
+// Is de grens net verstreken, dan de volgende verzoeken (gegevens van dezelfde pagina) niet opnieuw laten wachten:
+// zolang het netwerk hapert meteen de bewaarde kopie, verversen op de achtergrond.
+const SLOW_NET_HOLD_MS = 30000;
+let slowNetUntil = 0;
 
 // Bij installatie (moet lukken): de basis die elke pagina nodig heeft, voor deze versie.
 const STATIC_ASSETS = [
@@ -85,46 +90,75 @@ async function matchFirst(cacheNames, keys, options) {
 
 /**
  * Network-first: online altijd vers (en kopie in de cache), offline uit de cache.
+ * Met o.timeout (haperend bereik): is er na zoveel ms nog geen antwoord en wel een bewaarde kopie, dan die;
+ * het netwerk loopt door en werkt de kopie bij voor de volgende keer. Zonder kopie wachten we gewoon op het netwerk.
  * @param {FetchEvent} event
- * @param {object} o  cacheName, key (opslagsleutel), fallback (async () => Response|undefined), maxEntries, okTypes
+ * @param {object} o  cacheName, key (opslagsleutel), fallback (async () => Response|undefined), maxEntries, okTypes, timeout
  */
 function networkFirst(event, o) {
   const key = o.key || event.request;
+  const network = fetch(event.request).then((res) => {
+    if (res.ok && (!o.okTypes || o.okTypes.includes(res.type))) store(event, o.cacheName, key, res, o.maxEntries);
+    return res;
+  });
+  event.waitUntil(network.then(() => {}, () => {})); // netwerk mag afmaken, ook als de kopie al getoond is
+  const fromCache = () => caches.open(o.cacheName).then((c) => c.match(key));
+  const fallback = async () => (await fromCache()) || (o.fallback && (await o.fallback())) || Response.error();
+  if (!o.timeout) {
+    event.respondWith(network.catch(fallback));
+    return;
+  }
+  event.respondWith(new Promise((resolve) => {
+    let done = false;
+    const finish = (res) => { if (!done) { done = true; resolve(res); } };
+    const started = Date.now();
+    const wait = Date.now() < slowNetUntil ? 0 : o.timeout;
+    const timer = setTimeout(() => {
+      fromCache().then((hit) => { if (hit) { slowNetUntil = Date.now() + SLOW_NET_HOLD_MS; finish(hit); } });
+    }, wait);
+    network.then(
+      (res) => { clearTimeout(timer); if (Date.now() - started < o.timeout) slowNetUntil = 0; finish(res); },
+      async () => { clearTimeout(timer); finish(await fallback()); }
+    );
+  }));
+}
+
+/**
+ * Cache-first voor bestanden met ?v= (onveranderlijk: een nieuwe versie heeft een nieuwe naam).
+ * Niet in de cache: van het netwerk en bewaren. Offline en niet bewaard: een andere versie van hetzelfde bestand
+ * (een offline bewaarde pagina kan nog naar een vorige ?v= verwijzen).
+ */
+function cacheFirstVersioned(event) {
+  const req = event.request;
   event.respondWith(
-    fetch(event.request)
+    caches.open(CACHE_NAME).then((cache) => cache.match(req)).then((hit) => hit || fetch(req)
       .then((res) => {
-        if (res.ok && (!o.okTypes || o.okTypes.includes(res.type))) store(event, o.cacheName, key, res, o.maxEntries);
+        if (res.ok && res.type === 'basic') store(event, CACHE_NAME, req, res);
         return res;
       })
-      .catch(async () => {
-        const hit = await caches.open(o.cacheName).then((c) => c.match(key));
-        return hit || (o.fallback && (await o.fallback())) || Response.error();
-      })
+      .catch(() => matchFirst([CACHE_NAME], [req], { ignoreSearch: true }).then((old) => old || Response.error())))
   );
 }
 
 /**
- * Cache-first met verversen op de achtergrond (voor URL's die (bijna) nooit wijzigen).
- * asCors: een no-cors-verzoek (<link> zonder crossorigin) als CORS ophalen — de externe hosts staan dat toe,
- * en een gewoon antwoord kost in de cache veel minder opslagruimte dan een "opaque" antwoord.
+ * Bewaarde kopie direct tonen en op de achtergrond verversen (foto's: veranderen zelden; een vervangen foto
+ * is bij het volgende bezoek zichtbaar). Niet bewaard: van het netwerk; lukt dat niet: o.fallback.
+ * @param {object} o  cacheName, key, maxEntries, okTypes, fallback
  */
-function staleWhileRevalidate(event, cacheName, maxEntries, asCors) {
-  const req = event.request;
-  const netReq = asCors && req.mode === 'no-cors' ? new Request(req.url, { mode: 'cors', credentials: 'omit' }) : req;
+function cacheThenRefresh(event, o) {
+  const key = o.key || event.request;
   event.respondWith(
-    caches.open(cacheName).then((cache) =>
-      cache.match(req.url).then((hit) => {
-        const update = fetch(netReq).then((res) => {
-          if (res.ok) store(event, cacheName, req.url, res, maxEntries);
-          return res;
-        });
-        if (hit) {
-          event.waitUntil(update.catch(() => {}));
-          return hit;
-        }
-        return update.catch(() => Response.error());
-      })
-    )
+    caches.open(o.cacheName).then((cache) => cache.match(key)).then((hit) => {
+      const update = fetch(event.request).then((res) => {
+        if (res.ok && (!o.okTypes || o.okTypes.includes(res.type))) store(event, o.cacheName, key, res, o.maxEntries);
+        return res;
+      });
+      if (hit) {
+        event.waitUntil(update.catch(() => {}));
+        return hit;
+      }
+      return update.catch(async () => (o.fallback && (await o.fallback())) || Response.error());
+    })
   );
 }
 
@@ -192,7 +226,6 @@ async function warmOffline() {
     }
   } catch { /* ignore */ }
 
-  const extCss = new Set();   // stylesheets van Google Fonts / Font Awesome die de pagina's gebruiken
   const seenImages = new Set(jobs.map((j) => j.url));
   const laterImages = [];     // gevonden in de HTML; na de pagina's ophalen
   let failed = 0;
@@ -227,9 +260,6 @@ async function warmOffline() {
               const rel = u.pathname + u.search;
               if (!seenImages.has(rel)) { seenImages.add(rel); laterImages.push({ url: rel, cache: CACHE_NAME, optional: true }); }
             }
-            for (const m of html.matchAll(/href="(https:\/\/(?:fonts\.googleapis\.com|cdnjs\.cloudflare\.com)\/[^"]+)"/g)) {
-              extCss.add(m[1].replace(/&amp;/g, '&'));
-            }
           }
           await caches.open(job.cache).then((c) => c.put(key, body));
         } else if (!job.optional) failed++;
@@ -242,52 +272,21 @@ async function warmOffline() {
   // Tweede ronde: afbeeldingen die in de pagina's stonden.
   jobs.push(...laterImages);
   await Promise.all(Array.from({ length: WARM_CONCURRENCY }, worker));
-  // Lettertypen uit style.css: eigen /fonts/*.woff2 (sinds 3.1.157) en eventueel nog een Google Fonts-@import.
+  // Lettertypen uit style.css: eigen /fonts/*.woff2 (sinds 3.1.157).
   try {
     const css = await fetch(`/style.css?v=${VERSION}`).then((x) => x.text());
-    for (const m of css.matchAll(/@import\s+url\(\s*['"]?(https:\/\/fonts\.googleapis\.com\/[^'")]+)['"]?\s*\)/g)) extCss.add(m[1]);
     const ext = await caches.open(EXT_CACHE);
     for (const font of new Set([...css.matchAll(/url\(\s*['"]?(\/fonts\/[^'")]+\.woff2)['"]?\s*\)/g)].map((m) => m[1]))) {
       const res = await fetch(font, { cache: 'no-cache' }).catch(() => null);
       if (res && res.ok) await ext.put(font, res); else failed++;
     }
   } catch { failed++; }
-  if (!(await warmExternal(extCss))) failed++;
   await caches.open(PIX_CACHE).then((c) => trimCache(c, PIX_CACHE_MAX_ENTRIES));
   await caches.open(IMAGE_CACHE).then((c) => trimCache(c, IMAGE_CACHE_MAX_ENTRIES));
 
   // Alleen als alles gelukt is markeren; anders bij het volgende bezoek opnieuw (wat er al is, blijft).
   if (failed === 0) await pages.put(WARM_MARKER, new Response(VERSION));
   return failed === 0 ? 'ok' : `failed:${failed}`;
-}
-
-/**
- * Fonts + Font Awesome voor offline: de stylesheets én de woff2-bestanden die erin staan.
- * Beide hosts sturen CORS-headers, dus gewone (niet-opaque) antwoorden. true = gelukt.
- */
-async function warmExternal(cssUrls) {
-  const cache = await caches.open(EXT_CACHE);
-  let ok = true;
-  for (const cssUrl of cssUrls) {
-    try {
-      const res = await fetch(cssUrl, { mode: 'cors', credentials: 'omit' });
-      if (!res.ok) { ok = false; continue; }
-      const css = await res.clone().text();
-      await cache.put(cssUrl, res);
-      const fonts = new Set();
-      // Alle woff2-bronnen: ook Google's "/l/font?kit=…" (geen .woff2 in de naam, wel format('woff2')).
-      for (const m of css.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)\s*format\(\s*['"]?woff2/g)) fonts.add(new URL(m[1], cssUrl).href);
-      for (const m of css.matchAll(/url\(\s*['"]?([^'")]+\.woff2)['"]?\s*\)/g)) fonts.add(new URL(m[1], cssUrl).href);
-      for (const f of fonts) {
-        if (await cache.match(f)) continue; // vaste URL: hebben we al
-        const fr = await fetch(f, { mode: 'cors', credentials: 'omit' }).catch(() => null);
-        if (fr && fr.ok) await cache.put(f, fr);
-      }
-    } catch {
-      ok = false;
-    }
-  }
-  return ok;
 }
 
 // ---------------------------------------------------------------- lifecycle
@@ -319,6 +318,8 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => !KEEP_CACHES.includes(k)).map((k) => caches.delete(k))))
+      // Sinds 3.1.157 eigen lettertypen: oude Google Fonts-/cdnjs-bestanden uit de lettertype-cache halen.
+      .then(() => caches.open(EXT_CACHE)).then((c) => c.keys().then((reqs) => Promise.all(reqs.filter((r) => new URL(r.url).origin !== self.location.origin).map((r) => c.delete(r)))))
       .then(() => self.clients.claim())
   );
 });
@@ -330,20 +331,15 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // Fonts + Font Awesome: vaste URL's, dus uit de cache (ook offline iconen en letters).
-  if (EXT_HOSTS.includes(url.hostname)) {
-    staleWhileRevalidate(event, EXT_CACHE, EXT_CACHE_MAX_ENTRIES, true);
-    return;
-  }
-  // Overige externe adressen (n8n, weer, webcam, analytics…): niet via de SW.
+  // Externe adressen (n8n, weer, webcam, analytics…): niet via de SW. Lettertypen en iconen staan sinds 3.1.157 op de eigen site.
   if (url.origin !== self.location.origin) return;
 
   const path = url.pathname;
   const isImage = req.destination === 'image';
 
-  // Bedrijfsfoto's: network-first, offline uit PIX_CACHE (op pad, zonder query).
+  // Bedrijfsfoto's: bewaarde kopie direct, verversen op de achtergrond; offline een andere maat (op pad, zonder query).
   if (path.startsWith('/pix/')) {
-    networkFirst(event, {
+    cacheThenRefresh(event, {
       cacheName: PIX_CACHE,
       key: path,
       maxEntries: PIX_CACHE_MAX_ENTRIES,
@@ -359,12 +355,14 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // HTML: network-first (nieuwe app.js?v= na deploy), offline de bewaarde pagina, anders offline.html.
+  // HTML: network-first (nieuwe app.js?v= na deploy); haperend bereik: na NET_TIMEOUT_MS de bewaarde pagina;
+  // offline de bewaarde pagina, anders offline.html.
   if (req.mode === 'navigate' || req.destination === 'document') {
     const key = pageKey(url);
     networkFirst(event, {
       cacheName: PAGES_CACHE,
       key,
+      timeout: NET_TIMEOUT_MS,
       fallback: () => {
         const alt = [];
         if (key === '/') alt.push('/index.html');
@@ -376,26 +374,23 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Gegevens: network-first (na roosterwissel geen oude bus-schedule.json), offline de bewaarde kopie.
+  // Gegevens: network-first (na roosterwissel geen oude bus-schedule.json); haperend bereik: na NET_TIMEOUT_MS
+  // de bewaarde kopie (de nieuwe komt op de achtergrond binnen); offline de bewaarde kopie.
   if ((path.startsWith('/data/') || path.startsWith('/locales/')) && /\.json$/i.test(path)) {
-    networkFirst(event, { cacheName: PAGES_CACHE, key: path });
+    networkFirst(event, { cacheName: PAGES_CACHE, key: path, timeout: NET_TIMEOUT_MS });
     return;
   }
 
-  // CSS/JS met ?v=: network-first. Offline: deze versie, of een andere versie van hetzelfde bestand
-  // (een offline bewaarde pagina kan nog naar een vorige ?v= verwijzen).
+  // CSS/JS met ?v=: onveranderlijk, dus direct uit de cache (geen rondje naar de server per pagina).
   if (/[?&]v=/.test(url.search) && /\.(css|js)$/i.test(path)) {
-    networkFirst(event, {
-      cacheName: CACHE_NAME,
-      fallback: () => matchFirst([CACHE_NAME], [req], { ignoreSearch: true })
-    });
+    cacheFirstVersioned(event);
     return;
   }
 
-  // Overige eigen afbeeldingen (galerij, hero, logo's): network-first, vaste cache.
-  // Galerij groot niet bewaard? Dan de miniatuur.
+  // Overige eigen afbeeldingen (galerij, hero, logo's): bewaarde kopie direct, verversen op de achtergrond.
+  // Galerij groot niet bewaard en offline? Dan de miniatuur.
   if (isImage || /\.(jpe?g|png|gif|webp|svg|avif)$/i.test(path)) {
-    networkFirst(event, {
+    cacheThenRefresh(event, {
       cacheName: IMAGE_CACHE,
       key: path,
       maxEntries: IMAGE_CACHE_MAX_ENTRIES,
@@ -410,12 +405,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Eigen lettertypen (/fonts/, sinds 3.1.157): vaste cache, net als de externe lettertypen.
+  // Eigen lettertypen (/fonts/, sinds 3.1.157): vaste cache, verversen op de achtergrond.
   if (path.startsWith('/fonts/')) {
-    staleWhileRevalidate(event, EXT_CACHE, EXT_CACHE_MAX_ENTRIES);
+    cacheThenRefresh(event, { cacheName: EXT_CACHE, key: req.url, maxEntries: EXT_CACHE_MAX_ENTRIES });
     return;
   }
 
   // Overig (o.a. JS/CSS zonder ?v=, sitemap): cache-first met verversen op de achtergrond.
-  staleWhileRevalidate(event, CACHE_NAME);
+  cacheThenRefresh(event, { cacheName: CACHE_NAME, key: req.url });
 });
