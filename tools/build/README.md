@@ -1,13 +1,16 @@
-# tools/build: bedrijfspagina's, homepage-lijst en sitemap uit één bron
+# tools: bedrijfspagina's, homepage-lijst, sitemap en foto's uit één bron
 
 Bron: `data/local-businesses.json`. Dat bestand komt uit de Google Sheet "localbusinesses-kalanera" (blad KALANERA). n8n "kalanera-localbusiness-publish-json (LIVE)" zet het in de repo.
 
+Eenmalig: `npm install --prefix tools` (sharp, puppeteer-core, smartcrop; alleen nodig voor de foto's).
+
 ```
-node tools/build/build-site.mjs           # bestanden bijwerken
-node tools/build/build-site.mjs --check   # alleen melden wat er zou veranderen (exit 1 bij verschil)
+node tools/images/photos.mjs              # nieuwe of vervangen foto's klaarmaken (zie onder)
+node tools/build/build-site.mjs           # controleren en bestanden bijwerken
+node tools/build/build-site.mjs --check   # alleen melden; exit 1 bij een fout of als er iets zou veranderen
 ```
 
-Wat het script maakt:
+Wat `build-site.mjs` maakt:
 
 | Bestand | Uit | Welke bedrijven |
 |---|---|---|
@@ -21,10 +24,27 @@ Wat het script maakt:
 - **Active**: de pagina verschijnt overal. Goedkeuren is dus Status op Active zetten en publish-json draaien.
 - Andere waarden (Inactive, Doen …): geen pagina. Een bestaande pagina blijft staan en wordt gemeld; verwijderen gaat met de hand.
 
+## Controle (`validate.mjs`)
+
+Bij elke build wordt elk bedrijf met Status Active of Preview gecontroleerd. Per Preview-bedrijf zegt de uitvoer "klaar om op Active te zetten" of hoeveel punten er nog open staan.
+
+- **Fout** (exit 1; de pagina's worden toch gebouwd): Name leeg, Category leeg of onbekend (Camp, Drink, Eat, Other, Rent, Shop, Sleep, Travel), PhotoURL leeg / geen `/pix/`-adres / ander domein, foto staat niet in `pix/` (hoofdletters tellen mee).
+- **Waarschuwing**: Location of een van de twee teksten leeg, geen Phone/Website/Email, Website geen geldig adres (bijv. alleen "Instagram"; zonder `https://` is wel goed), GoogleMapsLink geen https, foto geen .jpg/.png, foto nog niet bewerkt.
+- Name_EL mag leeg: dan wordt de Engelse naam gebruikt.
+
+## Foto's (`tools/images/photos.mjs`)
+
+Zet de foto in `pix/` met precies de naam uit PhotoURL. Het script pakt alleen foto's van Active/Preview-bedrijven die nieuw zijn, vervangen zijn (andere inhoud dan de `sha` in `data/photo-focus.json`) of een variant missen:
+
+1. **verkleinen**: max. 1600 px, rotatie toegepast, metadata (o.a. GPS) eruit, JPEG kwaliteit 78. Bestandsnaam blijft gelijk.
+2. **varianten**: `pix/w480/<naam>.webp` en `pix/w960/<naam>.webp` voor de kaartjes.
+3. **focuspunt**: de site draait in headless Chrome en app.js rekent zelf met smartcrop; het script leest per schermbreedte (mobiel, tablet, desktop) de positie af voor het kaartje en de bedrijfspagina. Preview-bedrijven worden daarvoor tijdelijk als Active geserveerd en hun pagina ter plekke gebouwd, dus er hoeft vooraf niets gebouwd te zijn.
+
+Daarna `build-site.mjs`: die zet het focuspunt in de bedrijfspagina's. `--dry` laat alleen zien wat er zou gebeuren; `--all` meet alle focuspunten opnieuw (~2 min). Chrome: standaardpad, of zet `CHROME_PATH`.
+
 ## Goed om te weten
 
 - **Slug** = Name in kleine letters, alles behalve a-z en 0-9 wordt `-`. Verander je de Name, dan krijgt het bedrijf een nieuw adres; zet dan een doorverwijzing in `vercel.json`.
-- **Fotopositie** komt uit `data/photo-focus.json`, gemaakt door `CursorKNBD-intern/tools/images/compute-focus.mjs`.
 - **GoogleMapsLink** (kolom R): is die gevuld, dan opent de Maps-knop die link in plaats van een zoekopdracht.
 - **lastmod** in de sitemap verandert alleen als een pagina inhoudelijk verandert. Een nieuwe `?v=`-versie telt niet mee.
 - **Regeleinden** volgen het bestaande bestand, dus Windows (CRLF) en GitHub (LF) geven geen schijnverschillen.

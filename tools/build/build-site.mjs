@@ -23,6 +23,7 @@ import { fileURLToPath } from 'node:url';
 import { renderBusinessPages } from './business-page.mjs';
 import { buildIndexBlocks, replaceBetweenMarkers } from './index-seo.mjs';
 import { buildSitemap, readLastmods } from './sitemap.mjs';
+import { validateRows, photoFile } from './validate.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const args = process.argv.slice(2);
@@ -48,10 +49,9 @@ const focusData = JSON.parse(read('data/photo-focus.json')).photos || {};
 const status = (r) => String(r.Status ?? '').trim().toLowerCase();
 const active = rows.filter((r) => status(r) === 'active');
 const preview = rows.filter((r) => status(r) === 'preview');
-const photoFile = (url) => {
-  const m = String(url ?? '').match(/\/pix\/([^/?#]+)$/i);
-  return m ? decodeURIComponent(m[1]) : '';
-};
+
+// 0. Controle (fouten: exit 1; de pagina's worden toch gebouwd, zodat je het resultaat kunt zien)
+const check = validateRows([...active, ...preview], { root: ROOT, origin: ORIGIN, focusPhotos: focusData });
 
 const writes = []; // { file, content, status }
 const queue = (file, raw) => {
@@ -96,6 +96,14 @@ console.log(`${active.length} actief · ${preview.length} preview · ${pageFiles
 console.log(`${writes.length} bestand(en) ${CHECK ? 'zouden wijzigen' : 'geschreven'}${changedPaths.size ? ` · ${changedPaths.size} pagina's inhoudelijk anders (nieuwe lastmod)` : ''}`);
 for (const w of writes.slice(0, 40)) console.log(`  ${w.status.padEnd(9)} ${w.file}`);
 if (writes.length > 40) console.log(`  … en nog ${writes.length - 40}`);
-if (preview.length) console.log(`Preview (noindex, niet op de homepage):\n  ${preview.map((r) => String(r.Name).trim()).join('\n  ')}`);
+if (preview.length) console.log('Preview (noindex, niet op de homepage):');
+for (const r of preview) {
+  const v = check.byName.get(String(r.Name).trim()) || { errors: [], warnings: [] };
+  const n = v.errors.length + v.warnings.length;
+  console.log(`  ${n ? '✗' : '✓'} ${String(r.Name).trim()}: ${n ? `${n} punt(en) open, zie hieronder` : 'klaar om op Active te zetten'}`);
+}
 if (orphans.length) console.log(`Pagina's zonder rij met Status Active/Preview (niet aangeraakt):\n  ${orphans.join('\n  ')}`);
-if (CHECK && writes.length) process.exitCode = 1;
+if (check.warnings.length) console.log(`Waarschuwingen (${check.warnings.length}):\n  ${check.warnings.join('\n  ')}`);
+if (check.errors.length) console.log(`FOUTEN (${check.errors.length}):\n  ${check.errors.join('\n  ')}`);
+if (!check.errors.length && !check.warnings.length) console.log('Controle: alle bedrijven compleet.');
+if (check.errors.length || (CHECK && writes.length)) process.exitCode = 1;
