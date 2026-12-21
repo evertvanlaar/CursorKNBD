@@ -1,0 +1,80 @@
+# Stap 7d: na elke nieuwe bedrijvenlijst of foto bouwt GitHub de bedrijfspagina's, de homepage-lijst
+# en de sitemap opnieuw en zet het resultaat terug in de repo. Vercel zet het daarna live.
+#
+#   n8n publish-json  → data/local-businesses.json  ┐
+#   foto in pix/ gepusht                            ├→ deze workflow → commit "build: …" → Vercel
+#   sjabloon / asset-version.txt gewijzigd          ┘
+#
+# 1. tools/images/photos.mjs   alleen nieuwe of vervangen foto's: verkleinen, w480/w960, focuspunt
+# 2. tools/build/build-site.mjs  controle + business/*.html, index*.html, sitemap.xml
+# Een fout bij de controle (bijv. foto ontbreekt) maakt de run rood, zodat GitHub een mail stuurt;
+# wat wél gebouwd kon worden, wordt toch gecommit. Uitleg: tools/build/README.md.
+# Commits van deze workflow (GITHUB_TOKEN) starten de workflow niet opnieuw.
+name: Build business pages
+
+on:
+  push:
+    branches: [PLAYSTORE-START]
+    paths:
+      - data/local-businesses.json
+      - pix/**
+      - tools/**
+      - asset-version.txt
+      - .github/workflows/build-site.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-site-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/package-lock.json
+
+      - name: Install tools
+        run: npm ci --prefix tools --no-fund --no-audit
+
+      - name: Photos (only new or replaced)
+        id: photos
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: node tools/images/photos.mjs || echo "failed=1" >> "$GITHUB_OUTPUT"
+
+      - name: Build pages, homepage list and sitemap
+        id: build
+        run: node tools/build/build-site.mjs | tee "$RUNNER_TEMP/build.txt"; echo "code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+        shell: bash
+
+      - name: Commit and push
+        shell: bash
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "Niets veranderd."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -q -m "build: pages, homepage list and sitemap from data (${GITHUB_SHA::7})"
+          for i in 1 2 3; do
+            git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            echo "Push geweigerd (nieuwere commit op GitHub), opnieuw na rebase…"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+          done
+          exit 1
+
+      - name: Report problems
+        if: steps.build.outputs.code != '0' || steps.photos.outputs.failed == '1'
+        run: |
+          echo "::error::De controle vond fouten of een foto kon niet bewerkt worden. Zie de stap 'Build pages' hierboven."
+          exit 1
