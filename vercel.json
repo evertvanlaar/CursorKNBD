@@ -1,4 +1,12 @@
 {
+  "redirects": [
+    { "source": "/business/argi-tis-gefsis.html", "destination": "/business/archi-tis-gefsis.html", "permanent": true },
+    { "source": "/business/argi-tis-gefsis-el.html", "destination": "/business/archi-tis-gefsis-el.html", "permanent": true },
+    { "source": "/business/apostolis-barber.html", "destination": "/business/barbershop.html", "permanent": true },
+    { "source": "/business/apostolis-barber-el.html", "destination": "/business/barbershop-el.html", "permanent": true },
+    { "source": "/c-form.html", "destination": "/t-form.html", "permanent": true },
+    { "source": "/c-form-el.html", "destination": "/t-form-el.html", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)\\.(css|js)",

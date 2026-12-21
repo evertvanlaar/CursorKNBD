@@ -856,7 +856,7 @@ function rewriteDomPixImagesToSameOrigin(root = document) {
 }
 
 // --- STAP 2: VERSIE-BEHEER (SLECHTS OP 1 PLEK AANPASSEN) ---
-const APP_VERSION = '3.1.160'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
+const APP_VERSION = '3.1.161'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
 let CURRENT_APP_VERSION = APP_VERSION; 
 
 if ('serviceWorker' in navigator) {
@@ -1579,7 +1579,7 @@ function setInstallBannerAwarenessVisible(show) {
 
 function getInstallGuidance(scenario) {
     const isEl = (document.documentElement.lang || '').toLowerCase().startsWith('el');
-    const liveUrl = isEl ? 'https://www.kalanera.gr/install-el.html' : 'https://www.kalanera.gr/install.html';
+    const liveUrl = isEl ? 'https://kalanera.gr/install-el.html' : 'https://kalanera.gr/install.html';
 
     const copy = isEl ? {
         alreadyInstalled: {
@@ -1954,8 +1954,8 @@ function renderHubDirectoryLoadError() {
             : 'Check your connection and try again.';
     } else {
         hint = isEl
-            ? 'Δοκιμάστε ξανά ή ανοίξτε https://www.kalanera.gr.'
-            : 'Try again, or open https://www.kalanera.gr.';
+            ? 'Δοκιμάστε ξανά ή ανοίξτε https://kalanera.gr.'
+            : 'Try again, or open https://kalanera.gr.';
     }
 
     container.innerHTML = `
@@ -7683,12 +7683,12 @@ function exportSitemap(businesses) {
     let xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.kalanera.gr/</loc>
+    <loc>https://kalanera.gr/</loc>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.kalanera.gr/wishlist.html</loc>
+    <loc>https://kalanera.gr/wishlist.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>`;
@@ -7700,12 +7700,12 @@ function exportSitemap(businesses) {
         
         xml += `
     <url>
-        <loc>https://www.kalanera.gr/business/${slug}.html</loc>
+        <loc>https://kalanera.gr/business/${slug}.html</loc>
         <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://www.kalanera.gr/business/${slug}-el.html</loc>
+        <loc>https://kalanera.gr/business/${slug}-el.html</loc>
         <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
         <priority>0.8</priority>
     </url>`;

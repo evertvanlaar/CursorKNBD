@@ -1,4 +1,4 @@
-/* version 3.1.160 — stijl alleen voor de bedrijfspagina's (business/*.html, ook n8n-business-page-template.js). Hier wijzigen: deze regels staan sinds 3.1.159 niet meer in style.css (gesplitst met CursorKNBD-intern/tools/css/split-css.mjs). */
+/* version 3.1.161 — stijl alleen voor de bedrijfspagina's (business/*.html, ook n8n-business-page-template.js). Hier wijzigen: deze regels staan sinds 3.1.159 niet meer in style.css (gesplitst met CursorKNBD-intern/tools/css/split-css.mjs). */
 
 
 .phone-group{display:flex;align-items:center;gap:6px;background:transparent !important;padding:0 !important;border-radius:20px;border:1px solid #e2e8f0;width:auto !important;min-width:0 !important}
