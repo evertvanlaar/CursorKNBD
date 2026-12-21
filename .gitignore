@@ -29,6 +29,9 @@ data/bus-schedule.staging.json
 # LAN-only snapshots (app.js fallback op localhost/192.168.*) — niet naar Vercel/GitHub
 dev/
 
+# arc42/HLD — alleen in CursorKNBD-intern/docs/architecture/ (niet Vercel/GitHub publieke site)
+docs/
+
 # Lokale SEO/sitemap preview (nooit naar GitHub/site)
 index.seo-draft.html
 index-el.seo-draft.html
