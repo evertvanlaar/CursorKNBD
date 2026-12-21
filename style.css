@@ -1,4 +1,4 @@
-/* version 3.1.158 */
+/* version 3.1.159 */
 /* fonts:start — gegenereerd door CursorKNBD-intern/tools/fonts/build-fonts.mjs; niet met de hand wijzigen */
 @font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/inter-greek-ext.woff2) format('woff2');unicode-range:U+1F00-1FFF}
 @font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/inter-greek.woff2) format('woff2');unicode-range:U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF}
@@ -266,8 +266,6 @@ h1{font-size:28px;font-weight:800;text-align:center;margin-bottom:18px;line-heig
 }
 
 /* Firefox mobiel: pil-hoofdtitel ~2pt kleiner (lange EL/EN-tekst past binnen max-width). */
-@supports (-moz-appearance:none){
-}
 
 /* Picker: label, then row [ select | map ]. Geen flex-grow — voorkomt lege verticale ruimte onder stack-layout. */
 
@@ -341,8 +339,6 @@ h1{font-size:28px;font-weight:800;text-align:center;margin-bottom:18px;line-heig
 }
 
 /* Smal scherm + Firefox: iets kleiner zodat “Buses: … Volos.” op één regel past zonder horizontale shift */
-@supports (-moz-appearance:none){
-}
 
 .main-nav{background-color:#ffffff;padding:15px 0;box-shadow:0 2px 10px rgba(0,0,0,0.05);position:sticky;top:0;z-index:9999}
 
@@ -1315,10 +1311,6 @@ h1{font-size:1.35rem;margin-bottom:10px;line-height:1.15}
 
 .mini-actions{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;width:100%;gap:4px}
 
-.phone-group{display:flex;align-items:center;gap:6px;background:transparent !important;padding:0 !important;border-radius:20px;border:1px solid #e2e8f0;width:auto !important;min-width:0 !important}
-
-.phone-group .btn-icon{width:28px;height:28px;box-shadow:none;font-size:13px}
-
 .action-right{display:flex;gap:4px;flex-shrink:0;justify-content:flex-end}
 
 .action-right .btn-icon{box-shadow:0 3px 6px rgba(0,0,0,0.08);width:30px !important}
@@ -1326,8 +1318,6 @@ h1{font-size:1.35rem;margin-bottom:10px;line-height:1.15}
 .btn-icon{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:all 0.2s ease;border:none;cursor:pointer}
 
 .action-right .btn-icon:hover{transform:translateY(-2px);box-shadow:0 5px 12px rgba(0,0,0,0.12)}
-
-.phone-group .btn-icon:hover{transform:scale(1.05)}
 
 .btn-icon.phone-btn{color:#4caf50 !important;background-color:rgba(76, 175, 80, 0.1) !important}
 
@@ -1683,17 +1673,11 @@ form input, form textarea, form select{width:100%;padding:12px;margin-bottom:20p
 
 form label{display:block;margin-bottom:8px;font-weight:600;color:var(--text)}
 
-.phone-txt{display:inline;margin-right:10px;font-size:0.80rem;color:#3c4043;font-weight:600;white-space:nowrap;overflow:visible}
-
 .mini-row-sub{margin-bottom:8px}
 
 .mini-row-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px;width:100%}
 
 .biz-name{display:block !important;margin:0 !important;padding-right:0 !important;flex:1;min-width:0;font-size:15px !important;font-weight:800 !important;line-height:1.2 !important;text-align:left !important;color:var(--text) !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important}
-
-.biz-location{flex-shrink:0;background:rgba(241, 245, 249, 0.8) !important;color:#64748b !important;padding:2px 8px !important;border-radius:6px !important;border:1px solid rgba(226, 232, 240, 0.8) !important;font-size:8px !important;font-weight:900 !important;text-transform:uppercase !important;display:flex !important;align-items:center !important;gap:3px !important}
-
-.biz-location i{font-size:9px !important;color:var(--primary-olive) !important}
 
 #location-buttons{margin-top:0 !important}
 
@@ -2037,8 +2021,6 @@ body.is-offline .map-wrapper::after{content:"📍 Kaart niet beschikbaar in offl
 
 .lang-link-mobile{display:none !important}
 
-.phone-group.empty{background:none;visibility:hidden}
-
 .lang-link--detail-bar-desktop{display:none!important}
 @media screen and (min-width:992px){
   .nav-container--detail-lite{justify-content:flex-start!important;flex-wrap:nowrap!important;gap:12px}
@@ -2062,15 +2044,6 @@ body.is-offline .map-wrapper::after{content:"📍 Kaart niet beschikbaar in offl
   .nav-container--detail-lite>a[href*="meteoblue.com"]{justify-self:end;grid-column:3;margin-left:0}
   .nav-container--detail-lite .lang-link--detail-bar-desktop{display:none!important}
 }
-
-
-.phone-group .phone-btn{background:none !important;box-shadow:none !important;width:auto !important;height:auto !important;padding:0 !important;margin:0 !important}
-
-.phone-group .fa-phone{color:#4A6C4A;font-size:0.85rem}
-
-.detail-body{background:url('../pix/bg.webp') no-repeat center center fixed;background-size:cover;font-family:'Inter', sans-serif;margin:0;min-height:100vh;color:#333;background-color:#f4f7f1 !important;padding:0}
-
-.detail-container{width:100%;max-width:800px;margin:0 auto;padding:20px;box-sizing:border-box}
 
 .back-nav{margin-bottom:25px;padding-top:10px}
 
@@ -2110,68 +2083,6 @@ body.is-offline .map-wrapper::after{content:"📍 Kaart niet beschikbaar in offl
 
 .back-button-glossy:active{transform:scale(0.99)}
 
-.biz-card-detail{background:#ffffff;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);border-radius:20px;border:1px solid rgba(93, 109, 78, 0.15);box-shadow:0 10px 30px rgba(0,0,0,0.08);overflow:hidden;width:100%;margin-bottom:50px}
-
-.detail-header-image{width:100%;height:350px;object-fit:cover;display:block;border-bottom:1px solid rgba(0,0,0,0.05)}
-
-.detail-content{padding:30px}
-
-.detail-title{margin:10px 0 15px 0;font-size:2.4rem;font-weight:800;color:#1a1a1a;letter-spacing:-1px}
-
-.detail-meta-container{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
-
-.detail-pill{background:rgba(93, 109, 78, 0.1);color:#5d6d4e;padding:6px 15px;border-radius:50px;font-weight:700;font-size:0.9rem}
-
-.detail-contact-box{background:rgba(255, 255, 255, 0.5);border-radius:15px;padding:20px;margin:25px 0;border:1px solid rgba(93, 109, 78, 0.1)}
-
-.detail-contact-box p{margin:8px 0;font-size:0.9rem;color:#444}
-
-.detail-contact-box i{color:#5d6d4e;width:20px;margin-right:8px;font-size:0.9rem}
-
-.detail-contact-box a{color:inherit;text-decoration:none;font-weight:600}
-
-.btn-visit-glossy{
-  background:linear-gradient(180deg,#f4faf4 0%,#cfe3cf 100%) !important;
-  color:#2d5a27 !important;
-  padding:16px 35px;
-  text-decoration:none;
-  border-radius:999px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-  width:100%;
-  max-width:100%;
-  text-align:center;
-  font-weight:800;
-  box-sizing:border-box;
-  box-shadow:
-    0 1px 2px rgba(15,23,42,0.08),
-    0 3px 10px rgba(45,90,39,0.14),
-    inset 0 1px 0 rgba(255,255,255,0.92);
-  border:1px solid rgba(74,108,74,0.32) !important;
-  transition:background .2s ease,box-shadow .2s ease,transform .15s ease;
-  -webkit-tap-highlight-color:transparent;
-  margin-top:4px;
-}
-
-.btn-visit-glossy i{color:inherit !important;opacity:0.95}
-
-.btn-visit-glossy:hover{
-  box-shadow:
-    0 2px 4px rgba(15,23,42,0.1),
-    0 5px 14px rgba(45,90,39,0.18),
-    inset 0 1px 0 rgba(255,255,255,0.95);
-  transform:translateY(-2px);
-}
-
-.btn-visit-glossy:focus-visible{
-  outline:2px solid rgba(74,108,74,0.45);
-  outline-offset:2px;
-}
-
-.btn-visit-glossy:active{transform:scale(0.99)}
-
 .site-header .logo{max-height:50px;width:auto}
 .site-header .logo.logo--with-tag{max-height:none;overflow:visible}
 .main-nav:has(.logo--with-tag){padding-top:18px;padding-bottom:14px}
@@ -2185,8 +2096,6 @@ body.is-offline .map-wrapper::after{content:"📍 Kaart niet beschikbaar in offl
 .footer-links a{color:#fff;text-decoration:none;margin:0 10px;font-size:14px;transition:0.3s}
 
 .footer-links a:hover{color:#d4a373}
-
-.detail-description{font-size:1rem;line-height:1.6;color:#444;margin:15px 0 25px 0;text-align:center;font-style:italic}
 
 .alpha-index{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:10003;display:none;flex-direction:column;gap:2px;padding:6px 4px;border-radius:999px;background:rgba(255,255,255,0.65);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(15,23,42,0.08);user-select:none;-webkit-user-select:none;touch-action:none;opacity:0;pointer-events:none;transition:opacity 180ms ease}
 
@@ -2202,15 +2111,13 @@ body.is-offline .map-wrapper::after{content:"📍 Kaart niet beschikbaar in offl
 
 @media (height: 100dvh){body{min-height:100dvh}}
 
-@media screen and (max-width: 991px){.menu-toggle{display:flex !important;flex-direction:column;gap:5px;background:transparent;border:none;z-index:1002}.nav-links{display:none !important;flex-basis:100% !important;order:10;margin:10px -20px 0 -20px !important;padding:0 !important;background:#ffffff !important;list-style:none;border-top:1px solid #f0f0f0;box-shadow:0 4px 12px rgba(0, 0, 0, 0.1)}.nav-container{display:flex !important;grid-template-columns:auto 1fr auto;align-items:center !important;gap:10px;flex-wrap:wrap !important;justify-content:space-between !important;width:100% !important;padding:10px 20px !important;box-sizing:border-box !important}.weather-icon-container{display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 8px;border-radius:6px;background:rgba(255, 255, 255, 0.15);border:1px solid rgba(226, 232, 240, 0.9);margin-right:0 !important;font-size:14px;backdrop-filter:blur(10px)}#mobile-menu{display:none !important}#nav-list{display:none !important}footer.site-footer{display:none !important}.bottom-nav{display:block}body{padding-bottom:calc(var(--bottom-nav-h) + env(safe-area-inset-bottom))}.map-fab-fixed{bottom:calc(25px + var(--bottom-nav-h)) !important}.directory-toolbar{position:sticky;top:74px;z-index:9998;padding:12px 0 6px 0;margin:0 -6px 6px -6px;background:rgba(248, 250, 244, 0.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,0.06);box-shadow:0 6px 14px rgba(0,0,0,0.04)}.biz-card-mini{scroll-margin-top:160px;width:100% !important;margin:0 0 8px 0 !important;padding:10px !important;display:flex !important;box-sizing:border-box !important}.nav-right-mobile{display:flex !important;align-items:center;gap:12px;margin-left:auto;margin-right:15px}.lang-link-mobile{display:flex !important;align-items:center;justify-content:center;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border:none;padding:4px 6px;border-radius:6px;box-shadow:none;-webkit-tap-highlight-color:transparent}.hero-section{min-height:max(300px,50vh)}.filter-container{display:flex !important;flex-wrap:nowrap !important;overflow-x:auto !important;justify-content:flex-start !important;padding:10px 20px !important;gap:8px !important;-webkit-overflow-scrolling:touch;scrollbar-width:none}.filter-container::-webkit-scrollbar{display:none}.filter-btn{flex:0 0 auto !important}.nav-links.active{display:flex !important;flex-direction:column !important}.bar{width:25px;height:2px;background-color:#2d5a27 !important;transition:0.3s}.phone-txt{display:none !important}.phone-group{gap:4px !important;display:flex !important;align-items:center !important;background:#f8fafc !important;border:1px solid #e2e8f0 !important;border-radius:20px !important;padding:2px !important;height:32px !important;box-sizing:border-box !important;flex-shrink:1 !important;min-width:0 !important;margin-right:2px !important}.business-grid{display:flex !important;flex-direction:column !important;gap:12px !important;width:100% !important;padding:0 !important;margin:0 !important}.mini-preview{width:72px !important;height:72px !important;flex-shrink:0 !important}.mini-actions{display:flex !important;justify-content:space-between !important;align-items:center !important;width:100% !important;margin-top:auto !important;gap:2px !important}.action-right{display:flex !important;gap:3px !important;flex-shrink:0 !important;margin-left:auto !important}.btn-icon{width:26px !important;height:26px !important;min-width:26px !important}.biz-card-mini.is-media{flex-direction:column !important;padding:0 !important;gap:0 !important}.alpha-index{display:flex;margin-bottom:calc(var(--bottom-nav-h) + env(safe-area-inset-bottom))}.nav-container .logo{justify-self:start;white-space:nowrap}.nav-container .lang-link-mobile{justify-self:end}.directory-toolbar .search-container{margin-bottom:0 !important;max-width:680px}.directory-toolbar .filter-group{margin-top:2px}.lang-link-mobile img{width:22px;height:auto;border-radius:2px;display:block}.nav-links .lang-link{display:none !important}.hero-overlay h1{font-size:32px !important;line-height:1.2}.hero-overlay p{font-size:16px !important;max-width:85%}.nav-links li{width:100% !important;border-bottom:1px solid #f8f8f8}.nav-links a{display:block !important;padding:18px 25px !important;color:#2d5a27 !important;text-decoration:none !important;font-weight:600;text-align:left !important;background:white !important;transition:background 0.2s}.menu-toggle.active .bar:nth-child(1){transform:translateY(7px) rotate(45deg)}.menu-toggle.active .bar:nth-child(2){opacity:0}.menu-toggle.active .bar:nth-child(3){transform:translateY(-7px) rotate(-45deg)}.menu-toggle.active .bar:nth-child(4){display:none}ul#nav-list li#menu-install-item{display:block !important;visibility:visible !important;opacity:1 !important;width:100% !important;background:#ffffff !important;padding:5px 0 15px 0 !important;border-top:1px solid #f0f0f0;margin:0 !important}.phone-group .btn-icon:first-child{color:#22c55e !important;border-color:#dcfce7 !important}.phone-group .btn-icon:last-child{color:#94a3b8 !important;background:#f8fafc !important;box-shadow:none !important}.action-right .fa-globe{color:#3b82f6 !important}.action-right .fa-envelope{color:#a855f7 !important}.action-right .fa-star{color:#eab308 !important}.action-right .fa-map-marker-alt{color:#ef4444 !important}.biz-card-mini.is-media .mini-preview{width:100% !important;height:148px !important;border-radius:0 !important}.nav-container > a[href*="meteoblue.com"]{justify-self:center;max-width:100%}ul#nav-list li#menu-install-item a{display:flex !important;align-items:center;justify-content:center;gap:10px;margin:0 20px !important;padding:12px !important;background:rgba(240, 244, 240, 0.9) !important;border:1px solid rgba(220, 230, 220, 0.7) !important;color:#2d5a27 !important;border-radius:8px !important;text-decoration:none !important;font-weight:700 !important;font-size:16px !important;box-shadow:0 1px 3px rgba(0,0,0,0.05)}ul#nav-list li#menu-install-item a:active{background:rgba(230, 235, 230, 0.95) !important;transform:scale(0.99)}.btn-icon, .phone-group .btn-icon{width:28px !important;height:28px !important;min-width:28px !important;max-width:28px !important;background:white !important;border:1px solid #e2e8f0 !important;border-radius:50% !important;display:flex !important;align-items:center !important;justify-content:center !important;box-shadow:0 1px 3px rgba(0,0,0,0.1) !important;font-size:13px !important;margin:0 !important;padding:0 !important}.nav-links a:active, .nav-links a:hover{background-color:#f5f5f5 !important;color:#1a3317 !important}ul#nav-list li#menu-install-item a i{color:#2d5a27 !important}body.is-offline .map-section, body.is-offline iframe[src*="google.com/maps"]{display:none !important}}
+@media screen and (max-width: 991px){.menu-toggle{display:flex !important;flex-direction:column;gap:5px;background:transparent;border:none;z-index:1002}.nav-links{display:none !important;flex-basis:100% !important;order:10;margin:10px -20px 0 -20px !important;padding:0 !important;background:#ffffff !important;list-style:none;border-top:1px solid #f0f0f0;box-shadow:0 4px 12px rgba(0, 0, 0, 0.1)}.nav-container{display:flex !important;grid-template-columns:auto 1fr auto;align-items:center !important;gap:10px;flex-wrap:wrap !important;justify-content:space-between !important;width:100% !important;padding:10px 20px !important;box-sizing:border-box !important}.weather-icon-container{display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 8px;border-radius:6px;background:rgba(255, 255, 255, 0.15);border:1px solid rgba(226, 232, 240, 0.9);margin-right:0 !important;font-size:14px;backdrop-filter:blur(10px)}#mobile-menu{display:none !important}#nav-list{display:none !important}footer.site-footer{display:none !important}.bottom-nav{display:block}body{padding-bottom:calc(var(--bottom-nav-h) + env(safe-area-inset-bottom))}.map-fab-fixed{bottom:calc(25px + var(--bottom-nav-h)) !important}.directory-toolbar{position:sticky;top:74px;z-index:9998;padding:12px 0 6px 0;margin:0 -6px 6px -6px;background:rgba(248, 250, 244, 0.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,0.06);box-shadow:0 6px 14px rgba(0,0,0,0.04)}.biz-card-mini{scroll-margin-top:160px;width:100% !important;margin:0 0 8px 0 !important;padding:10px !important;display:flex !important;box-sizing:border-box !important}.nav-right-mobile{display:flex !important;align-items:center;gap:12px;margin-left:auto;margin-right:15px}.lang-link-mobile{display:flex !important;align-items:center;justify-content:center;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border:none;padding:4px 6px;border-radius:6px;box-shadow:none;-webkit-tap-highlight-color:transparent}.hero-section{min-height:max(300px,50vh)}.filter-container{display:flex !important;flex-wrap:nowrap !important;overflow-x:auto !important;justify-content:flex-start !important;padding:10px 20px !important;gap:8px !important;-webkit-overflow-scrolling:touch;scrollbar-width:none}.filter-container::-webkit-scrollbar{display:none}.filter-btn{flex:0 0 auto !important}.nav-links.active{display:flex !important;flex-direction:column !important}.bar{width:25px;height:2px;background-color:#2d5a27 !important;transition:0.3s}.business-grid{display:flex !important;flex-direction:column !important;gap:12px !important;width:100% !important;padding:0 !important;margin:0 !important}.mini-preview{width:72px !important;height:72px !important;flex-shrink:0 !important}.mini-actions{display:flex !important;justify-content:space-between !important;align-items:center !important;width:100% !important;margin-top:auto !important;gap:2px !important}.action-right{display:flex !important;gap:3px !important;flex-shrink:0 !important;margin-left:auto !important}.btn-icon{width:26px !important;height:26px !important;min-width:26px !important}.biz-card-mini.is-media{flex-direction:column !important;padding:0 !important;gap:0 !important}.alpha-index{display:flex;margin-bottom:calc(var(--bottom-nav-h) + env(safe-area-inset-bottom))}.nav-container .logo{justify-self:start;white-space:nowrap}.nav-container .lang-link-mobile{justify-self:end}.directory-toolbar .search-container{margin-bottom:0 !important;max-width:680px}.directory-toolbar .filter-group{margin-top:2px}.lang-link-mobile img{width:22px;height:auto;border-radius:2px;display:block}.nav-links .lang-link{display:none !important}.hero-overlay h1{font-size:32px !important;line-height:1.2}.hero-overlay p{font-size:16px !important;max-width:85%}.nav-links li{width:100% !important;border-bottom:1px solid #f8f8f8}.nav-links a{display:block !important;padding:18px 25px !important;color:#2d5a27 !important;text-decoration:none !important;font-weight:600;text-align:left !important;background:white !important;transition:background 0.2s}.menu-toggle.active .bar:nth-child(1){transform:translateY(7px) rotate(45deg)}.menu-toggle.active .bar:nth-child(2){opacity:0}.menu-toggle.active .bar:nth-child(3){transform:translateY(-7px) rotate(-45deg)}.menu-toggle.active .bar:nth-child(4){display:none}ul#nav-list li#menu-install-item{display:block !important;visibility:visible !important;opacity:1 !important;width:100% !important;background:#ffffff !important;padding:5px 0 15px 0 !important;border-top:1px solid #f0f0f0;margin:0 !important}.action-right .fa-globe{color:#3b82f6 !important}.action-right .fa-envelope{color:#a855f7 !important}.action-right .fa-star{color:#eab308 !important}.action-right .fa-map-marker-alt{color:#ef4444 !important}.biz-card-mini.is-media .mini-preview{width:100% !important;height:148px !important;border-radius:0 !important}.nav-container > a[href*="meteoblue.com"]{justify-self:center;max-width:100%}ul#nav-list li#menu-install-item a{display:flex !important;align-items:center;justify-content:center;gap:10px;margin:0 20px !important;padding:12px !important;background:rgba(240, 244, 240, 0.9) !important;border:1px solid rgba(220, 230, 220, 0.7) !important;color:#2d5a27 !important;border-radius:8px !important;text-decoration:none !important;font-weight:700 !important;font-size:16px !important;box-shadow:0 1px 3px rgba(0,0,0,0.05)}ul#nav-list li#menu-install-item a:active{background:rgba(230, 235, 230, 0.95) !important;transform:scale(0.99)}.btn-icon, .phone-group .btn-icon{width:28px !important;height:28px !important;min-width:28px !important;max-width:28px !important;background:white !important;border:1px solid #e2e8f0 !important;border-radius:50% !important;display:flex !important;align-items:center !important;justify-content:center !important;box-shadow:0 1px 3px rgba(0,0,0,0.1) !important;font-size:13px !important;margin:0 !important;padding:0 !important}.nav-links a:active, .nav-links a:hover{background-color:#f5f5f5 !important;color:#1a3317 !important}ul#nav-list li#menu-install-item a i{color:#2d5a27 !important}body.is-offline .map-section, body.is-offline iframe[src*="google.com/maps"]{display:none !important}}
 
 @media all and (display-mode: standalone), (display-mode: fullscreen){.hero-section{min-height:max(260px,44vh)}ul#nav-list li#menu-install-item{display:none !important}}
 
-@media screen and (min-width: 992px){.nav-container{justify-content:flex-start !important;gap:14px}.logo{margin-right:6px}.lang-link-mobile{display:none !important}.sheet{left:var(--sheet-left, 50%);top:var(--sheet-top, 120px);right:auto;bottom:auto;transform:translateX(-0%);width:min(520px, 92vw);border-radius:18px;box-shadow:0 18px 60px rgba(0,0,0,0.28)}.sheet-handle{display:none}.biz-card-mini.is-media{height:auto !important;flex-direction:column !important;padding:0 !important;gap:0 !important;overflow:hidden !important}.menu-toggle{display:none !important}.biz-card-mini{opacity:1 !important;transform:none !important;transition:all 0.3s ease;display:flex !important;flex-direction:row !important;width:100% !important;height:130px !important;padding:12px !important;gap:12px !important;background:white !important;box-sizing:border-box !important;overflow:hidden !important}.biz-card-mini.show{opacity:1;transform:translateY(0)}.business-grid{display:grid !important;grid-template-columns:1fr 1fr !important;gap:20px !important;margin-bottom:30px !important;width:100% !important;padding:0 20px !important;box-sizing:border-box !important;align-items:stretch !important}.category-section-header{width:100% !important;margin:20px 0 8px 0 !important;padding:10px 18px !important;box-sizing:border-box !important}.mini-preview{width:110px !important;height:106px !important;flex-shrink:0 !important}.mini-content{flex:1 !important;display:flex !important;flex-direction:column !important;justify-content:space-between !important;min-width:0 !important}.mini-actions{display:flex !important;flex-direction:row !important;justify-content:flex-end !important;align-items:center !important;gap:10px !important;width:100% !important;margin-top:auto !important;padding-top:5px !important}.phone-group{margin-right:auto !important;display:flex !important;align-items:center !important;gap:8px !important;background:#f1f5f9 !important;padding:6px 14px !important;border-radius:20px !important;border:1px solid #e2e8f0 !important;flex-shrink:0 !important}.action-right{display:flex !important;gap:8px !important;margin:0 !important}.btn-icon{width:30px !important;height:30px !important;border-radius:50% !important;display:flex !important;align-items:center !important;justify-content:center !important;flex-shrink:0 !important;font-size:13px !important;box-shadow:0 2px 5px rgba(0,0,0,0.06) !important;border:none !important}.phone-txt{font-size:12.5px !important;font-weight:700 !important;color:#1e293b !important;margin-right:4px !important;white-space:nowrap !important}#menu-install-item{display:none !important}.alpha-index{display:flex;right:14px;padding:8px 6px;gap:3px}.alpha-letter{width:20px;height:16px;font-size:11px}.nav-container .logo{order:1}.nav-container .nav-links{order:2;margin-left:auto;gap:18px}.biz-card-mini.is-media .mini-preview{height:200px !important;width:100% !important;border-radius:0 !important}.nav-links .lang-link{display:inline-block !important}.category-section-header small{background:rgba(255, 255, 255, 0.3) !important;backdrop-filter:blur(5px) !important;border:1px solid rgba(255, 255, 255, 0.2) !important;color:#475569 !important}.phone-group .btn-icon{width:26px !important;height:26px !important;font-size:11px !important;box-shadow:none !important}.nav-container > a[href*="meteoblue.com"]{order:3;margin-left:12px}}
+@media screen and (min-width: 992px){.nav-container{justify-content:flex-start !important;gap:14px}.logo{margin-right:6px}.lang-link-mobile{display:none !important}.sheet{left:var(--sheet-left, 50%);top:var(--sheet-top, 120px);right:auto;bottom:auto;transform:translateX(-0%);width:min(520px, 92vw);border-radius:18px;box-shadow:0 18px 60px rgba(0,0,0,0.28)}.sheet-handle{display:none}.biz-card-mini.is-media{height:auto !important;flex-direction:column !important;padding:0 !important;gap:0 !important;overflow:hidden !important}.menu-toggle{display:none !important}.biz-card-mini{opacity:1 !important;transform:none !important;transition:all 0.3s ease;display:flex !important;flex-direction:row !important;width:100% !important;height:130px !important;padding:12px !important;gap:12px !important;background:white !important;box-sizing:border-box !important;overflow:hidden !important}.biz-card-mini.show{opacity:1;transform:translateY(0)}.business-grid{display:grid !important;grid-template-columns:1fr 1fr !important;gap:20px !important;margin-bottom:30px !important;width:100% !important;padding:0 20px !important;box-sizing:border-box !important;align-items:stretch !important}.category-section-header{width:100% !important;margin:20px 0 8px 0 !important;padding:10px 18px !important;box-sizing:border-box !important}.mini-preview{width:110px !important;height:106px !important;flex-shrink:0 !important}.mini-content{flex:1 !important;display:flex !important;flex-direction:column !important;justify-content:space-between !important;min-width:0 !important}.mini-actions{display:flex !important;flex-direction:row !important;justify-content:flex-end !important;align-items:center !important;gap:10px !important;width:100% !important;margin-top:auto !important;padding-top:5px !important}.action-right{display:flex !important;gap:8px !important;margin:0 !important}.btn-icon{width:30px !important;height:30px !important;border-radius:50% !important;display:flex !important;align-items:center !important;justify-content:center !important;flex-shrink:0 !important;font-size:13px !important;box-shadow:0 2px 5px rgba(0,0,0,0.06) !important;border:none !important}#menu-install-item{display:none !important}.alpha-index{display:flex;right:14px;padding:8px 6px;gap:3px}.alpha-letter{width:20px;height:16px;font-size:11px}.nav-container .logo{order:1}.nav-container .nav-links{order:2;margin-left:auto;gap:18px}.biz-card-mini.is-media .mini-preview{height:200px !important;width:100% !important;border-radius:0 !important}.nav-links .lang-link{display:inline-block !important}.category-section-header small{background:rgba(255, 255, 255, 0.3) !important;backdrop-filter:blur(5px) !important;border:1px solid rgba(255, 255, 255, 0.2) !important;color:#475569 !important}.nav-container > a[href*="meteoblue.com"]{order:3;margin-left:12px}}
 
 @media screen and (max-width: 480px){.biz-card-mini{width:100% !important;max-width:100% !important;margin:0 0 8px 0 !important;padding:8px !important;box-sizing:border-box !important}.mini-preview{width:65px !important;height:65px !important;flex-shrink:0 !important}.mini-content{padding-left:6px !important;flex:1 !important;min-width:0 !important}.biz-name{font-size:13px !important;margin-bottom:2px;font-weight:700 !important;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}.biz-card-mini.is-media .mini-actions-media{flex-wrap:nowrap !important;gap:4px !important}.biz-card-mini.is-media .media-overlay .action-right{flex-shrink:0;gap:4px !important}.biz-card-mini.is-media .media-overlay .action-right .btn-icon,.biz-card-mini.is-media .media-overlay .mini-actions-media > a.phone-btn.is-media-icon{width:28px !important;height:28px !important;font-size:12px !important;min-width:28px !important;max-width:28px !important}.biz-card-mini.is-media .mini-preview{height:136px !important}.biz-card-mini.is-media .media-location-caption{padding:var(--loc-gap) 10px 8px !important}#business-list, .business-grid{padding:0 6px !important;width:100% !important;display:flex !important;flex-direction:column !important;align-items:stretch !important;box-sizing:border-box !important}}
-
-@media (max-width: 600px){.detail-title{font-size:1.8rem}.detail-header-image{height:250px}}
 
 @media screen and (max-width: 400px){.action-right{gap:4px}.btn-icon{width:30px;height:30px;font-size:12px}}
 
@@ -2230,13 +2137,11 @@ body.is-offline .map-wrapper::after{content:"📍 Kaart niet beschikbaar in offl
 
 @media (min-width: 1024px){.webcam-float-wrapper.is-zoomed{width:500px;height:281px;left:20px}}
 
-@media (max-width: 768px){.nav-sos-dropdown{position:static !important;width:100% !important;background:rgba(0,0,0,0.03) !important;box-shadow:none !important;border:none !important;padding:0 !important;margin:0 !important;display:none}.nav-sos-dropdown a{display:block !important;position:static !important;padding:10px 20px !important;width:100% !important;text-align:left !important;white-space:nowrap !important}.nav-sos-dropdown .phone-no{display:inline !important;margin-left:5px !important;font-size:13px !important;color:#666 !important}.nav-sos-dropdown a i{position:static !important;margin-right:10px !important;width:auto !important;display:inline-block !important}}
+@media (max-width: 768px){.nav-sos-dropdown{position:static !important;width:100% !important;background:rgba(0,0,0,0.03) !important;box-shadow:none !important;border:none !important;padding:0 !important;margin:0 !important;display:none}.nav-sos-dropdown a{display:block !important;position:static !important;padding:10px 20px !important;width:100% !important;text-align:left !important;white-space:nowrap !important}.nav-sos-dropdown a i{position:static !important;margin-right:10px !important;width:auto !important;display:inline-block !important}}
 
-@media (min-width: 769px){.nav-sos-dropdown{width:230px !important;display:none;position:absolute;right:-68px;left:auto;top:100%;background:white;box-shadow:0 8px 25px rgba(0,0,0,0.1);border-radius:8px;z-index:1000;border:1px solid #eee}.nav-emergency-item{position:relative}.nav-sos-dropdown .phone-no{display:block !important;font-size:11px !important;color:#888 !important;margin-top:2px}.nav-sos-dropdown a{display:block !important;flex-direction:column !important;align-items:flex-start !important;padding-left:45px !important;position:relative !important;padding:12px 15px 12px 45px !important;text-decoration:none;color:#333 !important;border-bottom:1px solid #f9f9f9;text-align:left !important}.nav-sos-dropdown a i{position:absolute !important;left:15px !important;top:15px !important;margin:0 !important;width:20px !important;text-align:center;color:#3498db}}
+@media (min-width: 769px){.nav-sos-dropdown{width:230px !important;display:none;position:absolute;right:-68px;left:auto;top:100%;background:white;box-shadow:0 8px 25px rgba(0,0,0,0.1);border-radius:8px;z-index:1000;border:1px solid #eee}.nav-emergency-item{position:relative}.nav-sos-dropdown a{display:block !important;flex-direction:column !important;align-items:flex-start !important;padding-left:45px !important;position:relative !important;padding:12px 15px 12px 45px !important;text-decoration:none;color:#333 !important;border-bottom:1px solid #f9f9f9;text-align:left !important}.nav-sos-dropdown a i{position:absolute !important;left:15px !important;top:15px !important;margin:0 !important;width:20px !important;text-align:center;color:#3498db}}
 
-@media (min-width: 769px) and (max-width: 1100px){.nav-sos-dropdown{width:100% !important;min-width:180px;right:0 !important;left:0 !important;transform:none !important}.nav-sos-dropdown a{padding:10px 10px 10px 35px !important;font-size:12px !important}.nav-sos-dropdown .phone-no{font-size:10px !important}.nav-sos-dropdown a i{left:10px !important;top:12px !important;font-size:12px !important}}
-
-@media (min-width: 991px){.phone-group{background:rgba(0, 0, 0, 0.05) !important;width:155px !important;min-width:155px !important;padding:2px 4px 2px 8px !important;border-radius:20px}}
+@media (min-width: 769px) and (max-width: 1100px){.nav-sos-dropdown{width:100% !important;min-width:180px;right:0 !important;left:0 !important;transform:none !important}.nav-sos-dropdown a{padding:10px 10px 10px 35px !important;font-size:12px !important}.nav-sos-dropdown a i{left:10px !important;top:12px !important;font-size:12px !important}}
 
 /* Legal / privacy prose */
 .legal-page{max-width:42rem;margin:0 auto;padding:28px 20px calc(var(--bottom-nav-h, 64px) + 48px);box-sizing:border-box;line-height:1.65;color:var(--text-main,#333)}
@@ -2316,28 +2221,6 @@ body.is-offline .map-wrapper::after{content:"📍 Kaart niet beschikbaar in offl
 .sheet-data-placeholder{padding:1.25rem 1rem;border-radius:10px;border:1px dashed var(--border,#cbd5e1);background:rgba(74,108,74,.04);color:var(--muted,#64748b);font-size:.9rem;line-height:1.55;text-align:center}
 
 /* Flights — static charter schedule (VOL / Nea Anchialos) */
-.flights-schedule-hint{display:flex;align-items:flex-start;gap:.5rem;margin:0 0 1rem;padding:.65rem .75rem;border-radius:10px;font-size:.875rem;line-height:1.45;color:var(--text-main,#334155);background:rgba(74,108,74,.09);border:1px solid rgba(74,108,74,.22);box-shadow:0 1px 6px rgba(0,0,0,.03);box-sizing:border-box}
-.flights-page .flights-schedule-hint{margin:0 8px 1rem}
-.flights-schedule-hint .fa-calendar-days{flex-shrink:0;margin-top:.1rem;color:var(--primary-olive,#4a6c4a)}
-.flights-schedule-hint-text{min-width:0}
-.flights-table-scroll{margin:0 -2px;padding:0;border-radius:12px;border:1px solid var(--border,#e2e8f0);background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.05);overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-.flights-page .flights-schedule-table{min-width:0}
-.flights-schedule-table{width:100%;min-width:34rem;border-collapse:collapse;font-size:.8125rem;line-height:1.35}
-.flights-schedule-table caption{padding:.7rem .9rem .55rem;text-align:left;font-weight:700;font-size:.85rem;color:var(--primary-olive,#4a6c4a);border-bottom:1px solid var(--border,#e8eef0)}
-.flights-schedule-table thead th{padding:.55rem .65rem;text-align:left;font-weight:600;font-size:.72rem;letter-spacing:.02em;text-transform:uppercase;color:#fff;background:linear-gradient(180deg,#4a6c4a 0%,#3d5a3d 100%);border-bottom:1px solid rgba(0,0,0,.12);white-space:nowrap}
-.flights-schedule-table thead th:first-child{border-radius:11px 0 0 0}
-.flights-schedule-table thead th:last-child{border-radius:0 11px 0 0}
-.flights-schedule-table tbody th,
-.flights-schedule-table tbody td{padding:.55rem .65rem;vertical-align:top;border-bottom:1px solid var(--border,#eef2f0);color:var(--text-main,#334155)}
-.flights-schedule-table tbody.flights-day-block tr:nth-child(even) td{background:rgba(74,108,74,.04)}
-.flights-schedule-table tbody.flights-day-block tr:not(:last-child) th,
-.flights-schedule-table tbody.flights-day-block tr:not(:last-child) td{border-bottom:1px solid var(--border,#eef2f0)}
-.flights-schedule-table tbody.flights-day-block tr:last-child th,
-.flights-schedule-table tbody.flights-day-block tr:last-child td{border-bottom:none}
-.flights-schedule-table tbody.flights-day-block + tbody.flights-day-block tr:first-child > th,
-.flights-schedule-table tbody.flights-day-block + tbody.flights-day-block tr:first-child > td{border-top:2px solid rgba(74,108,74,.28)}
-.flights-schedule-table tbody.flights-day-block:last-child tr:last-child th,
-.flights-schedule-table tbody.flights-day-block:last-child tr:last-child td{border-bottom:1px solid var(--border,#eef2f0)}
 .useful-numbers-page .useful-numbers-section{margin:0;padding:0}
 .useful-numbers-page .useful-numbers-section + .useful-numbers-section{margin-top:1.25rem}
 .useful-numbers-page .useful-numbers-heading{
@@ -2352,11 +2235,6 @@ body.is-offline .map-wrapper::after{content:"📍 Kaart niet beschikbaar in offl
 .useful-numbers-page .useful-numbers-stack .flights-day-heading{
   margin-inline:max(12px, env(safe-area-inset-left, 0px)) max(12px, env(safe-area-inset-right, 0px));
 }
-.useful-numbers-page .useful-numbers-desktop-only .flights-table-scroll{margin:0 0 .85rem}
-.useful-numbers-page .useful-numbers-desktop-only .flights-table-scroll:last-child{margin-bottom:0}
-.useful-numbers-page .flights-table-scroll{margin-bottom:0}
-.useful-numbers-page .flights-schedule-table{min-width:0;width:100%}
-.useful-numbers-page .flights-schedule-table tbody th{font-weight:600;text-align:left;width:58%;max-width:70%;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
 .useful-numbers-page .useful-num-dial{font-variant-numeric:tabular-nums;font-weight:700;color:var(--primary-olive,#4a6c4a);text-decoration:none;border-bottom:1px solid rgba(74,108,74,.35)}
 .useful-numbers-page .useful-num-dial:hover{border-bottom-color:var(--primary-olive,#4a6c4a)}
 .useful-numbers-page .useful-numbers-card.flights-card{padding:.4rem .55rem .45rem;margin:0 0 .35rem}
@@ -2446,45 +2324,6 @@ body.is-offline .map-wrapper::after{content:"📍 Kaart niet beschikbaar in offl
 }
 
 /* Business detail — magazine POC (.biz-detail-page) */
-.biz-detail-page{
-  background:#f8faf8!important;
-  background-image:none!important;
-  font-family:'Inter',sans-serif;color:#334155
-}
-.biz-detail-page main.sheet-data-page.biz-detail-page{
-  width:100%;max-width:1100px;margin-left:auto;margin-right:auto;box-sizing:border-box;
-  padding:clamp(24px,3vw,36px) clamp(16px,3vw,26px) calc(var(--bottom-nav-h,64px) + 24px)
-}
-.biz-detail-page .site-footer{margin-top:20px;padding-left:16px;padding-right:16px}
-.biz-detail-page .flights-page-head{margin-bottom:.85rem}
-.biz-detail-page .flights-page-title{letter-spacing:-.02em}
-.biz-detail-card{
-  display:block;margin:0;padding:0;overflow:hidden;
-  border:1px solid rgba(15,23,42,.08);border-radius:10px;background:#fff;
-  box-shadow:0 1px 8px rgba(15,23,42,.04)
-}
-.biz-detail-card__image-btn{
-  display:block;width:100%;padding:0;margin:0;border:none;background:none;
-  cursor:zoom-in;position:relative;text-align:left
-}
-.biz-detail-card__image-btn:focus-visible{outline:2px solid rgba(74,108,74,.55);outline-offset:2px}
-.biz-detail-card__image-btn::after{
-  content:'\f065';font-family:'Font Awesome 6 Free';font-weight:900;
-  position:absolute;right:.55rem;bottom:.55rem;width:2rem;height:2rem;
-  display:flex;align-items:center;justify-content:center;border-radius:8px;
-  font-size:.78rem;color:#fff;background:rgba(15,23,42,.45);
-  pointer-events:none;backdrop-filter:blur(4px)
-}
-.biz-detail-card>.biz-detail-card__image{
-  cursor:zoom-in;width:100%;height:min(54vw,360px);object-fit:cover;object-position:center 28%;
-  display:block;border-bottom:1px solid rgba(15,23,42,.06);
-  transition:object-position .25s ease
-}
-.biz-detail-card__image-btn .biz-detail-card__image{
-  width:100%;height:min(54vw,360px);object-fit:cover;object-position:center 28%;
-  display:block;border-bottom:1px solid rgba(15,23,42,.06);pointer-events:none;
-  transition:object-position .25s ease
-}
 .page-home-hub .biz-card-mini--magazine .magazine-link img,
 .page-wishlist .biz-card-mini--magazine .magazine-link img{
   transition:object-position .25s ease
@@ -2659,90 +2498,6 @@ body.is-offline .map-wrapper::after{content:"📍 Kaart niet beschikbaar in offl
   .photo-gallery-lightbox__strip-btn{width:2.55rem;height:2.55rem}
   .photo-gallery-lightbox .biz-detail-photo-lightbox__figure{margin-bottom:4.35rem;max-height:calc(92dvh - 5.35rem)}
 }
-.biz-detail-card__body{padding:1.15rem clamp(.75rem,2.5vw,.95rem) 1.05rem}
-.biz-detail-meta{
-  display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .55rem;
-  margin:0 0 .9rem;font-size:.72rem;font-weight:600;color:#64748b
-}
-.biz-detail-meta span{display:inline-flex;align-items:center;gap:.28rem}
-.biz-detail-meta i{font-size:.62rem;color:#94a3b8}
-.biz-detail-meta-sep{color:#cbd5e1;font-weight:400}
-.biz-detail-description{
-  margin:0 0 1rem;font-size:.8125rem;line-height:1.55;color:#334155;
-  text-align:left;font-style:normal
-}
-.biz-detail-contact.flights-card{
-  display:grid;grid-template-columns:max-content minmax(0,max-content);
-  column-gap:.65rem;align-items:center;
-  width:fit-content;max-width:100%;
-  padding:.4rem .55rem .5rem;margin:0;box-sizing:border-box
-}
-.biz-detail-contact-row{display:contents}
-.biz-detail-contact-label{
-  grid-column:1;padding:.32rem 0;
-  font-size:.76rem;font-weight:600;color:#334155;
-  display:inline-flex;align-items:center;gap:.32rem;white-space:nowrap
-}
-.biz-detail-contact-label i{color:#94a3b8;font-size:.68rem;width:1em;text-align:center;flex-shrink:0}
-.biz-detail-contact-row:not(:last-child) .biz-detail-contact-label{
-  border-bottom:1px solid rgba(15,23,42,.06);
-  padding-bottom:.38rem;margin-bottom:.02rem
-}
-.biz-detail-contact-row a{
-  grid-column:2;padding:.32rem 0;min-width:0;
-  font-size:.78rem;font-weight:700;color:#4a6c4a;text-align:left;
-  text-decoration:underline;text-decoration-color:rgba(74,108,74,.35);
-  text-underline-offset:.14em;border-bottom:none;
-  font-variant-numeric:tabular-nums;white-space:nowrap
-}
-.biz-detail-contact-row a[href^="mailto:"]{font-variant-numeric:normal}
-.biz-detail-contact-row a:hover{text-decoration-color:#4a6c4a}
-.biz-detail-contact-wrap{
-  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:flex-start;
-  gap:.5rem .65rem;width:100%
-}
-.biz-detail-contact-wrap .biz-detail-contact.flights-card{flex:0 1 auto}
-.biz-detail-contact-wrap .biz-detail-actions{
-  display:flex;flex-wrap:nowrap;align-items:center;gap:.4rem;
-  flex:0 0 auto;margin:0 0 0 auto;align-self:flex-end
-}
-.biz-detail-page .biz-detail-actions .btn-icon{
-  width:34px;height:34px;min-width:34px;max-width:34px;border-radius:8px;
-  border:1px solid rgba(15,23,42,.08)!important;
-  background:rgba(15,23,42,.04)!important;color:#475569!important;
-  box-shadow:none!important;font-size:14px;transition:background .15s ease,color .15s ease,border-color .15s ease
-}
-.biz-detail-page .biz-detail-actions .btn-icon.review-btn,
-.biz-detail-page .biz-detail-actions .btn-icon.nav-btn-action,
-.biz-detail-page .biz-detail-actions .btn-icon.share-btn-action{
-  color:#475569!important;background:rgba(15,23,42,.04)!important
-}
-.biz-detail-page .biz-detail-actions .share-btn{
-  position:static;top:auto;left:auto;width:34px;height:34px;min-width:34px;max-width:34px;
-  border-radius:8px;padding:0
-}
-.biz-detail-page .biz-detail-actions .share-btn i{font-size:14px;color:inherit!important}
-@media (hover:hover) and (pointer:fine){
-  .biz-detail-page .biz-detail-actions .btn-icon:hover{
-    background:rgba(74,108,74,.12)!important;border-color:rgba(74,108,74,.28)!important;
-    color:#2d5a27!important;transform:none;box-shadow:none!important
-  }
-}
-.biz-detail-page .biz-detail-actions .btn-icon:active{transform:scale(.97)}
-@media (min-width:768px){
-  .biz-detail-page main.sheet-data-page.biz-detail-page{
-    padding-left:clamp(26px,3vw,38px);padding-right:clamp(26px,3vw,38px)
-  }
-  .biz-detail-card>.biz-detail-card__image,
-  .biz-detail-card__image-btn .biz-detail-card__image{height:min(36vw,420px);object-position:center 26%}
-  .biz-detail-contact.flights-card{
-    column-gap:.7rem;padding:.32rem .72rem .48rem;
-    max-width:min(100%,28rem)
-  }
-}
-
-.flights-reviewed{margin:0;font-size:.75rem;color:var(--muted,#64748b);text-align:center}
-.flights-reviewed time{font-weight:600;color:var(--text-main,#334155)}
 
 /* Flights — page chrome */
 .flights-page-head{margin:0 0 1rem;padding:0 0 1rem;border-bottom:1px solid rgba(74,108,74,.2);background:linear-gradient(180deg,rgba(74,108,74,.06) 0%,transparent 100%);border-radius:12px 12px 0 0;margin-left:-4px;margin-right:-4px;padding-left:12px;padding-right:12px;padding-top:.35rem}
@@ -2760,23 +2515,11 @@ body.is-offline .map-wrapper::after{content:"📍 Kaart niet beschikbaar in offl
 .flights-kicker-sep{opacity:.45;padding:0 .15rem}
 .flights-page-lead{margin:.55rem 0 0;font-size:.8125rem;line-height:1.45;color:var(--muted,#64748b);max-width:36em;margin-inline-start:max(4px, env(safe-area-inset-left, 0px))}
 .flights-page-lead--mobile{display:none}
-.flights-airport-locate{margin:.65rem 0 0;margin-inline-start:max(4px, env(safe-area-inset-left, 0px));padding:.65rem .75rem;border-radius:10px;border:1px solid rgba(74,108,74,.16);background:rgba(255,255,255,.72);box-shadow:0 1px 6px rgba(0,0,0,.03)}
-.flights-maps-link{display:inline-flex;align-items:center;gap:.4rem;font-size:.8125rem;font-weight:700;color:var(--primary-olive,#4a6c4a);text-decoration:none;border-bottom:1px solid rgba(74,108,74,.32);padding-bottom:1px;margin:0 0 .5rem}
-.flights-maps-link:hover{border-bottom-color:var(--primary-olive,#4a6c4a)}
-.flights-airport-blurb{margin:0;font-size:.78rem;line-height:1.5;color:var(--muted,#64748b)}
-.flights-afterword{margin:1.1rem 0 0;padding:1rem .85rem 1rem;border-radius:12px;border:1px solid rgba(74,108,74,.18);background:linear-gradient(165deg,rgba(248,250,248,.95) 0%,#fff 55%);box-shadow:0 2px 12px rgba(0,0,0,.04)}
-.flights-schedule-disclaimer{margin:0 0 .75rem;font-size:.78rem;line-height:1.45;color:var(--muted,#64748b)}
-.flights-crosslink-bottom{margin:.75rem 0 0;padding-top:.75rem;border-top:1px solid var(--border,#e8eef0);font-size:.8125rem;line-height:1.45}
-.flights-crosslink-bottom a{color:var(--primary-olive,#4a6c4a);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(74,108,74,.35)}
-.flights-crosslink-bottom a:hover{border-bottom-color:var(--primary-olive,#4a6c4a)}
-.flights-crosslink-note{color:var(--muted,#64748b);font-weight:400}
 .flights-page .flights-stack{display:none}
 @media (max-width:767px){
   .flights-page .flights-page-lead--desktop{display:none}
   .flights-page .flights-page-lead--mobile{display:block}
-  .flights-page .flights-crosslink-bottom{display:none}
   .flights-page .flights-stack{display:block;margin:0 auto .25rem;max-width:min(100% - 1.25rem,21.5rem);padding:0 .125rem}
-  .flights-page .flights-table-scroll{display:none!important}
 }
 .useful-numbers-page .flights-stack{
   display:block!important;margin:0 auto .5rem;
@@ -2790,117 +2533,10 @@ body.is-offline .map-wrapper::after{content:"📍 Kaart niet beschikbaar in offl
 .flights-day-heading{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--primary-olive,#4a6c4a);margin:0 0 .35rem;padding-bottom:.2rem;border-bottom:1px solid rgba(74,108,74,.22);font-weight:800}
 .flights-card{border:1px solid var(--border,#e2e8f0);border-radius:10px;padding:.4rem .55rem .45rem;margin:0 0 .35rem;background:#fff;box-shadow:0 1px 8px rgba(0,0,0,.04)}
 .info-hub-page .info-hub-card.flights-card{padding:.38rem 1.55rem .38rem .5rem}
-.flights-card-route{margin:0 0 .3rem;font-size:.8125rem;font-weight:600;color:var(--text-main,#334155);line-height:1.3}
-.flights-route-iata{display:inline-block;margin-left:.15rem;padding:.06rem .32rem;border-radius:4px;font-size:.65rem;font-weight:800;letter-spacing:.05em;color:var(--primary-olive,#4a6c4a);background:rgba(74,108,74,.11);vertical-align:middle;line-height:1.2}
-.flights-card-meta{display:flex;align-items:stretch;gap:.35rem .4rem;margin:0}
-.flights-meta-pair{display:flex;flex:1 1 auto;gap:.28rem;min-width:0}
-.flights-meta-bit{flex:1;min-width:0}
-.flights-meta-bit dt{margin:0;font-size:.58rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted,#64748b);font-weight:700;line-height:1.15}
-.flights-meta-bit dd{margin:0;font-variant-numeric:tabular-nums;font-weight:700;color:var(--text-main,#334155);font-size:.78rem;line-height:1.2}
-.flights-meta-season{flex:0 0 38%;max-width:9.5rem;margin:0;padding:0 0 0 .45rem;border-left:1px solid rgba(74,108,74,.2);display:flex;flex-direction:column;justify-content:center;text-align:right;min-width:0}
-.flights-meta-season dt{margin:0;font-size:.58rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted,#64748b);font-weight:700;line-height:1.15}
-.flights-meta-season dd{margin:.05rem 0 0;font-variant-numeric:tabular-nums;font-weight:600;color:var(--text-main,#334155);font-size:.72rem;line-height:1.25}
 
 /* Flights — KTEL shuttle + direction switch */
-.flights-direction-wrap{margin:0 8px .85rem;max-width:min(100% - 1.25rem,21.5rem);margin-left:auto;margin-right:auto}
-.flights-direction-toggle{margin:0!important;padding:0!important;max-width:100%}
-.flights-direction-toggle .view-toggle-btn{display:inline-flex;align-items:center;justify-content:center;gap:.3rem;font-size:11px;padding:8px 10px}
-.flights-direction-toggle .view-toggle-btn .fa-solid{font-size:.72rem;opacity:.9}
-.flights-schedule-grid{display:grid;grid-template-columns:1fr 1fr minmax(4.8rem,36%);gap:.3rem .35rem;align-items:stretch;margin:0}
-.flights-schedule-col{display:flex;flex-direction:column;gap:.28rem;min-width:0}
-.flights-schedule-col--season{border-left:1px solid rgba(74,108,74,.2);padding-left:.4rem;display:flex;flex-direction:column;justify-content:center;text-align:right;min-width:0}
-.flights-slot{padding:.32rem .38rem;border-radius:8px;border:1px solid var(--border,#e2e8f0);background:#fff;min-height:2.7rem;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
-.flights-slot-label{display:block;margin:0 0 .12rem;font-size:.56rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--muted,#64748b);line-height:1.2}
-.flights-slot-label .fa-solid{margin-right:.18rem;color:var(--primary-olive,#4a6c4a);font-size:.58rem}
-.flights-slot-label--season{text-align:right}
-.flights-slot-value{display:block;margin:0;font-variant-numeric:tabular-nums;font-weight:800;font-size:.82rem;line-height:1.15;color:var(--text-main,#334155)}
-.flights-slot-value--season{font-size:.72rem;font-weight:600;line-height:1.25}
-.flights-slot--empty .flights-slot-value{font-size:.78rem;font-weight:800;color:var(--text-main,#334155)}
-.flights-card--timeline{padding:.42rem .55rem .45rem}
-.flights-timeline-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.45rem .32rem;margin:.1rem 0 .25rem}
-.flights-timeline-track{min-width:0;padding:.35rem .48rem .32rem .5rem;border-radius:8px;border:1px solid rgba(74,108,74,.14);background:rgba(248,250,248,.65);box-sizing:border-box}
-.flights-timeline-track-title{margin:0 0 .28rem;font-size:.58rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--primary-olive,#4a6c4a);line-height:1.2}
-.flights-timeline-pair .flights-timeline-track-title{font-size:.52rem;letter-spacing:.01em;line-height:1.2;white-space:nowrap}
-.flights-timeline-solo{margin:.1rem 0 .25rem}
-.flights-timeline-track--solo{width:100%;box-sizing:border-box}
-.flights-timeline{list-style:none;margin:0;padding:0}
-.flights-timeline-step{display:grid;grid-template-columns:2.45rem .5rem minmax(0,1fr);column-gap:.35rem;align-items:center;position:relative;padding:0 0 .34rem;min-height:1.25rem}
-.flights-timeline-pair .flights-timeline-step{grid-template-columns:2.2rem .48rem minmax(0,1fr);column-gap:.42rem}
-.flights-timeline-pair .flights-timeline-time{font-size:.74rem}
-.flights-timeline-step--last{padding-bottom:0}
-.flights-timeline-time-col{text-align:right;min-width:0;width:100%;line-height:1.15;padding-right:.1rem;box-sizing:border-box}
-.flights-timeline-pair .flights-timeline-time-col{padding-right:.18rem}
-.flights-timeline-step--empty .flights-timeline-time-col{visibility:hidden}
-.flights-timeline-rail{position:relative;align-self:stretch;display:flex;justify-content:center;min-height:100%}
-.flights-timeline-dot{width:.4rem;height:.4rem;align-self:center;margin:0;border-radius:50%;border:2px solid var(--primary-olive,#4a6c4a);background:#fff;box-sizing:border-box;position:relative;z-index:1;flex-shrink:0}
-.flights-timeline-step:not(.flights-timeline-step--last) .flights-timeline-rail::after{content:'';position:absolute;left:50%;top:calc(50% + .22rem);bottom:-.34rem;width:2px;margin-left:-1px;background:rgba(74,108,74,.22)}
-.flights-timeline-time{display:block;font-variant-numeric:tabular-nums;font-weight:800;font-size:.8rem;color:var(--text-main,#334155);line-height:1.15;white-space:nowrap}
-.flights-timeline-action{display:flex;align-items:flex-start;gap:.12rem;min-width:0;font-size:.68rem;font-weight:600;color:var(--muted,#64748b);line-height:1.2}
-.flights-timeline-action--empty{font-weight:800;color:var(--text-main,#334155)}
-.flights-timeline-action .fa-solid{flex-shrink:0;margin-top:.12rem;color:var(--primary-olive,#4a6c4a);font-size:.6rem}
-.flights-timeline-action-text{min-width:0;flex:1 1 auto;white-space:nowrap;overflow-wrap:normal;word-break:keep-all;line-height:1.15}
-.flights-timeline-pair .flights-timeline-action{font-size:.62rem}
-:lang(el) .flights-timeline-pair .flights-timeline-action{font-size:.59rem}
-.flights-card--timeline .flights-card-season-line{margin-top:.12rem}
-.flights-journey{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:.3rem;align-items:stretch;margin:.35rem 0 .25rem}
-.flights-journey .flights-slot{min-height:3.1rem}
-.flights-journey-arrow{display:flex;align-items:center;justify-content:center;align-self:center;font-weight:800;font-size:.85rem;color:rgba(74,108,74,.45);padding:0 .02rem}
-.flights-card--journey .flights-card-meta{display:none}
-.flights-card-season-line{margin:.35rem 0 0;font-size:.7rem;color:var(--muted,#64748b)}
-.flights-card-season-line span{font-weight:700;text-transform:uppercase;letter-spacing:.03em;font-size:.58rem;margin-right:.25rem}
-.flights-bus-empty{color:var(--text-main,#334155);font-weight:700;font-size:.72rem;white-space:nowrap}
-.flights-schedule-table--shuttle{min-width:0;width:100%;table-layout:fixed}
-.flights-schedule-table--shuttle thead th{white-space:normal;line-height:1.2;padding:.5rem .35rem .55rem;font-size:.66rem;vertical-align:bottom;overflow:hidden}
-.flights-schedule-table--shuttle thead th.flights-th-time,
-.flights-schedule-table--shuttle thead th.flights-th-bus{text-align:center}
-.flights-th-stack{display:grid;grid-template-rows:.8rem auto;row-gap:.1rem;align-items:end;width:100%;max-width:100%;min-height:2.15rem;box-sizing:border-box}
-.flights-th-stack--bus{grid-template-rows:.8rem auto .55rem;min-height:2.35rem}
-.flights-th-stack-icon{display:flex;align-items:center;justify-content:center;height:.8rem;line-height:1;align-self:end}
-.flights-th-stack-label{display:block;line-height:1.15;align-self:end;text-align:inherit;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.flights-th-ktel-line{font-size:.52rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.88;line-height:1;text-align:center;align-self:start}
-.flights-th-day .flights-th-stack,
-.flights-th-route .flights-th-stack{justify-items:start;text-align:left}
-.flights-th-season .flights-th-stack{justify-items:end;text-align:right}
-.flights-th-time .flights-th-stack,
-.flights-th-bus .flights-th-stack{justify-items:center;text-align:center;margin:0 auto}
-.flights-th-stack-icon .fa-solid{font-size:.72rem;opacity:.92;line-height:1}
-.flights-schedule-table--shuttle .flights-col-day,
-.flights-schedule-table--shuttle .flights-th-day{width:6%;white-space:nowrap;font-size:.78rem}
-.flights-schedule-table--shuttle .flights-time,
-.flights-schedule-table--shuttle .flights-th-time{width:7%;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:center}
-.flights-schedule-table--shuttle .flights-col-bus,
-.flights-schedule-table--shuttle .flights-th-bus{width:10%;white-space:nowrap;text-align:center}
-.flights-schedule-table--shuttle .flights-col-season,
-.flights-schedule-table--shuttle .flights-th-season{width:22%;white-space:nowrap;font-size:.74rem;line-height:1.3;text-align:right;padding-right:.5rem}
-.flights-schedule-table--shuttle .flights-col-route,
-.flights-schedule-table--shuttle .flights-th-route{overflow-wrap:break-word;word-break:normal;hyphens:auto;-webkit-hyphens:auto}
-.flights-schedule-table--shuttle.flights-schedule-table--mode-all .flights-col-route,
-.flights-schedule-table--shuttle.flights-schedule-table--mode-all .flights-th-route{width:38%}
-.flights-schedule-table--shuttle.flights-schedule-table--mode-arriving .flights-col-route,
-.flights-schedule-table--shuttle.flights-schedule-table--mode-arriving .flights-th-route,
-.flights-schedule-table--shuttle.flights-schedule-table--mode-departing .flights-col-route,
-.flights-schedule-table--shuttle.flights-schedule-table--mode-departing .flights-th-route{width:56%}
-.flights-schedule-table--shuttle .flights-route-iata{font-size:.58rem;padding:.04rem .24rem;white-space:nowrap}
-.flights-season-range{display:inline-block;font-variant-numeric:tabular-nums;white-space:nowrap}
-.flights-col-season{padding-right:.5rem!important}
-@media (min-width:768px){
-  .flights-page .flights-table-scroll{max-width:none;margin-left:0;margin-right:0;overflow-x:visible}
-  .flights-page .flights-afterword{max-width:none;margin-left:0;margin-right:0}
-  .flights-page .flights-direction-wrap{max-width:none;margin-left:0;margin-right:0}
-  .flights-page .flights-schedule-hint{margin-left:0;margin-right:0}
-  .flights-schedule-table--shuttle{font-size:.8rem}
-  .flights-schedule-table--shuttle thead th{font-size:.68rem}
-}
-@media screen and (max-width:767px){
-  .flights-page .flights-direction-wrap{margin:0 auto .75rem;max-width:min(100% - 1.25rem,21.5rem)}
-  .flights-card--journey{padding:.45rem .55rem .5rem}
-  .flights-schedule-grid{grid-template-columns:1fr 1fr minmax(4.2rem,34%)}
-}
 
 /* Pelion cultural events (events.html) — same table/stack pattern as flights */
-.flights-schedule-table.events-cultural-table{min-width:min(100%,40rem)}
-.flights-schedule-table.events-cultural-table tbody td.events-col-when{white-space:nowrap;font-weight:600;font-size:.8rem;color:var(--text-main,#334155)}
-.flights-schedule-table.events-cultural-table tbody th.events-col-village{font-weight:800}
 .events-col-details{font-size:.8125rem;line-height:1.45;color:var(--text-main,#334155)}
 .events-page .flights-stack{
   display:block!important;margin:0 auto .5rem;
@@ -3070,6 +2706,3 @@ body.is-offline .map-wrapper::after{content:"📍 Kaart niet beschikbaar in offl
 .pwa-update-banner{position:fixed;top:0;left:0;right:0;z-index:10002;padding:calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;background:var(--primary-olive-dark);color:var(--card-bg);font-family:inherit;font-size:14px;font-weight:700;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.15);animation:slideDown .25s ease-out}
 @media (prefers-reduced-motion:reduce){.pwa-update-banner{animation:none}}
 /* Vooraf vastgelegd zwaartepunt op bedrijfspagina's (inline --focus-* via intern tools/images/compute-focus.mjs): geen verspringen */
-img.biz-detail-card__image[style*="--focus-m"]{object-position:var(--focus-m)}
-@media (min-width:768px){img.biz-detail-card__image[style*="--focus-t"]{object-position:var(--focus-t)}}
-@media (min-width:992px){img.biz-detail-card__image[style*="--focus-d"]{object-position:var(--focus-d)}}
