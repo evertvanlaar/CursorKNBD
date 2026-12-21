@@ -52,7 +52,7 @@ const WARM_DATA = [
 ];
 const WARM_SCRIPTS = [`/events-page.js?v=${VERSION}`, `/flights-page.js?v=${VERSION}`];
 // Afbeeldingen uit style.css (hero, achtergrond). Eigen <img> op de pagina's worden er tijdens het ophalen bij gezocht.
-const WARM_IMAGES = ['/villageoverview.jpg', '/pix/bg.webp', '/logo.png', '/favicon.png'];
+const WARM_IMAGES = ['/pix/hero/villageoverview-1600.webp', '/pix/hero/villageoverview-2048.webp', '/pix/bg.webp', '/logo.png', '/favicon.png'];
 const WARM_MARKER = '/__offline-warm';   // in PAGES_CACHE: welke versie is al volledig opgehaald
 const WARM_CONCURRENCY = 3;
 
@@ -168,6 +168,10 @@ function cacheThenRefresh(event, o) {
  * welke maat de browser kiest (srcset) hangt af van scherm en pixeldichtheid.
  */
 function pixFallback(pathname, isImage) {
+  // Hoofdfoto homepage (stap 8a-3): offline de andere bewaarde maat, nooit nophoto als achtergrond.
+  if (pathname.startsWith('/pix/hero/')) {
+    return matchFirst([PIX_CACHE], ['/pix/hero/villageoverview-1600.webp', '/pix/hero/villageoverview-2048.webp']);
+  }
   const m = pathname.match(/^\/pix\/(?:w\d+\/)?([^/]+)\.(jpe?g|png|webp)$/i);
   const keys = m
     ? [`/pix/w960/${m[1]}.webp`, `/pix/w480/${m[1]}.webp`, `/pix/${m[1]}.jpg`, `/pix/${m[1]}.jpeg`, `/pix/${m[1]}.png`, `/pix/${m[1]}.webp`]

@@ -2701,4 +2701,20 @@ body.is-offline .map-wrapper::after{content:"📍 Kaart niet beschikbaar in offl
 /* PWA auto-update: melding bovenaan vlak voor automatisch herladen (app.js) */
 .pwa-update-banner{position:fixed;top:0;left:0;right:0;z-index:10002;padding:calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;background:var(--primary-olive-dark);color:var(--card-bg);font-family:inherit;font-size:var(--kn-text-base);font-weight:700;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.15);animation:slideDown .25s ease-out}
 @media (prefers-reduced-motion:reduce){.pwa-update-banner{animation:none}}
-/* Vooraf vastgelegd zwaartepunt op bedrijfspagina's (inline --focus-* via intern tools/images/compute-focus.mjs): geen verspringen */
+/* Vooraf vastgelegd zwaartepunt op bedrijfspagina's (inline --focus-* via tools/images/photos.mjs en tools/build/build-site.mjs): geen verspringen */
+
+/* Stap 8a-2: compacte kop. Mobiel 100 → 56 px, desktop 107 → ±63 px. De kop scrolt mee weg, zoals voorheen. */
+.site-header{padding:0}
+.main-nav,.main-nav:has(.logo--with-tag){padding-top:var(--kn-space-2);padding-bottom:var(--kn-space-2)}
+.nav-container{padding-top:6px;padding-bottom:6px}
+@media screen and (max-width:991px){
+  .nav-container{padding:6px 20px !important}
+  .nav-container:has(.logo--with-tag){padding:6px 12px !important}
+}
+
+/* Stap 8a-3: hoofdfoto als WebP in twee maten (pix/hero/, gemaakt uit villageoverview.jpg; die blijft voor manifest en og:image).
+   Zelfde mediaregels als de preload in index.html / index-el.html. */
+.hero-section{background-image:linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.1)), url('pix/hero/villageoverview-1600.webp')}
+@media (min-width:768px) and (min-resolution:1.5dppx), (min-width:1600px){
+  .hero-section{background-image:linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.1)), url('pix/hero/villageoverview-2048.webp')}
+}
