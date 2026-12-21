@@ -856,7 +856,7 @@ function rewriteDomPixImagesToSameOrigin(root = document) {
 }
 
 // --- STAP 2: VERSIE-BEHEER (SLECHTS OP 1 PLEK AANPASSEN) ---
-const APP_VERSION = '3.1.157'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
+const APP_VERSION = '3.1.158'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
 let CURRENT_APP_VERSION = APP_VERSION; 
 
 if ('serviceWorker' in navigator) {
@@ -7554,7 +7554,7 @@ window.addEventListener('appinstalled', () => {
 
     const script = document.createElement('script');
     script.async = true;
-    script.src = 'https://cdn.jsdelivr.net/npm/web-vitals@4.2.4/dist/web-vitals.iife.js';
+    script.src = '/vendor/web-vitals-4.2.4.iife.js'; // zelf gehost (was cdn.jsdelivr.net)
     script.onload = startWebVitals;
     script.onerror = function () {
         console.warn('[Kalanera] web-vitals niet geladen — CWV-meting overgeslagen');

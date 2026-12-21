@@ -1,6 +1,6 @@
 // service-worker.js
-const VERSION = '3.1.157'; // Dit sturen we naar de Sheet
-const CACHE_NAME = 'kalanera-cache-v3.1.157'; // Per versie: app.js/style.css?v=…, manifest, iconen
+const VERSION = '3.1.158'; // Dit sturen we naar de Sheet
+const CACHE_NAME = 'kalanera-cache-v3.1.158'; // Per versie: app.js/style.css?v=…, manifest, iconen
 
 // Vaste namen (niet per versie): blijven na een deploy staan, zodat de app offline blijft werken.
 // Network-first houdt ze online actueel. Bij een wijziging van de cache-opbouw: -v1 ophogen.
@@ -218,6 +218,14 @@ async function warmOffline() {
               if (u.origin !== self.location.origin || u.pathname.startsWith('/photogallery/full/')) continue;
               if (!/\.(jpe?g|png|gif|webp|svg|avif)$/i.test(u.pathname)) continue;
               if (!seenImages.has(u.pathname)) { seenImages.add(u.pathname); laterImages.push(imageJob(u.pathname)); }
+            }
+            // Eigen stylesheets/scripts met ?v= (o.a. css/<pagina>.css sinds 3.1.158): in de versie-cache.
+            for (const m of html.matchAll(/(?:href|src)="([^"]+\.(?:css|js)\?v=[^"]+)"/g)) {
+              let u;
+              try { u = new URL(m[1].replace(/&amp;/g, '&'), self.location.origin + key); } catch { continue; }
+              if (u.origin !== self.location.origin) continue;
+              const rel = u.pathname + u.search;
+              if (!seenImages.has(rel)) { seenImages.add(rel); laterImages.push({ url: rel, cache: CACHE_NAME, optional: true }); }
             }
             for (const m of html.matchAll(/href="(https:\/\/(?:fonts\.googleapis\.com|cdnjs\.cloudflare\.com)\/[^"]+)"/g)) {
               extCss.add(m[1].replace(/&amp;/g, '&'));
