@@ -1,5 +1,91 @@
-/* version 3.1.156 */
-@import url('https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap');
+/* version 3.1.157 */
+/* fonts:start — gegenereerd door CursorKNBD-intern/tools/fonts/build-fonts.mjs; niet met de hand wijzigen */
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/inter-greek-ext.woff2) format('woff2');unicode-range:U+1F00-1FFF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/inter-greek.woff2) format('woff2');unicode-range:U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Kalam';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/kalam-700-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Kalam';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/kalam-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Font Awesome 6 Free";font-style:normal;font-weight:900;font-display:block;src:url(/fonts/fa-solid-900-subset.woff2) format("woff2")}
+@font-face{font-family:"Font Awesome 6 Free";font-style:normal;font-weight:400;font-display:block;src:url(/fonts/fa-regular-400-subset.woff2) format("woff2")}
+@font-face{font-family:"Font Awesome 6 Brands";font-style:normal;font-weight:400;font-display:block;src:url(/fonts/fa-brands-400-subset.woff2) format("woff2")}
+.fa{font-family:var(--fa-style-family,"Font Awesome 6 Free");font-weight:var(--fa-style,900)}
+.fa,.fa-brands,.fa-regular,.fa-solid,.fab,.far,.fas{-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing:antialiased;display:var(--fa-display,inline-block);font-style:normal;font-variant:normal;line-height:1;text-rendering:auto}
+.fa-brands:before,.fa-regular:before,.fa-solid:before,.fa:before,.fab:before,.far:before,.fas:before{content:var(--fa)}
+.fa-classic,.fa-regular,.fa-solid,.far,.fas{font-family:"Font Awesome 6 Free"}
+.fa-brands,.fab{font-family:"Font Awesome 6 Brands"}
+.fa-trash-can{--fa:"\f2ed"}
+.fa-calendar-days{--fa:"\f073"}
+.fa-beer{--fa:"\f0fc"}
+.fa-cloud{--fa:"\f0c2"}
+.fa-cut{--fa:"\f0c4"}
+.fa-compass{--fa:"\f14e"}
+.fa-campground{--fa:"\f6bb"}
+.fa-share-nodes{--fa:"\f1e0"}
+.fa-shopping-bag{--fa:"\f290"}
+.fa-pills{--fa:"\f484"}
+.fa-umbrella-beach{--fa:"\f5ca"}
+.fa-globe{--fa:"\f0ac"}
+.fa-star{--fa:"\f005"}
+.fa-running{--fa:"\f70c"}
+.fa-glass-cheers{--fa:"\f79f"}
+.fa-map-location-dot{--fa:"\f5a0"}
+.fa-check-circle{--fa:"\f058"}
+.fa-spa{--fa:"\f5bb"}
+.fa-arrows-rotate{--fa:"\f021"}
+.fa-bread-slice{--fa:"\f7ec"}
+.fa-heart{--fa:"\f004"}
+.fa-mobile-alt{--fa:"\f3cd"}
+.fa-plane-departure{--fa:"\f5b0"}
+.fa-route{--fa:"\f4d7"}
+.fa-shopping-basket{--fa:"\f291"}
+.fa-bus{--fa:"\f207"}
+.fa-phone{--fa:"\f095"}
+.fa-tag{--fa:"\f02b"}
+.fa-envelope{--fa:"\f0e0"}
+.fa-circle-info{--fa:"\f05a"}
+.fa-plane-arrival{--fa:"\f5af"}
+.fa-shopping-cart{--fa:"\f07a"}
+.fa-person-hiking{--fa:"\f6ec"}
+.fa-images{--fa:"\f302"}
+.fa-cloud-rain{--fa:"\f73d"}
+.fa-download{--fa:"\f019"}
+.fa-id-card{--fa:"\f2c2"}
+.fa-house{--fa:"\f015"}
+.fa-utensils{--fa:"\f2e7"}
+.fa-sun{--fa:"\f185"}
+.fa-ellipsis{--fa:"\f141"}
+.fa-car{--fa:"\f1b9"}
+.fa-bed{--fa:"\f236"}
+.fa-location-dot,.fa-map-marker-alt{--fa:"\f3c5"}
+.fa-search{--fa:"\f002"}
+.fa-chevron-down{--fa:"\f078"}
+.fa-user-shield{--fa:"\f505"}
+.fa-share-square{--fa:"\f14d"}
+.fa-xmark{--fa:"\f00d"}
+.fa-chevron-left{--fa:"\f053"}
+.fa-chevron-right{--fa:"\f054"}
+.fa-circle-plus{--fa:"\f055"}
+.fa-check{--fa:"\f00c"}
+.fa-briefcase{--fa:"\f0b1"}
+.fa-calendar-day{--fa:"\f783"}
+.fa-hotel{--fa:"\f594"}
+.fa-coffee{--fa:"\f0f4"}
+.fa-cloud-sun{--fa:"\f6c4"}
+.fa-plane{--fa:"\f072"}
+.fa-masks-theater{--fa:"\f630"}
+.fa-video{--fa:"\f03d"}
+:host,:root{--fa-style-family-brands:"Font Awesome 6 Brands";--fa-font-brands:normal 400 1em/1 "Font Awesome 6 Brands"}
+.fa-brands,.fab{font-weight:400}
+.fa-safari{--fa:"\f267"}
+.fa-apple{--fa:"\f179"}
+.fa-facebook-f{--fa:"\f39e"}
+.fa-google-play{--fa:"\f3ab"}
+:host,:root{--fa-font-regular:normal 400 1em/1 "Font Awesome 6 Free"}
+.fa-regular,.far{font-weight:400}
+:host,:root{--fa-style-family-classic:"Font Awesome 6 Free";--fa-font-solid:normal 900 1em/1 "Font Awesome 6 Free"}
+.fa-solid,.fas{font-weight:900}
+/* fonts:end */
 @keyframes slideDown{from{transform: translateY(-100%)}to{transform: translateY(0)}}
 
 @keyframes slideDown{from{transform: translate(-50%, -100%); opacity: 0}to{transform: translate(-50%, 0); opacity: 1}}

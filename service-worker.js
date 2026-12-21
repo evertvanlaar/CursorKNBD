@@ -1,6 +1,6 @@
 // service-worker.js
-const VERSION = '3.1.156'; // Dit sturen we naar de Sheet
-const CACHE_NAME = 'kalanera-cache-v3.1.156'; // Per versie: app.js/style.css?v=…, manifest, iconen
+const VERSION = '3.1.157'; // Dit sturen we naar de Sheet
+const CACHE_NAME = 'kalanera-cache-v3.1.157'; // Per versie: app.js/style.css?v=…, manifest, iconen
 
 // Vaste namen (niet per versie): blijven na een deploy staan, zodat de app offline blijft werken.
 // Network-first houdt ze online actueel. Bij een wijziging van de cache-opbouw: -v1 ophogen.
@@ -234,11 +234,16 @@ async function warmOffline() {
   // Tweede ronde: afbeeldingen die in de pagina's stonden.
   jobs.push(...laterImages);
   await Promise.all(Array.from({ length: WARM_CONCURRENCY }, worker));
-  // style.css laadt zelf nog een Google Fonts-stylesheet (@import, Kalam).
+  // Lettertypen uit style.css: eigen /fonts/*.woff2 (sinds 3.1.157) en eventueel nog een Google Fonts-@import.
   try {
     const css = await fetch(`/style.css?v=${VERSION}`).then((x) => x.text());
     for (const m of css.matchAll(/@import\s+url\(\s*['"]?(https:\/\/fonts\.googleapis\.com\/[^'")]+)['"]?\s*\)/g)) extCss.add(m[1]);
-  } catch { /* ignore */ }
+    const ext = await caches.open(EXT_CACHE);
+    for (const font of new Set([...css.matchAll(/url\(\s*['"]?(\/fonts\/[^'")]+\.woff2)['"]?\s*\)/g)].map((m) => m[1]))) {
+      const res = await fetch(font, { cache: 'no-cache' }).catch(() => null);
+      if (res && res.ok) await ext.put(font, res); else failed++;
+    }
+  } catch { failed++; }
   if (!(await warmExternal(extCss))) failed++;
   await caches.open(PIX_CACHE).then((c) => trimCache(c, PIX_CACHE_MAX_ENTRIES));
   await caches.open(IMAGE_CACHE).then((c) => trimCache(c, IMAGE_CACHE_MAX_ENTRIES));
@@ -394,6 +399,12 @@ self.addEventListener('fetch', (event) => {
           .then((hit) => hit || (isImage ? matchFirst([PIX_CACHE, CACHE_NAME], ['/pix/nophoto.jpg', '/icon-512.png']) : undefined));
       }
     });
+    return;
+  }
+
+  // Eigen lettertypen (/fonts/, sinds 3.1.157): vaste cache, net als de externe lettertypen.
+  if (path.startsWith('/fonts/')) {
+    staleWhileRevalidate(event, EXT_CACHE, EXT_CACHE_MAX_ENTRIES);
     return;
   }
 
