@@ -161,3 +161,9 @@ html[data-theme="dark"] .v2.bus-page-poc .bus-timeline-jumpbar__btn.is-active,ht
 .v2.bus-page-poc .bus-container--full .bus-timeline__item--next{grid-template-columns:64px minmax(0,1fr) auto!important}
 .v2.bus-page-poc .bus-container--full .bus-timeline__item--next::after{content:"Next";display:inline-block!important;position:static!important;grid-column:3;grid-row:1;align-self:center;padding:3px 10px;border-radius:999px;background:var(--v2-gulf-soft);color:var(--v2-gulf);font:600 12px/1.3 Inter,sans-serif;white-space:nowrap}
 html[lang="el"] .v2.bus-page-poc .bus-container--full .bus-timeline__item--next::after{content:"Επόμενο"}
+/* Ronde 5: opmerking "vraag de chauffeur" leesbaar in licht en donker; contactregel op één regel */
+.v2.bus-page-poc .bus-note--lowfreq{display:flex!important;align-items:center;gap:8px;margin:8px 0 0!important;padding:9px 12px!important;border:0!important;border-radius:12px!important;background:var(--v2-stone)!important;color:var(--v2-ink)!important;font:500 14px/1.35 Inter,sans-serif!important;box-shadow:none!important}
+.v2.bus-page-poc .bus-note--lowfreq-text{color:var(--v2-ink)!important;font:inherit!important}
+.v2.bus-page-poc .bus-note--lowfreq-icon{color:var(--v2-gulf)!important;flex:none}
+.v2.bus-page-poc .bus-page-footnote__call{white-space:nowrap}
+.v2.bus-page-poc .bus-empty__next{margin:6px 0 0!important;font:400 15px/1.4 Inter,sans-serif!important;color:var(--v2-slate)!important}.v2.bus-page-poc .bus-empty__next strong{color:var(--v2-gulf)!important;font-weight:700}

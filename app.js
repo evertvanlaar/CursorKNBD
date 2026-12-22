@@ -4215,7 +4215,7 @@ function busRenderError(container, retryBtn) {
     if (retryBtn) retryBtn.hidden = false;
 }
 
-function busRenderEmpty(container, dayOffset = 0) {
+function busRenderEmpty(container, dayOffset = 0, routeDir = '') {
     if (!container) return;
     const off = busClampDayOffset(dayOffset);
     const msg = off === 0
@@ -4226,6 +4226,37 @@ function busRenderEmpty(container, dayOffset = 0) {
             el: busT('bus_day_none', 'Δεν υπάρχουν δρομολόγια αυτή την ημέρα.'),
         });
     container.innerHTML = `<div class="bus-empty">${busEscapeHtml(msg)}</div>`;
+    if (off === 0 && routeDir) busAppendFirstNextDay(container, routeDir);
+}
+
+/** "Eerste bus morgen: 6:15" onder de lege melding; zoekt tot 7 dagen vooruit (bv. na het weekend). */
+async function busAppendFirstNextDay(container, routeDir) {
+    try {
+        const bundle = await loadBusScheduleRawBundle();
+        if (!bundle || !Array.isArray(bundle.rows)) return;
+        const box = container.querySelector('.bus-empty');
+        if (!box || box.querySelector('.bus-empty__next')) return;
+        for (let d = 1; d <= Math.min(7, BUS_DAY_OFFSET_MAX); d += 1) {
+            const items = busFilterRawRowsToResponse(bundle.rows, routeDir, d).items;
+            const first = items.map((r) => String(busDepTimeRaw(r) || '').trim()).find(Boolean);
+            if (!first) continue;
+            let when;
+            if (d === 1) {
+                when = busText('bus_first_tomorrow', { en: 'First bus tomorrow', nl: 'Eerste bus morgen', el: busT('bus_first_tomorrow', 'Πρώτο λεωφορείο αύριο') });
+            } else {
+                const ymd = busScheduleTargetYmd(d);
+                const [y, m, dd] = ymd.split('-').map(Number);
+                const locale = currentLang === 'el' ? 'el-GR' : 'en-GB';
+                const day = new Date(Date.UTC(y, m - 1, dd, 12)).toLocaleDateString(locale, { weekday: 'long', timeZone: 'UTC' });
+                when = busText('bus_first_on_day', { en: 'First bus on {day}', nl: 'Eerste bus op {day}', el: busT('bus_first_on_day', 'Πρώτο λεωφορείο: {day}') }).replace('{day}', day);
+            }
+            const p = document.createElement('p');
+            p.className = 'bus-empty__next';
+            p.innerHTML = `${busEscapeHtml(when)} <strong>${busEscapeHtml(first)}</strong>`;
+            box.appendChild(p);
+            return;
+        }
+    } catch { /* stil: de lege melding blijft gewoon staan */ }
 }
 
 function busEscapeHtml(str) {
@@ -4546,7 +4577,7 @@ function busDepartureCaptionParts() {
 function busRenderList(container, buses, { limit, routeDir, dayOffset } = {}) {
     if (!container) return;
     const off = busClampDayOffset(dayOffset);
-    if (!buses || buses.length === 0) return busRenderEmpty(container, off);
+    if (!buses || buses.length === 0) return busRenderEmpty(container, off, routeDir);
 
     const arrivalPrefix = busT('bus_arrival_prefix', 'Est. arrival');
     const depCaption = busDepartureCaptionParts();
@@ -4640,7 +4671,7 @@ function busRenderTimelineList(container, buses, {
 
     if (!buses || buses.length === 0) {
         const tipDetachedEmpty = detachNextTipEl();
-        busRenderEmpty(container, off);
+        busRenderEmpty(container, off, routeDir);
         restoreNextTipAfterNextSlot(tipDetachedEmpty);
         return;
     }
