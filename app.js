@@ -856,7 +856,7 @@ function rewriteDomPixImagesToSameOrigin(root = document) {
 }
 
 // --- STAP 2: VERSIE-BEHEER (SLECHTS OP 1 PLEK AANPASSEN) ---
-const APP_VERSION = '3.1.162'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
+const APP_VERSION = '3.1.163'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
 let CURRENT_APP_VERSION = APP_VERSION; 
 
 if ('serviceWorker' in navigator) {
@@ -2421,7 +2421,7 @@ grid.innerHTML += `
         const lastSync = localStorage.getItem('kalanera_last_sync') || (currentLang === 'el' ? 'Άγνωστο' : 'Unknown');
         const syncDiv = document.createElement('div');
         syncDiv.className = 'sync-info';
-        syncDiv.innerHTML = `<small style="display:block; text-align:center; margin-top:20px; color:var(--muted); font-size:11px;">${syncLabel}: ${lastSync}</small>`;
+        syncDiv.innerHTML = `<small style="display:block; text-align:center; margin-top:20px; color:var(--kn-ink-600); font-size:12px;">${syncLabel}: ${lastSync}</small>`;
         container.appendChild(syncDiv);
         setTimeout(() => {
             document.querySelectorAll('.biz-card-mini').forEach((card, index) => {
@@ -2503,7 +2503,7 @@ grid.innerHTML += `
     const lastSync = localStorage.getItem('kalanera_last_sync') || (currentLang === 'el' ? 'Άγνωστο' : 'Unknown');
     const syncDiv = document.createElement('div');
     syncDiv.className = 'sync-info';
-    syncDiv.innerHTML = `<small style="display:block; text-align:center; margin-top:20px; color:var(--muted); font-size:11px;">${syncLabel}: ${lastSync}</small>`;
+    syncDiv.innerHTML = `<small style="display:block; text-align:center; margin-top:20px; color:var(--kn-ink-600); font-size:12px;">${syncLabel}: ${lastSync}</small>`;
     container.appendChild(syncDiv);
 
  

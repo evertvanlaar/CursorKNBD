@@ -1,4 +1,4 @@
-/* version 3.1.162 — stijl alleen voor de bedrijfspagina's (business/*.html, ook n8n-business-page-template.js). Hier wijzigen: deze regels staan sinds 3.1.159 niet meer in style.css (gesplitst met CursorKNBD-intern/tools/css/split-css.mjs). */
+/* version 3.1.163 — stijl alleen voor de bedrijfspagina's (business/*.html, ook n8n-business-page-template.js). Hier wijzigen: deze regels staan sinds 3.1.159 niet meer in style.css (gesplitst met CursorKNBD-intern/tools/css/split-css.mjs). */
 
 
 .phone-group{display:flex;align-items:center;gap:6px;background:transparent !important;padding:0 !important;border-radius:20px;border:1px solid var(--kn-line);width:auto !important;min-width:0 !important}
@@ -9,9 +9,9 @@
 
 .phone-txt{display:inline;margin-right:10px;font-size:0.80rem;color:#3c4043;font-weight:600;white-space:nowrap;overflow:visible}
 
-.biz-location{flex-shrink:0;background:rgba(241, 245, 249, 0.8) !important;color:var(--kn-ink-500) !important;padding:2px 8px !important;border-radius:6px !important;border:1px solid rgba(226, 232, 240, 0.8) !important;font-size:8px !important;font-weight:900 !important;text-transform:uppercase !important;display:flex !important;align-items:center !important;gap:3px !important}
+.biz-location{flex-shrink:0;background:rgba(241, 245, 249, 0.8) !important;color:var(--kn-ink-500) !important;padding:2px 8px !important;border-radius:6px !important;border:1px solid rgba(226, 232, 240, 0.8) !important;font-size:var(--kn-text-xs)!important;font-weight:900 !important;text-transform:uppercase !important;display:flex !important;align-items:center !important;gap:3px !important}
 
-.biz-location i{font-size:9px !important;color:var(--primary-olive) !important}
+.biz-location i{font-size:var(--kn-text-xs)!important;color:var(--primary-olive) !important}
 
 .phone-group.empty{background:none;visibility:hidden}
 
@@ -86,15 +86,15 @@
 
 @media screen and (max-width: 991px){.phone-txt{display:none !important}.phone-group{gap:4px !important;display:flex !important;align-items:center !important;background:var(--kn-surface-1) !important;border:1px solid var(--kn-line) !important;border-radius:20px !important;padding:2px !important;height:32px !important;box-sizing:border-box !important;flex-shrink:1 !important;min-width:0 !important;margin-right:2px !important}.phone-group .btn-icon:first-child{color:#22c55e !important;border-color:#dcfce7 !important}.phone-group .btn-icon:last-child{color:var(--kn-ink-400) !important;background:var(--kn-surface-1) !important;box-shadow:none !important}}
 
-@media screen and (min-width: 992px){.phone-group{margin-right:auto !important;display:flex !important;align-items:center !important;gap:8px !important;background:var(--kn-surface-2) !important;padding:6px 14px !important;border-radius:20px !important;border:1px solid var(--kn-line) !important;flex-shrink:0 !important}.phone-txt{font-size:12.5px !important;font-weight:700 !important;color:var(--kn-ink-800) !important;margin-right:4px !important;white-space:nowrap !important}.phone-group .btn-icon{width:26px !important;height:26px !important;font-size:11px !important;box-shadow:none !important}}
+@media screen and (min-width: 992px){.phone-group{margin-right:auto !important;display:flex !important;align-items:center !important;gap:8px !important;background:var(--kn-surface-2) !important;padding:6px 14px !important;border-radius:20px !important;border:1px solid var(--kn-line) !important;flex-shrink:0 !important}.phone-txt{font-size:12.5px !important;font-weight:700 !important;color:var(--kn-ink-800) !important;margin-right:4px !important;white-space:nowrap !important}.phone-group .btn-icon{width:26px !important;height:26px !important;font-size:var(--kn-text-xs)!important;box-shadow:none !important}}
 
 @media (max-width: 600px){.detail-title{font-size:1.8rem}.detail-header-image{height:250px}}
 
 @media (max-width: 768px){.nav-sos-dropdown .phone-no{display:inline !important;margin-left:5px !important;font-size:var(--kn-text-sm) !important;color:#666 !important}}
 
-@media (min-width: 769px){.nav-sos-dropdown .phone-no{display:block !important;font-size:11px !important;color:#888 !important;margin-top:2px}}
+@media (min-width: 769px){.nav-sos-dropdown .phone-no{display:block !important;font-size:var(--kn-text-xs)!important;color:#888 !important;margin-top:2px}}
 
-@media (min-width: 769px) and (max-width: 1100px){.nav-sos-dropdown .phone-no{font-size:10px !important}}
+@media (min-width: 769px) and (max-width: 1100px){.nav-sos-dropdown .phone-no{font-size:var(--kn-text-xs)!important}}
 
 @media (min-width: 991px){.phone-group{background:rgba(0, 0, 0, 0.05) !important;width:155px !important;min-width:155px !important;padding:2px 4px 2px 8px !important;border-radius:20px}}
 .biz-detail-page{
@@ -139,10 +139,10 @@
 .biz-detail-card__body{padding:1.15rem clamp(.75rem,2.5vw,.95rem) 1.05rem}
 .biz-detail-meta{
   display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .55rem;
-  margin:0 0 .9rem;font-size:.72rem;font-weight:600;color:var(--kn-ink-500)
+  margin:0 0 .9rem;font-size:var(--kn-text-xs);font-weight:600;color:var(--kn-ink-500)
 }
 .biz-detail-meta span{display:inline-flex;align-items:center;gap:.28rem}
-.biz-detail-meta i{font-size:.62rem;color:var(--kn-ink-400)}
+.biz-detail-meta i{font-size:var(--kn-text-xs);color:var(--kn-ink-400)}
 .biz-detail-meta-sep{color:#cbd5e1;font-weight:400}
 .biz-detail-description{
   margin:0 0 1rem;font-size:.8125rem;line-height:1.55;color:var(--kn-ink-700);
@@ -160,7 +160,7 @@
   font-size:.76rem;font-weight:600;color:var(--kn-ink-700);
   display:inline-flex;align-items:center;gap:.32rem;white-space:nowrap
 }
-.biz-detail-contact-label i{color:var(--kn-ink-400);font-size:.68rem;width:1em;text-align:center;flex-shrink:0}
+.biz-detail-contact-label i{color:var(--kn-ink-400);font-size:var(--kn-text-xs);width:1em;text-align:center;flex-shrink:0}
 .biz-detail-contact-row:not(:last-child) .biz-detail-contact-label{
   border-bottom:1px solid rgba(15,23,42,.06);
   padding-bottom:.38rem;margin-bottom:.02rem
