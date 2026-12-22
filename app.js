@@ -856,7 +856,7 @@ function rewriteDomPixImagesToSameOrigin(root = document) {
 }
 
 // --- STAP 2: VERSIE-BEHEER (SLECHTS OP 1 PLEK AANPASSEN) ---
-const APP_VERSION = '3.1.164'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
+const APP_VERSION = '3.1.165'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
 let CURRENT_APP_VERSION = APP_VERSION; 
 
 if ('serviceWorker' in navigator) {
@@ -2326,6 +2326,35 @@ function renderBusinesses(data) {
                 ? `<span class="biz-new-badge">${currentLang === 'el' ? 'Νέο' : 'New'}</span>`
                 : '';
             const highlightClass = highlighted ? ' is-highlighted' : '';
+
+            // Stap 8b (proefontwerp homepage): rij met foto, naam, soort en plaats, twee knoppen met tekst.
+            if (document.body.classList.contains('home-v2')) {
+                const catLabel = escapeHtml(t(biz.Category || categoryForColor || 'Other'));
+                const callLabel = currentLang === 'el' ? 'Κλήση' : 'Call';
+                const routeLabel = currentLang === 'el' ? 'Διαδρομή' : 'Route';
+                const callBtn = (biz.Phone && biz.Phone.trim() !== '' && biz.Phone !== '-')
+                    ? `<a href="tel:${biz.Phone}" class="v2-btn v2-btn--primary" onclick="gtag('event', 'click_phone', {'biz_name': '${safeBizName}'})"><i class="fa fa-phone" aria-hidden="true"></i>${callLabel}</a>`
+                    : '';
+                grid.innerHTML += `
+    <article class="v2-biz${highlightClass}" id="${bizId}">
+        <a class="v2-biz__photo magazine-link" href="${detailHref}" tabindex="-1" aria-hidden="true" onclick="gtag('event', 'click_image', {'biz_name': '${safeBizName}'})">
+            <img ${cardImgAttrs(finalImageUrl, '', '(max-width: 767px) 120px, 33vw', 'magazine')} loading="lazy" decoding="async">
+        </a>
+        <div class="v2-biz__body">
+            ${newBadgeHtml}
+            <h3 class="v2-biz__name"><a href="${detailHref}">${escapeHtml(displayName)}</a></h3>
+            <p class="v2-biz__meta"><span>${catLabel}</span><span>${locDisplaySafe}</span></p>
+            <div class="v2-biz__actions">
+                ${callBtn}
+                <a href="${mapsUrl}" target="_blank" rel="noopener" class="v2-btn" onclick="gtag('event', 'open_maps', {'biz_name': '${safeBizName}'})"><i class="fa fa-location-dot" aria-hidden="true"></i>${routeLabel}</a>
+            </div>
+        </div>
+        <button class="wishlist-btn ${isFavorite ? 'active' : ''}" onclick="toggleWishlist('${safeBizName}', this)" aria-label="${currentLang === 'el' ? 'Αγαπημένο' : 'Favorite'}">
+            <i class="${isFavorite ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+        </button>
+    </article>`;
+                return;
+            }
 
             if (useMagazineCardLayout()) {
                 grid.innerHTML += `
