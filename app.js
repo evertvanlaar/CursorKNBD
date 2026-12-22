@@ -5083,13 +5083,15 @@ function busScheduleSeasonLabel(seasonId, validFrom, validUntil) {
     }
     const from = busFormatScheduleYmd(validFrom);
     const until = busFormatScheduleYmd(validUntil);
-    if (from && until) {
-        const range = busText('bus_schedule_valid_range', {
-            en: '{from} – {until}',
-            nl: '{from} – {until}',
-            el: '{from} – {until}',
-        }).replace('{from}', from).replace('{until}', until);
-        return `${title} · ${range}`;
+    // Kort houden zodat het op één regel past: een lopend rooster toont alleen de einddatum,
+    // een rooster dat nog moet ingaan alleen de begindatum.
+    const todayYmd = new Date().toISOString().slice(0, 10);
+    const notStarted = from && String(validFrom).slice(0, 10) > todayYmd;
+    if (notStarted) {
+        return `${title} ${busText('bus_schedule_from', { en: 'from', nl: 'vanaf', el: busT('bus_schedule_from', 'από') })} ${from}`;
+    }
+    if (until) {
+        return `${title} ${busText('bus_schedule_until', { en: 'until', nl: 'tot en met', el: busT('bus_schedule_until', 'έως') })} ${until}`;
     }
     return title;
 }
