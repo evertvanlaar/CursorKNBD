@@ -167,3 +167,13 @@ html[lang="el"] .v2.bus-page-poc .bus-container--full .bus-timeline__item--next:
 .v2.bus-page-poc .bus-note--lowfreq-icon{color:var(--v2-gulf)!important;flex:none}
 .v2.bus-page-poc .bus-page-footnote__call{white-space:nowrap}
 .v2.bus-page-poc .bus-empty__next{margin:6px 0 0!important;font:400 15px/1.4 Inter,sans-serif!important;color:var(--v2-slate)!important}.v2.bus-page-poc .bus-empty__next strong{color:var(--v2-gulf)!important;font-weight:700}
+/* Ronde 6: KTEL-info in het ⓘ-venster, onderaan alleen nog de telefoonregel */
+.v2.bus-page-poc .bus-trust-dialog__ktel{margin:14px 0 4px;padding-top:14px;border-top:1px solid var(--v2-line);display:flex;flex-direction:column;gap:8px}
+.v2.bus-page-poc .bus-trust-dialog__ktel p{margin:0!important}
+.v2.bus-page-poc .bus-trust-dialog__ktel strong{color:var(--v2-ink);font-weight:600}
+.v2.bus-page-poc .bus-trust-dialog__call{display:flex!important;align-items:center;gap:10px;min-height:48px;margin-top:4px;padding:0 14px;border:1px solid var(--v2-line);border-radius:var(--v2-r-ctl);color:var(--v2-ink)!important;text-decoration:none!important;font:600 15px Inter,sans-serif}
+.v2.bus-page-poc .bus-trust-dialog__call i{color:var(--v2-olive)}
+.v2.bus-page-poc .bus-trust-dialog__call-num{margin-left:auto;color:var(--v2-gulf);white-space:nowrap}
+.v2.bus-page-poc .bus-trust-dialog__done{margin-top:12px!important}
+.v2.bus-page-poc .bus-footnote-contact{color:var(--v2-slate)!important;white-space:nowrap}
+.v2.bus-page-poc .bus-trust-dialog p{font-size:14.5px!important;line-height:1.5!important}

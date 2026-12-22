@@ -5730,6 +5730,8 @@ async function initBusSchedule() {
                     const idx = off === 0 ? busNextDepartureIndex(sortedAll, 10) : (sortedAll.length ? 0 : -1);
                     const raw = idx >= 0 ? String(sortedAll[idx].departure || '').trim() : '';
                     autoBand = raw ? busTimeBandForDeparture(raw) : null;
+                    // Vandaag geen bus meer: toon de hele dag, anders lijkt een vroege (al vertrokken) nachtbus van morgen.
+                    if (!autoBand && off === 0 && sortedAll.length) autoBand = 'all';
                     if (!autoBand) {
                         // If "next departure" can't be computed, choose a non-empty band around "now".
                         const nowBand = busTimeBandForNowAthens();
