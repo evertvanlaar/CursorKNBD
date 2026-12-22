@@ -29,22 +29,11 @@
   <link rel="icon" type="image/png" href="../favicon.png">
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css?v=3.1.169">
-  <link rel="stylesheet" href="../css/business.css?v=3.1.169">
   <link rel="stylesheet" href="../css/v2.css?v=3.1.169">
+  <link rel="stylesheet" href="../css/business-v2.css?v=3.1.169">
   <link rel="manifest" href="/manifest.json">
-  <style>
-    /* Contact-waarden (MH.T.E. / AMA / License): zelfde gewicht/kleur als phone/email/website-links */
-    .biz-detail-contact-row .biz-detail-contact-value{
-      grid-column:2;padding:.32rem 0;min-width:0;
-      font-family:Inter,system-ui,sans-serif;
-      font-size:.78rem;font-weight:700;color:#4a6c4a;text-align:left;
-      font-variant-numeric:tabular-nums;line-height:1.35;
-      white-space:normal;overflow-wrap:anywhere;max-width:min(100%,22rem);
-      text-decoration:none;
-    }
-  </style>
 </head>
-<body class="biz-detail-page v2">
+<body class="biz-detail-page v2 v2-dark">
   <header class="site-header"><nav class="main-nav"><div class="nav-container">
         <a href="../index.html" class="logo logo--with-tag" aria-label="Kala Nera Guide — home"><span class="logo-main">Kala <span>Nera</span></span><span class="logo-tag" aria-hidden="true">Guide</span></a>
         <a href="orange-garden-el.html" class="lang-link-mobile"><span lang="el" aria-label="Ελληνικά">EL</span></a>
@@ -61,41 +50,27 @@
             <li class="v2-nav__lang"><a href="orange-garden-el.html" class="lang-link"><span lang="el" aria-label="Ελληνικά">EL</span></a></li>
         </ul>
       </div></nav></header>
-  <main class="sheet-data-page biz-detail-page flights-page" id="top">
-    <header class="flights-page-head"><div class="flights-page-head-main"><h1 class="flights-page-title">Orange Garden</h1><p class="flights-iata-badge"><abbr title="Category">Sleep</abbr></p></div>
-      <p class="flights-page-kicker">Kala Nera <span class="flights-kicker-sep" aria-hidden="true">·</span> Pelion</p></header>
-    <article class="biz-detail-card">
-      <button type="button" class="biz-detail-card__image-btn" aria-label="View full photo"><img src="../pix/orangegarden.jpg" alt="Orange Garden in Kala Nera" class="biz-detail-card__image" width="800" height="500" loading="eager" onerror="this.onerror=null;this.src='../pix/nophoto.jpg'" style="--focus-m:50% 55.1%;--focus-t:50% 56.8%;--focus-d:50% 52.3%"></button>
-      <div class="biz-detail-card__body">
-        <p class="biz-detail-meta"><span><i class="fa-solid fa-bed" aria-hidden="true"></i> Sleep</span><span class="biz-detail-meta-sep" aria-hidden="true">·</span><span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Kala Nera</span></p>
-        <p class="biz-detail-description">Orange Garden Apartments &amp; Rooms in Kala Nera, Pelion, offers diverse accommodation (25-85m², 1-5 guests), featuring comfortable rooms, free Wi-Fi, and parking. Ideal for individuals, couples, or small groups, it&#039;s a perfect year-round base near the beach for exploring South Pelion.</p>
-        <div class="biz-detail-contact-wrap">
-        <div class="biz-detail-contact flights-card">
-          <div class="biz-detail-contact-row">
-            <span class="biz-detail-contact-label"><i class="fa-solid fa-phone" aria-hidden="true"></i> Phone</span>
-            <a href="tel:+306978620420">+30 69786 20420</a>
-          </div>
-          <div class="biz-detail-contact-row">
-            <span class="biz-detail-contact-label"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email</span>
-            <a href="mailto:ogkalanera@gmail.com">ogkalanera@gmail.com</a>
-          </div>
-          <div class="biz-detail-contact-row">
-            <span class="biz-detail-contact-label"><i class="fa-solid fa-globe" aria-hidden="true"></i> Website</span>
-            <a href="http://www.ogkalanera.com/" target="_blank" rel="noopener noreferrer" title="http://www.ogkalanera.com/">ogkalanera.com</a>
-          </div>
-          <div class="biz-detail-contact-row">
-            <span class="biz-detail-contact-label"><i class="fa-solid fa-id-card" aria-hidden="true"></i> License</span>
-            <span class="biz-detail-contact-value">1299615</span>
-          </div>
-          <div class="biz-detail-contact-row">
-            <span class="biz-detail-contact-label"><i class="fa-solid fa-id-card" aria-hidden="true"></i> GEMI</span>
-            <span class="biz-detail-contact-value">169576744000</span>
-          </div>
-        </div>
-        <div class="biz-detail-actions" aria-label="Quick actions">
-          <a href="https://www.google.com/search?q=Orange%20Garden%20Kala%20Nera%20reviews" target="_blank" rel="noopener noreferrer" class="btn-icon review-btn" title="Reviews" aria-label="Reviews on Google" onclick="gtag('event', 'click_reviews', {'biz_name': 'Orange Garden'})"><i class="fa-solid fa-star" aria-hidden="true"></i></a>
-          <a href="https://www.google.com/maps/search/Orange%20Garden%20Kala%20Nera" target="_blank" rel="noopener noreferrer" class="btn-icon nav-btn-action" title="Location" aria-label="Open in Google Maps" onclick="gtag('event', 'open_maps', {'biz_name': 'Orange Garden'})"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></a>
-        </div></div></div></article>
+  <main class="biz-v2" id="top">
+    <article class="biz-v2__wrap">
+      <div class="biz-v2__media">
+        <button type="button" class="biz-detail-card__image-btn biz-v2__photo" aria-label="View full photo"><img src="../pix/orangegarden.jpg" alt="Orange Garden in Kala Nera" class="biz-detail-card__image" width="800" height="500" loading="eager" fetchpriority="high" onerror="this.onerror=null;this.src='../pix/nophoto.jpg'" style="--focus-m:50% 55.1%;--focus-t:50% 56.8%;--focus-d:50% 52.3%"></button>
+        <button type="button" class="wishlist-btn biz-v2__save" data-biz-name="Orange Garden" onclick="toggleWishlist('Orange Garden', this)" aria-label="Save to favorites" title="Save to favorites"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+      </div>
+      <div class="biz-v2__body">
+        <h1 class="biz-v2__title">Orange Garden</h1>
+        <p class="biz-v2__meta"><span><i class="fa-solid fa-bed" aria-hidden="true"></i>Sleep</span><span>Kala Nera, Pelion</span></p>
+        <div class="biz-v2__actions biz-detail-actions" aria-label="Quick actions"><a href="tel:+306978620420" class="biz-v2__btn biz-v2__btn--primary" onclick="gtag('event', 'click_phone', {'biz_name': 'Orange Garden'})"><i class="fa-solid fa-phone" aria-hidden="true"></i>Call</a><a href="https://www.google.com/maps/search/Orange%20Garden%20Kala%20Nera" target="_blank" rel="noopener noreferrer" class="biz-v2__btn" aria-label="Open in Google Maps" onclick="gtag('event', 'open_maps', {'biz_name': 'Orange Garden'})"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Route</a><button type="button" class="biz-v2__btn biz-v2__btn--icon share-btn" aria-label="Share" title="Share" data-share-title="Orange Garden — Kala Nera Guide" data-share-text="Orange Garden Apartments &amp; Rooms in Kala Nera, Pelion, offers diverse accommodation (25-85m², 1-5 guests), featuring comfortable rooms, free Wi-Fi, and parking." data-share-url="https://kalanera.gr/business/orange-garden.html" data-share-source="biz_detail"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i></button></div>
+        <p class="biz-v2__desc">Orange Garden Apartments &amp; Rooms in Kala Nera, Pelion, offers diverse accommodation (25-85m², 1-5 guests), featuring comfortable rooms, free Wi-Fi, and parking. Ideal for individuals, couples, or small groups, it&#039;s a perfect year-round base near the beach for exploring South Pelion.</p>
+        <ul class="biz-v2__contact" aria-label="Contact details">
+          <li class="biz-v2__row"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="biz-v2__row-text"><span class="biz-v2__row-label">Phone</span><a href="tel:+306978620420" onclick="gtag('event', 'click_phone', {'biz_name': 'Orange Garden'})">+30 69786 20420</a></span></li>
+          <li class="biz-v2__row"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span class="biz-v2__row-text"><span class="biz-v2__row-label">Email</span><a href="mailto:ogkalanera@gmail.com">ogkalanera@gmail.com</a></span></li>
+          <li class="biz-v2__row"><i class="fa-solid fa-globe" aria-hidden="true"></i><span class="biz-v2__row-text"><span class="biz-v2__row-label">Website</span><a href="http://www.ogkalanera.com/" target="_blank" rel="noopener noreferrer" title="http://www.ogkalanera.com/" onclick="gtag('event', 'click_website', {'biz_name': 'Orange Garden'})">ogkalanera.com</a></span></li>
+          <li class="biz-v2__row"><i class="fa-solid fa-star" aria-hidden="true"></i><span class="biz-v2__row-text"><span class="biz-v2__row-label">Reviews</span><a href="https://www.google.com/search?q=Orange%20Garden%20Kala%20Nera%20reviews" target="_blank" rel="noopener noreferrer" aria-label="Reviews on Google" onclick="gtag('event', 'click_reviews', {'biz_name': 'Orange Garden'})">Google</a></span></li>
+          <li class="biz-v2__row biz-v2__row--reg"><i class="fa-solid fa-id-card" aria-hidden="true"></i><span class="biz-v2__row-text"><span class="biz-v2__row-label">License</span><span class="biz-v2__row-value">1299615</span></span></li>
+          <li class="biz-v2__row biz-v2__row--reg"><i class="fa-solid fa-id-card" aria-hidden="true"></i><span class="biz-v2__row-text"><span class="biz-v2__row-label">GEMI</span><span class="biz-v2__row-value">169576744000</span></span></li>
+        </ul>
+      </div>
+    </article>
   </main>
   <footer class="site-footer v2-footer">
     <div class="v2-footer__inner">

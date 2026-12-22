@@ -29,22 +29,11 @@
   <link rel="icon" type="image/png" href="../favicon.png">
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css?v=3.1.169">
-  <link rel="stylesheet" href="../css/business.css?v=3.1.169">
   <link rel="stylesheet" href="../css/v2.css?v=3.1.169">
+  <link rel="stylesheet" href="../css/business-v2.css?v=3.1.169">
   <link rel="manifest" href="/manifest.json">
-  <style>
-    /* Contact-waarden (MH.T.E. / AMA / License): zelfde gewicht/kleur als phone/email/website-links */
-    .biz-detail-contact-row .biz-detail-contact-value{
-      grid-column:2;padding:.32rem 0;min-width:0;
-      font-family:Inter,system-ui,sans-serif;
-      font-size:.78rem;font-weight:700;color:#4a6c4a;text-align:left;
-      font-variant-numeric:tabular-nums;line-height:1.35;
-      white-space:normal;overflow-wrap:anywhere;max-width:min(100%,22rem);
-      text-decoration:none;
-    }
-  </style>
 </head>
-<body class="biz-detail-page v2">
+<body class="biz-detail-page v2 v2-dark">
   <header class="site-header"><nav class="main-nav"><div class="nav-container">
         <a href="../index.html" class="logo logo--with-tag" aria-label="Kala Nera Guide — home"><span class="logo-main">Kala <span>Nera</span></span><span class="logo-tag" aria-hidden="true">Guide</span></a>
         <a href="gyrokomeiou-gevseis-el.html" class="lang-link-mobile"><span lang="el" aria-label="Ελληνικά">EL</span></a>
@@ -61,29 +50,25 @@
             <li class="v2-nav__lang"><a href="gyrokomeiou-gevseis-el.html" class="lang-link"><span lang="el" aria-label="Ελληνικά">EL</span></a></li>
         </ul>
       </div></nav></header>
-  <main class="sheet-data-page biz-detail-page flights-page" id="top">
-    <header class="flights-page-head"><div class="flights-page-head-main"><h1 class="flights-page-title">Gyrokomeiou Gevseis</h1><p class="flights-iata-badge"><abbr title="Category">Eat</abbr></p></div>
-      <p class="flights-page-kicker">Koropi <span class="flights-kicker-sep" aria-hidden="true">·</span> Pelion</p></header>
-    <article class="biz-detail-card">
-      <button type="button" class="biz-detail-card__image-btn" aria-label="View full photo"><img src="../pix/gefseis.jpeg" alt="Gyrokomeiou Gevseis in Koropi" class="biz-detail-card__image" width="800" height="500" loading="eager" onerror="this.onerror=null;this.src='../pix/nophoto.jpg'" style="--focus-m:50% 54.9%;--focus-t:50% 54.2%;--focus-d:50% 55.2%"></button>
-      <div class="biz-detail-card__body">
-        <p class="biz-detail-meta"><span><i class="fa-solid fa-utensils" aria-hidden="true"></i> Eat</span><span class="biz-detail-meta-sep" aria-hidden="true">·</span><span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Koropi</span></p>
-        <p class="biz-detail-description">Your friendly place where the gyros is being prepared slowly on the charcoal for that special taste. On the menu is also a wide range of skewers, all prepared with passion and according to the traditional techniques of the Greek grill!</p>
-        <div class="biz-detail-contact-wrap">
-        <div class="biz-detail-contact flights-card">
-          <div class="biz-detail-contact-row">
-            <span class="biz-detail-contact-label"><i class="fa-solid fa-phone" aria-hidden="true"></i> Phone</span>
-            <a href="tel:+302423029011">+30 24230 29011</a>
-          </div>
-          <div class="biz-detail-contact-row">
-            <span class="biz-detail-contact-label"><i class="fa-solid fa-globe" aria-hidden="true"></i> Website</span>
-            <a href="https://www.instagram.com/gyrokomeiou_geuseis/" target="_blank" rel="noopener noreferrer" title="https://www.instagram.com/gyrokomeiou_geuseis/">Instagram</a>
-          </div>
-        </div>
-        <div class="biz-detail-actions" aria-label="Quick actions">
-          <a href="https://www.google.com/search?q=Gyrokomeiou%20Gevseis%20Koropi%20reviews" target="_blank" rel="noopener noreferrer" class="btn-icon review-btn" title="Reviews" aria-label="Reviews on Google" onclick="gtag('event', 'click_reviews', {'biz_name': 'Gyrokomeiou Gevseis'})"><i class="fa-solid fa-star" aria-hidden="true"></i></a>
-          <a href="https://maps.app.goo.gl/1saJ6o6URqy8tv9J7" target="_blank" rel="noopener noreferrer" class="btn-icon nav-btn-action" title="Location" aria-label="Open in Google Maps" onclick="gtag('event', 'open_maps', {'biz_name': 'Gyrokomeiou Gevseis'})"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></a>
-        </div></div></div></article>
+  <main class="biz-v2" id="top">
+    <article class="biz-v2__wrap">
+      <div class="biz-v2__media">
+        <button type="button" class="biz-detail-card__image-btn biz-v2__photo" aria-label="View full photo"><img src="../pix/gefseis.jpeg" alt="Gyrokomeiou Gevseis in Koropi" class="biz-detail-card__image" width="800" height="500" loading="eager" fetchpriority="high" onerror="this.onerror=null;this.src='../pix/nophoto.jpg'" style="--focus-m:50% 54.9%;--focus-t:50% 54.2%;--focus-d:50% 55.2%"></button>
+        <button type="button" class="wishlist-btn biz-v2__save" data-biz-name="Gyrokomeiou Gevseis" onclick="toggleWishlist('Gyrokomeiou Gevseis', this)" aria-label="Save to favorites" title="Save to favorites"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+      </div>
+      <div class="biz-v2__body">
+        <h1 class="biz-v2__title">Gyrokomeiou Gevseis</h1>
+        <p class="biz-v2__alt" lang="el">Γυροκομείου Γεύσεις</p>
+        <p class="biz-v2__meta"><span><i class="fa-solid fa-utensils" aria-hidden="true"></i>Eat</span><span>Koropi, Pelion</span></p>
+        <div class="biz-v2__actions biz-detail-actions" aria-label="Quick actions"><a href="tel:+302423029011" class="biz-v2__btn biz-v2__btn--primary" onclick="gtag('event', 'click_phone', {'biz_name': 'Gyrokomeiou Gevseis'})"><i class="fa-solid fa-phone" aria-hidden="true"></i>Call</a><a href="https://maps.app.goo.gl/1saJ6o6URqy8tv9J7" target="_blank" rel="noopener noreferrer" class="biz-v2__btn" aria-label="Open in Google Maps" onclick="gtag('event', 'open_maps', {'biz_name': 'Gyrokomeiou Gevseis'})"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Route</a><button type="button" class="biz-v2__btn biz-v2__btn--icon share-btn" aria-label="Share" title="Share" data-share-title="Gyrokomeiou Gevseis — Kala Nera Guide" data-share-text="Your friendly place where the gyros is being prepared slowly on the charcoal for that special taste. On the menu is also a wide range of skewers, all prepared w" data-share-url="https://kalanera.gr/business/gyrokomeiou-gevseis.html" data-share-source="biz_detail"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i></button></div>
+        <p class="biz-v2__desc">Your friendly place where the gyros is being prepared slowly on the charcoal for that special taste. On the menu is also a wide range of skewers, all prepared with passion and according to the traditional techniques of the Greek grill!</p>
+        <ul class="biz-v2__contact" aria-label="Contact details">
+          <li class="biz-v2__row"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="biz-v2__row-text"><span class="biz-v2__row-label">Phone</span><a href="tel:+302423029011" onclick="gtag('event', 'click_phone', {'biz_name': 'Gyrokomeiou Gevseis'})">+30 24230 29011</a></span></li>
+          <li class="biz-v2__row"><i class="fa-solid fa-globe" aria-hidden="true"></i><span class="biz-v2__row-text"><span class="biz-v2__row-label">Website</span><a href="https://www.instagram.com/gyrokomeiou_geuseis/" target="_blank" rel="noopener noreferrer" title="https://www.instagram.com/gyrokomeiou_geuseis/" onclick="gtag('event', 'click_website', {'biz_name': 'Gyrokomeiou Gevseis'})">Instagram</a></span></li>
+          <li class="biz-v2__row"><i class="fa-solid fa-star" aria-hidden="true"></i><span class="biz-v2__row-text"><span class="biz-v2__row-label">Reviews</span><a href="https://www.google.com/search?q=Gyrokomeiou%20Gevseis%20Koropi%20reviews" target="_blank" rel="noopener noreferrer" aria-label="Reviews on Google" onclick="gtag('event', 'click_reviews', {'biz_name': 'Gyrokomeiou Gevseis'})">Google</a></span></li>
+        </ul>
+      </div>
+    </article>
   </main>
   <footer class="site-footer v2-footer">
     <div class="v2-footer__inner">

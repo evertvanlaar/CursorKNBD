@@ -2996,6 +2996,16 @@ function initBizDetailShareButton() {
     actions.prepend(btn);
 }
 
+/** Bedrijfspagina (stap 8d): hartje op de foto toont of het bedrijf al bij de favorieten staat. */
+function initBizDetailSaveButton() {
+    const btn = document.querySelector('.biz-v2__save');
+    if (!btn) return;
+    const saved = getWishlist().includes(btn.dataset.bizName);
+    btn.classList.toggle('active', saved);
+    const icon = btn.querySelector('i');
+    if (icon) icon.className = saved ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
+}
+
 // --- EVENT LISTENERS ---
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -3084,6 +3094,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initBizDetailPhotoLightbox();
     initPhotoGalleryLightbox();
     initBizDetailShareButton();
+    initBizDetailSaveButton();
     initPageHeaderShareButton();
 
     // 4. Wishlist teller bijwerken

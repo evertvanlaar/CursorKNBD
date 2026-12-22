@@ -30,22 +30,11 @@
   <link rel="icon" type="image/png" href="../favicon.png">
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css?v=3.1.169">
-  <link rel="stylesheet" href="../css/business.css?v=3.1.169">
   <link rel="stylesheet" href="../css/v2.css?v=3.1.169">
+  <link rel="stylesheet" href="../css/business-v2.css?v=3.1.169">
   <link rel="manifest" href="/manifest.json">
-  <style>
-    /* Contact-waarden (MH.T.E. / AMA / License): zelfde gewicht/kleur als phone/email/website-links */
-    .biz-detail-contact-row .biz-detail-contact-value{
-      grid-column:2;padding:.32rem 0;min-width:0;
-      font-family:Inter,system-ui,sans-serif;
-      font-size:.78rem;font-weight:700;color:#4a6c4a;text-align:left;
-      font-variant-numeric:tabular-nums;line-height:1.35;
-      white-space:normal;overflow-wrap:anywhere;max-width:min(100%,22rem);
-      text-decoration:none;
-    }
-  </style>
 </head>
-<body class="biz-detail-page v2">
+<body class="biz-detail-page v2 v2-dark">
   <header class="site-header"><nav class="main-nav"><div class="nav-container">
         <a href="../index-el.html" class="logo logo--with-tag" aria-label="Οδηγός Καλών Νερών — αρχική"><span class="logo-main">Καλά <span>Νερά</span></span><span class="logo-tag" aria-hidden="true">Guide</span></a>
         <a href="auto-margaritis.html" class="lang-link-mobile"><span lang="en" aria-label="English">EN</span></a>
@@ -62,33 +51,25 @@
             <li class="v2-nav__lang"><a href="auto-margaritis.html" class="lang-link"><span lang="en" aria-label="English">EN</span></a></li>
         </ul>
       </div></nav></header>
-  <main class="sheet-data-page biz-detail-page flights-page" id="top">
-    <header class="flights-page-head"><div class="flights-page-head-main"><h1 class="flights-page-title">Auto Margaritis</h1><p class="flights-iata-badge"><abbr title="Κατηγορία">Άλλο</abbr></p></div>
-      <p class="flights-page-kicker">Καλά Νερά <span class="flights-kicker-sep" aria-hidden="true">·</span> Πήλιο</p></header>
-    <article class="biz-detail-card">
-      <button type="button" class="biz-detail-card__image-btn" aria-label="Προβολή πλήρους φωτογραφίας"><img src="../pix/auto-m.jpg" alt="Auto Margaritis στα Καλά Νερά" class="biz-detail-card__image" width="800" height="500" loading="eager" onerror="this.onerror=null;this.src='../pix/nophoto.jpg'" style="--focus-m:49.9% 48.5%;--focus-t:49.9% 67.1%;--focus-d:49.9% 68.7%"></button>
-      <div class="biz-detail-card__body">
-        <p class="biz-detail-meta"><span><i class="fa-solid fa-tag" aria-hidden="true"></i> Άλλο</span><span class="biz-detail-meta-sep" aria-hidden="true">·</span><span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Καλά Νερά</span></p>
-        <p class="biz-detail-description">Εισαγωγές ποιοτικών αυτοκινήτων στο Πήλιο. Αν ψάχνετε για ένα αξιόπιστο όχημα, ξεκινήστε να ακολουθείτε το @automargaritispelion στο TikTok για τον τρέχον απόθεμα με επιπλέον πληροφορίες.</p>
-        <div class="biz-detail-contact-wrap">
-        <div class="biz-detail-contact flights-card">
-          <div class="biz-detail-contact-row">
-            <span class="biz-detail-contact-label"><i class="fa-solid fa-phone" aria-hidden="true"></i> Τηλέφωνο</span>
-            <a href="tel:+306944790874">+306944790874</a>
-          </div>
-          <div class="biz-detail-contact-row">
-            <span class="biz-detail-contact-label"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email</span>
-            <a href="mailto:lefste@yahoo.gr">lefste@yahoo.gr</a>
-          </div>
-          <div class="biz-detail-contact-row">
-            <span class="biz-detail-contact-label"><i class="fa-solid fa-globe" aria-hidden="true"></i> Ιστοσελίδα</span>
-            <a href="https://www.tiktok.com/@automargaritispelion" target="_blank" rel="noopener noreferrer" title="https://www.tiktok.com/@automargaritispelion">TikTok</a>
-          </div>
-        </div>
-        <div class="biz-detail-actions" aria-label="Γρήγορες ενέργειες">
-          <a href="https://www.google.com/search?q=Auto%20Margaritis%20Kala%20Nera%20reviews" target="_blank" rel="noopener noreferrer" class="btn-icon review-btn" title="Κριτικές" aria-label="Κριτικές στο Google" onclick="gtag('event', 'click_reviews', {'biz_name': 'Auto Margaritis'})"><i class="fa-solid fa-star" aria-hidden="true"></i></a>
-          <a href="https://www.google.com/maps/search/Auto%20Margaritis%20Kala%20Nera" target="_blank" rel="noopener noreferrer" class="btn-icon nav-btn-action" title="Τοποθεσία" aria-label="Άνοιγμα στο Google Maps" onclick="gtag('event', 'open_maps', {'biz_name': 'Auto Margaritis'})"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></a>
-        </div></div></div></article>
+  <main class="biz-v2" id="top">
+    <article class="biz-v2__wrap">
+      <div class="biz-v2__media">
+        <button type="button" class="biz-detail-card__image-btn biz-v2__photo" aria-label="Προβολή πλήρους φωτογραφίας"><img src="../pix/auto-m.jpg" alt="Auto Margaritis στα Καλά Νερά" class="biz-detail-card__image" width="800" height="500" loading="eager" fetchpriority="high" onerror="this.onerror=null;this.src='../pix/nophoto.jpg'" style="--focus-m:49.9% 48.5%;--focus-t:49.9% 67.1%;--focus-d:49.9% 68.7%"></button>
+        <button type="button" class="wishlist-btn biz-v2__save" data-biz-name="Auto Margaritis" onclick="toggleWishlist('Auto Margaritis', this)" aria-label="Προσθήκη στα αγαπημένα" title="Προσθήκη στα αγαπημένα"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+      </div>
+      <div class="biz-v2__body">
+        <h1 class="biz-v2__title">Auto Margaritis</h1>
+        <p class="biz-v2__meta"><span><i class="fa-solid fa-tag" aria-hidden="true"></i>Άλλο</span><span>Καλά Νερά, Πήλιο</span></p>
+        <div class="biz-v2__actions biz-detail-actions" aria-label="Γρήγορες ενέργειες"><a href="tel:+306944790874" class="biz-v2__btn biz-v2__btn--primary" onclick="gtag('event', 'click_phone', {'biz_name': 'Auto Margaritis'})"><i class="fa-solid fa-phone" aria-hidden="true"></i>Κλήση</a><a href="https://www.google.com/maps/search/Auto%20Margaritis%20Kala%20Nera" target="_blank" rel="noopener noreferrer" class="biz-v2__btn" aria-label="Άνοιγμα στο Google Maps" onclick="gtag('event', 'open_maps', {'biz_name': 'Auto Margaritis'})"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Διαδρομή</a><button type="button" class="biz-v2__btn biz-v2__btn--icon share-btn" aria-label="Κοινοποίηση" title="Κοινοποίηση" data-share-title="Auto Margaritis — Kala Nera Guide" data-share-text="Εισαγωγές ποιοτικών αυτοκινήτων στο Πήλιο. Αν ψάχνετε για ένα αξιόπιστο όχημα, ξεκινήστε να ακολουθείτε το @automargaritispelion στο TikTok για τον τρέχον απόθε" data-share-url="https://kalanera.gr/business/auto-margaritis-el.html" data-share-source="biz_detail"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i></button></div>
+        <p class="biz-v2__desc">Εισαγωγές ποιοτικών αυτοκινήτων στο Πήλιο. Αν ψάχνετε για ένα αξιόπιστο όχημα, ξεκινήστε να ακολουθείτε το @automargaritispelion στο TikTok για τον τρέχον απόθεμα με επιπλέον πληροφορίες.</p>
+        <ul class="biz-v2__contact" aria-label="Στοιχεία επικοινωνίας">
+          <li class="biz-v2__row"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="biz-v2__row-text"><span class="biz-v2__row-label">Τηλέφωνο</span><a href="tel:+306944790874" onclick="gtag('event', 'click_phone', {'biz_name': 'Auto Margaritis'})">+306944790874</a></span></li>
+          <li class="biz-v2__row"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span class="biz-v2__row-text"><span class="biz-v2__row-label">Email</span><a href="mailto:lefste@yahoo.gr">lefste@yahoo.gr</a></span></li>
+          <li class="biz-v2__row"><i class="fa-solid fa-globe" aria-hidden="true"></i><span class="biz-v2__row-text"><span class="biz-v2__row-label">Ιστοσελίδα</span><a href="https://www.tiktok.com/@automargaritispelion" target="_blank" rel="noopener noreferrer" title="https://www.tiktok.com/@automargaritispelion" onclick="gtag('event', 'click_website', {'biz_name': 'Auto Margaritis'})">TikTok</a></span></li>
+          <li class="biz-v2__row"><i class="fa-solid fa-star" aria-hidden="true"></i><span class="biz-v2__row-text"><span class="biz-v2__row-label">Κριτικές</span><a href="https://www.google.com/search?q=Auto%20Margaritis%20Kala%20Nera%20reviews" target="_blank" rel="noopener noreferrer" aria-label="Κριτικές στο Google" onclick="gtag('event', 'click_reviews', {'biz_name': 'Auto Margaritis'})">Google</a></span></li>
+        </ul>
+      </div>
+    </article>
   </main>
   <footer class="site-footer v2-footer">
     <div class="v2-footer__inner">

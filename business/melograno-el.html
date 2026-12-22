@@ -30,22 +30,11 @@
   <link rel="icon" type="image/png" href="../favicon.png">
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css?v=3.1.169">
-  <link rel="stylesheet" href="../css/business.css?v=3.1.169">
   <link rel="stylesheet" href="../css/v2.css?v=3.1.169">
+  <link rel="stylesheet" href="../css/business-v2.css?v=3.1.169">
   <link rel="manifest" href="/manifest.json">
-  <style>
-    /* Contact-waarden (MH.T.E. / AMA / License): zelfde gewicht/kleur als phone/email/website-links */
-    .biz-detail-contact-row .biz-detail-contact-value{
-      grid-column:2;padding:.32rem 0;min-width:0;
-      font-family:Inter,system-ui,sans-serif;
-      font-size:.78rem;font-weight:700;color:#4a6c4a;text-align:left;
-      font-variant-numeric:tabular-nums;line-height:1.35;
-      white-space:normal;overflow-wrap:anywhere;max-width:min(100%,22rem);
-      text-decoration:none;
-    }
-  </style>
 </head>
-<body class="biz-detail-page v2">
+<body class="biz-detail-page v2 v2-dark">
   <header class="site-header"><nav class="main-nav"><div class="nav-container">
         <a href="../index-el.html" class="logo logo--with-tag" aria-label="Οδηγός Καλών Νερών — αρχική"><span class="logo-main">Καλά <span>Νερά</span></span><span class="logo-tag" aria-hidden="true">Guide</span></a>
         <a href="melograno.html" class="lang-link-mobile"><span lang="en" aria-label="English">EN</span></a>
@@ -62,37 +51,27 @@
             <li class="v2-nav__lang"><a href="melograno.html" class="lang-link"><span lang="en" aria-label="English">EN</span></a></li>
         </ul>
       </div></nav></header>
-  <main class="sheet-data-page biz-detail-page flights-page" id="top">
-    <header class="flights-page-head"><div class="flights-page-head-main"><h1 class="flights-page-title">Μελογράνο</h1><p class="flights-iata-badge"><abbr title="Κατηγορία">Διαμονή</abbr></p></div>
-      <p class="flights-page-kicker">Καλά Νερά <span class="flights-kicker-sep" aria-hidden="true">·</span> Πήλιο</p></header>
-    <article class="biz-detail-card">
-      <button type="button" class="biz-detail-card__image-btn" aria-label="Προβολή πλήρους φωτογραφίας"><img src="../pix/melograno.jpg" alt="Μελογράνο στα Καλά Νερά" class="biz-detail-card__image" width="800" height="500" loading="eager" onerror="this.onerror=null;this.src='../pix/nophoto.jpg'" style="--focus-m:49.9% 50.2%;--focus-t:49.9% 40%;--focus-d:49.9% 39%"></button>
-      <div class="biz-detail-card__body">
-        <p class="biz-detail-meta"><span><i class="fa-solid fa-bed" aria-hidden="true"></i> Διαμονή</span><span class="biz-detail-meta-sep" aria-hidden="true">·</span><span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Καλά Νερά</span></p>
-        <p class="biz-detail-description">Το Melograno Pelion Apartments στα Καλά Νερά Πηλίου προσφέρει 6 σύγχρονες κατοικίες (30-50τμ) για 2-4 άτομα. Δίπλα σε Γαλάζια Σημαία παραλία και 17χλμ από Βόλο, είναι ανοιχτό όλο τον χρόνο για διακοπές θάλασσας-βουνού και εξερεύνηση Πηλίου.</p>
-        <div class="biz-detail-contact-wrap">
-        <div class="biz-detail-contact flights-card">
-          <div class="biz-detail-contact-row">
-            <span class="biz-detail-contact-label"><i class="fa-solid fa-phone" aria-hidden="true"></i> Τηλέφωνο</span>
-            <a href="tel:+302104123055">+30 21041 23055</a>
-          </div>
-          <div class="biz-detail-contact-row">
-            <span class="biz-detail-contact-label"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email</span>
-            <a href="mailto:info@melograno-pelion.gr">info@melograno-pelion.gr</a>
-          </div>
-          <div class="biz-detail-contact-row">
-            <span class="biz-detail-contact-label"><i class="fa-solid fa-globe" aria-hidden="true"></i> Ιστοσελίδα</span>
-            <a href="https://melograno-pelion.gr" target="_blank" rel="noopener noreferrer" title="https://melograno-pelion.gr">melograno-pelion.gr</a>
-          </div>
-          <div class="biz-detail-contact-row">
-            <span class="biz-detail-contact-label"><i class="fa-solid fa-id-card" aria-hidden="true"></i> MH.T.E.</span>
-            <span class="biz-detail-contact-value">0726K113K0437801</span>
-          </div>
-        </div>
-        <div class="biz-detail-actions" aria-label="Γρήγορες ενέργειες">
-          <a href="https://www.google.com/search?q=Melograno%20Kala%20Nera%20reviews" target="_blank" rel="noopener noreferrer" class="btn-icon review-btn" title="Κριτικές" aria-label="Κριτικές στο Google" onclick="gtag('event', 'click_reviews', {'biz_name': 'Melograno'})"><i class="fa-solid fa-star" aria-hidden="true"></i></a>
-          <a href="https://www.google.com/maps/search/Melograno%20Kala%20Nera" target="_blank" rel="noopener noreferrer" class="btn-icon nav-btn-action" title="Τοποθεσία" aria-label="Άνοιγμα στο Google Maps" onclick="gtag('event', 'open_maps', {'biz_name': 'Melograno'})"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></a>
-        </div></div></div></article>
+  <main class="biz-v2" id="top">
+    <article class="biz-v2__wrap">
+      <div class="biz-v2__media">
+        <button type="button" class="biz-detail-card__image-btn biz-v2__photo" aria-label="Προβολή πλήρους φωτογραφίας"><img src="../pix/melograno.jpg" alt="Μελογράνο στα Καλά Νερά" class="biz-detail-card__image" width="800" height="500" loading="eager" fetchpriority="high" onerror="this.onerror=null;this.src='../pix/nophoto.jpg'" style="--focus-m:49.9% 50.2%;--focus-t:49.9% 40%;--focus-d:49.9% 39%"></button>
+        <button type="button" class="wishlist-btn biz-v2__save" data-biz-name="Melograno" onclick="toggleWishlist('Melograno', this)" aria-label="Προσθήκη στα αγαπημένα" title="Προσθήκη στα αγαπημένα"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+      </div>
+      <div class="biz-v2__body">
+        <h1 class="biz-v2__title">Μελογράνο</h1>
+        <p class="biz-v2__alt" lang="en">Melograno</p>
+        <p class="biz-v2__meta"><span><i class="fa-solid fa-bed" aria-hidden="true"></i>Διαμονή</span><span>Καλά Νερά, Πήλιο</span></p>
+        <div class="biz-v2__actions biz-detail-actions" aria-label="Γρήγορες ενέργειες"><a href="tel:+302104123055" class="biz-v2__btn biz-v2__btn--primary" onclick="gtag('event', 'click_phone', {'biz_name': 'Melograno'})"><i class="fa-solid fa-phone" aria-hidden="true"></i>Κλήση</a><a href="https://www.google.com/maps/search/Melograno%20Kala%20Nera" target="_blank" rel="noopener noreferrer" class="biz-v2__btn" aria-label="Άνοιγμα στο Google Maps" onclick="gtag('event', 'open_maps', {'biz_name': 'Melograno'})"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Διαδρομή</a><button type="button" class="biz-v2__btn biz-v2__btn--icon share-btn" aria-label="Κοινοποίηση" title="Κοινοποίηση" data-share-title="Μελογράνο — Kala Nera Guide" data-share-text="Το Melograno Pelion Apartments στα Καλά Νερά Πηλίου προσφέρει 6 σύγχρονες κατοικίες (30-50τμ) για 2-4 άτομα. Δίπλα σε Γαλάζια Σημαία παραλία και 17χλμ από Βόλο," data-share-url="https://kalanera.gr/business/melograno-el.html" data-share-source="biz_detail"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i></button></div>
+        <p class="biz-v2__desc">Το Melograno Pelion Apartments στα Καλά Νερά Πηλίου προσφέρει 6 σύγχρονες κατοικίες (30-50τμ) για 2-4 άτομα. Δίπλα σε Γαλάζια Σημαία παραλία και 17χλμ από Βόλο, είναι ανοιχτό όλο τον χρόνο για διακοπές θάλασσας-βουνού και εξερεύνηση Πηλίου.</p>
+        <ul class="biz-v2__contact" aria-label="Στοιχεία επικοινωνίας">
+          <li class="biz-v2__row"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="biz-v2__row-text"><span class="biz-v2__row-label">Τηλέφωνο</span><a href="tel:+302104123055" onclick="gtag('event', 'click_phone', {'biz_name': 'Melograno'})">+30 21041 23055</a></span></li>
+          <li class="biz-v2__row"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span class="biz-v2__row-text"><span class="biz-v2__row-label">Email</span><a href="mailto:info@melograno-pelion.gr">info@melograno-pelion.gr</a></span></li>
+          <li class="biz-v2__row"><i class="fa-solid fa-globe" aria-hidden="true"></i><span class="biz-v2__row-text"><span class="biz-v2__row-label">Ιστοσελίδα</span><a href="https://melograno-pelion.gr" target="_blank" rel="noopener noreferrer" title="https://melograno-pelion.gr" onclick="gtag('event', 'click_website', {'biz_name': 'Melograno'})">melograno-pelion.gr</a></span></li>
+          <li class="biz-v2__row"><i class="fa-solid fa-star" aria-hidden="true"></i><span class="biz-v2__row-text"><span class="biz-v2__row-label">Κριτικές</span><a href="https://www.google.com/search?q=Melograno%20Kala%20Nera%20reviews" target="_blank" rel="noopener noreferrer" aria-label="Κριτικές στο Google" onclick="gtag('event', 'click_reviews', {'biz_name': 'Melograno'})">Google</a></span></li>
+          <li class="biz-v2__row biz-v2__row--reg"><i class="fa-solid fa-id-card" aria-hidden="true"></i><span class="biz-v2__row-text"><span class="biz-v2__row-label">MH.T.E.</span><span class="biz-v2__row-value">0726K113K0437801</span></span></li>
+        </ul>
+      </div>
+    </article>
   </main>
   <footer class="site-footer v2-footer">
     <div class="v2-footer__inner">

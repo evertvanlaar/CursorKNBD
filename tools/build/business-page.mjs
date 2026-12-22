@@ -285,6 +285,11 @@ export function renderBusinessPages(row, { origin, appVersion, focus = null, pre
     const lblReviewsAria = isGreek ? 'Κριτικές στο Google' : 'Reviews on Google';
     const lblLocation = isGreek ? 'Τοποθεσία' : 'Location';
     const lblMapsAria = isGreek ? 'Άνοιγμα στο Google Maps' : 'Open in Google Maps';
+    const lblCall = isGreek ? 'Κλήση' : 'Call';
+    const lblRoute = isGreek ? 'Διαδρομή' : 'Route';
+    const lblShare = isGreek ? 'Κοινοποίηση' : 'Share';
+    const lblSave = isGreek ? 'Προσθήκη στα αγαπημένα' : 'Save to favorites';
+    const lblContact = isGreek ? 'Στοιχεία επικοινωνίας' : 'Contact details';
     const bottomNavAria = isGreek ? 'Κύρια πλοήγηση' : 'Primary';
 
     const ix = isGreek ? 'index-el.html' : 'index.html';
@@ -387,46 +392,26 @@ export function renderBusinessPages(row, { origin, appVersion, focus = null, pre
 
     const ldGraph = { '@context': 'https://schema.org', '@graph': [breadcrumbLd, businessLd] };
 
+    // Contactlijst (stap 8d): één rij per gegeven, label klein boven de waarde.
+    const row = (icon, label, valueHtml, extraClass = '') =>
+      `          <li class="biz-v2__row${extraClass}"><i class="fa-solid ${icon}" aria-hidden="true"></i><span class="biz-v2__row-text"><span class="biz-v2__row-label">${escapeHtml(label)}</span>${valueHtml}</span></li>`;
     const contactRows = [];
-    if (tel) {
-      contactRows.push(
-        '          <div class="biz-detail-contact-row">\n' +
-          `            <span class="biz-detail-contact-label"><i class="fa-solid fa-phone" aria-hidden="true"></i> ${lblPhone}</span>\n` +
-          `            <a href="tel:${escapeHtml(telHref(tel))}">${escapeHtml(tel)}</a>\n` +
-          '          </div>',
-      );
+    if (tel) contactRows.push(row('fa-phone', lblPhone, `<a href="tel:${escapeHtml(telHref(tel))}" onclick="gtag('event', 'click_phone', {'biz_name': '${gtagBiz}'})">${escapeHtml(tel)}</a>`));
+    if (hasEmail) contactRows.push(row('fa-envelope', lblEmail, `<a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>`));
+    if (websiteHref) contactRows.push(row('fa-globe', lblWebsite, `<a href="${escapeHtml(websiteHref)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(websiteHref)}" onclick="gtag('event', 'click_website', {'biz_name': '${gtagBiz}'})">${escapeHtml(websiteDisplayLabel(websiteHref))}</a>`));
+    contactRows.push(row('fa-star', lblReviews, `<a href="${escapeHtml(reviewUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(lblReviewsAria)}" onclick="gtag('event', 'click_reviews', {'biz_name': '${gtagBiz}'})">Google</a>`));
+    for (const entry of regEntries) {
+      contactRows.push(row('fa-id-card', regLabel(entry.kind, isGreek), `<span class="biz-v2__row-value">${escapeHtml(entry.value)}</span>`, ' biz-v2__row--reg'));
     }
-    if (hasEmail) {
-      contactRows.push(
-        '          <div class="biz-detail-contact-row">\n' +
-          `            <span class="biz-detail-contact-label"><i class="fa-solid fa-envelope" aria-hidden="true"></i> ${lblEmail}</span>\n` +
-          `            <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>\n` +
-          '          </div>',
-      );
-    }
-    if (websiteHref) {
-      contactRows.push(
-        '          <div class="biz-detail-contact-row">\n' +
-          `            <span class="biz-detail-contact-label"><i class="fa-solid fa-globe" aria-hidden="true"></i> ${lblWebsite}</span>\n` +
-          `            <a href="${escapeHtml(websiteHref)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(websiteHref)}">${escapeHtml(websiteDisplayLabel(websiteHref))}</a>\n` +
-          '          </div>',
-      );
-    }
-    if (regEntries.length) {
-      for (const entry of regEntries) {
-        const label = regLabel(entry.kind, isGreek);
-        contactRows.push(
-          '          <div class="biz-detail-contact-row">\n' +
-            `            <span class="biz-detail-contact-label"><i class="fa-solid fa-id-card" aria-hidden="true"></i> ${escapeHtml(label)}</span>\n` +
-            `            <span class="biz-detail-contact-value">${escapeHtml(entry.value)}</span>\n` +
-            '          </div>',
-        );
-      }
-    }
-    const contactCardHtml = contactRows.length
-      ? `        <div class="biz-detail-contact flights-card">\n${contactRows.join('\n')}\n        </div>`
+    const contactListHtml = `        <ul class="biz-v2__contact" aria-label="${escapeHtml(lblContact)}">\n${contactRows.join('\n')}\n        </ul>\n`;
+    const descriptionHtml = summary ? `        <p class="biz-v2__desc">${escapeHtml(summary)}</p>\n` : '';
+    const altNameHtml = otherNameRaw ? `        <p class="biz-v2__alt" lang="${isGreek ? 'en' : 'el'}">${escapeHtml(otherNameRaw)}</p>\n` : '';
+    const sharePayloadText = escapeHtml(metaDescPlain);
+    const callBtn = tel
+      ? `<a href="tel:${escapeHtml(telHref(tel))}" class="biz-v2__btn biz-v2__btn--primary" onclick="gtag('event', 'click_phone', {'biz_name': '${gtagBiz}'})"><i class="fa-solid fa-phone" aria-hidden="true"></i>${escapeHtml(lblCall)}</a>`
       : '';
-    const descriptionHtml = summary ? `        <p class="biz-detail-description">${escapeHtml(summary)}</p>\n` : '';
+    const routeBtn = `<a href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer" class="biz-v2__btn${tel ? '' : ' biz-v2__btn--primary'}" aria-label="${escapeHtml(lblMapsAria)}" onclick="gtag('event', 'open_maps', {'biz_name': '${gtagBiz}'})"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>${escapeHtml(lblRoute)}</a>`;
+    const shareBtn = `<button type="button" class="biz-v2__btn biz-v2__btn--icon share-btn" aria-label="${escapeHtml(lblShare)}" title="${escapeHtml(lblShare)}" data-share-title="${escapeHtml(ogTitle)}" data-share-text="${sharePayloadText}" data-share-url="${escapeHtml(pageUrl)}" data-share-source="biz_detail"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i></button>`;
     const siteLangScript = isGreek ? "  <script>window.SITE_LANGUAGE = 'el';</script>\n" : '';
 
     return `<!DOCTYPE html>
@@ -459,22 +444,11 @@ ${preview ? '  <meta name="robots" content="noindex, nofollow">\n' : ''}  <!-- A
   <link rel="icon" type="image/png" href="../favicon.png">
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css?v=${appVersion}">
-  <link rel="stylesheet" href="../css/business.css?v=${appVersion}">
   <link rel="stylesheet" href="../css/v2.css?v=${appVersion}">
+  <link rel="stylesheet" href="../css/business-v2.css?v=${appVersion}">
   <link rel="manifest" href="/manifest.json">
-  <style>
-    /* Contact-waarden (MH.T.E. / AMA / License): zelfde gewicht/kleur als phone/email/website-links */
-    .biz-detail-contact-row .biz-detail-contact-value{
-      grid-column:2;padding:.32rem 0;min-width:0;
-      font-family:Inter,system-ui,sans-serif;
-      font-size:.78rem;font-weight:700;color:#4a6c4a;text-align:left;
-      font-variant-numeric:tabular-nums;line-height:1.35;
-      white-space:normal;overflow-wrap:anywhere;max-width:min(100%,22rem);
-      text-decoration:none;
-    }
-  </style>
 </head>
-<body class="biz-detail-page v2">
+<body class="biz-detail-page v2 v2-dark">
   <header class="site-header"><nav class="main-nav"><div class="nav-container">
         <a href="../${escapeHtml(ix)}" class="logo logo--with-tag" aria-label="${isGreek ? 'Οδηγός Καλών Νερών — αρχική' : 'Kala Nera Guide — home'}"><span class="logo-main">${isGreek ? 'Καλά <span>Νερά</span>' : 'Kala <span>Nera</span>'}</span><span class="logo-tag" aria-hidden="true">Guide</span></a>
         <a href="${escapeHtml(langAltPath)}" class="lang-link-mobile">${v2LangLabel(isGreek)}</a>
@@ -482,19 +456,18 @@ ${preview ? '  <meta name="robots" content="noindex, nofollow">\n' : ''}  <!-- A
         <button class="menu-toggle" id="mobile-menu" type="button" aria-label="${escapeHtml(navMenuAria)}" title="${escapeHtml(navMenuAria)}"><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
         ${v2Nav({ el: isGreek, prefix: '../', langAltHref: langAltPath, indent: '        ' })}
       </div></nav></header>
-  <main class="sheet-data-page biz-detail-page flights-page" id="top">
-    <header class="flights-page-head"><div class="flights-page-head-main"><h1 class="flights-page-title">${escapeHtml(name)}</h1><p class="flights-iata-badge"><abbr title="${escapeHtml(lblCategory)}">${escapeHtml(cat)}</abbr></p></div>
-      <p class="flights-page-kicker">${escapeHtml(loc)} <span class="flights-kicker-sep" aria-hidden="true">·</span> ${escapeHtml(lblPelion)}</p></header>
-    <article class="biz-detail-card">
-      <button type="button" class="biz-detail-card__image-btn" aria-label="${escapeHtml(lblViewPhoto)}"><img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(imgAlt)}" class="biz-detail-card__image" width="800" height="500" loading="eager" onerror="this.onerror=null;this.src='../pix/nophoto.jpg'"${focusStyle}></button>
-      <div class="biz-detail-card__body">
-        <p class="biz-detail-meta"><span><i class="fa-solid ${catIcon}" aria-hidden="true"></i> ${escapeHtml(cat)}</span><span class="biz-detail-meta-sep" aria-hidden="true">·</span><span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ${escapeHtml(loc)}</span></p>
-${descriptionHtml}        <div class="biz-detail-contact-wrap">
-${contactCardHtml}
-        <div class="biz-detail-actions" aria-label="${escapeHtml(lblQuickActions)}">
-          <a href="${escapeHtml(reviewUrl)}" target="_blank" rel="noopener noreferrer" class="btn-icon review-btn" title="${escapeHtml(lblReviews)}" aria-label="${escapeHtml(lblReviewsAria)}" onclick="gtag('event', 'click_reviews', {'biz_name': '${gtagBiz}'})"><i class="fa-solid fa-star" aria-hidden="true"></i></a>
-          <a href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer" class="btn-icon nav-btn-action" title="${escapeHtml(lblLocation)}" aria-label="${escapeHtml(lblMapsAria)}" onclick="gtag('event', 'open_maps', {'biz_name': '${gtagBiz}'})"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></a>
-        </div></div></div></article>
+  <main class="biz-v2" id="top">
+    <article class="biz-v2__wrap">
+      <div class="biz-v2__media">
+        <button type="button" class="biz-detail-card__image-btn biz-v2__photo" aria-label="${escapeHtml(lblViewPhoto)}"><img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(imgAlt)}" class="biz-detail-card__image" width="800" height="500" loading="eager" fetchpriority="high" onerror="this.onerror=null;this.src='../pix/nophoto.jpg'"${focusStyle}></button>
+        <button type="button" class="wishlist-btn biz-v2__save" data-biz-name="${escapeHtml(biz.Name)}" onclick="toggleWishlist('${gtagBiz}', this)" aria-label="${escapeHtml(lblSave)}" title="${escapeHtml(lblSave)}"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+      </div>
+      <div class="biz-v2__body">
+        <h1 class="biz-v2__title">${escapeHtml(name)}</h1>
+${altNameHtml}        <p class="biz-v2__meta"><span><i class="fa-solid ${catIcon}" aria-hidden="true"></i>${escapeHtml(cat)}</span><span>${escapeHtml(loc)}, ${escapeHtml(lblPelion)}</span></p>
+        <div class="biz-v2__actions biz-detail-actions" aria-label="${escapeHtml(lblQuickActions)}">${callBtn}${routeBtn}${shareBtn}</div>
+${descriptionHtml}${contactListHtml}      </div>
+    </article>
   </main>
   ${v2Footer({ el: isGreek, prefix: '../' })}
   <nav class="bottom-nav" aria-label="${escapeHtml(bottomNavAria)}"><div class="bottom-nav-inner">
