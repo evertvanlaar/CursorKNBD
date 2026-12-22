@@ -856,7 +856,7 @@ function rewriteDomPixImagesToSameOrigin(root = document) {
 }
 
 // --- STAP 2: VERSIE-BEHEER (SLECHTS OP 1 PLEK AANPASSEN) ---
-const APP_VERSION = '3.1.163'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
+const APP_VERSION = '3.1.164'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
 let CURRENT_APP_VERSION = APP_VERSION; 
 
 if ('serviceWorker' in navigator) {
@@ -4741,8 +4741,10 @@ function busRenderTimelineList(container, buses, {
             bar.classList.toggle('is-scrollable', overflow);
             // Ensure active button is fully visible (auto-picked band can be off-screen)
             const activeBtn = bar.querySelector('.bus-timeline-jumpbar__btn.is-active');
-            if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
-                activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            // Alleen de balk zelf schuiven: scrollIntoView schoof ook de hele pagina 4 px opzij.
+            if (activeBtn && overflow) {
+                const left = activeBtn.offsetLeft - (bar.clientWidth - activeBtn.offsetWidth) / 2;
+                bar.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
             }
         }
     }
