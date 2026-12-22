@@ -80,14 +80,16 @@
     <link rel="manifest" href="/manifest.json">
 
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script>try{var p=localStorage.getItem('kalanera_theme')||'dark';document.documentElement.setAttribute('data-theme',p==='dark'||(p==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light')}catch(e){}</script>
     <link id="main-stylesheet" rel="stylesheet" href="style.css?v=3.1.169">
     <link rel="stylesheet" href="css/v2.css?v=3.1.169">
+    <link rel="stylesheet" href="css/wishlist-v2.css?v=3.1.169">
 
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 
-<body class="page-wishlist v2">
+<body class="page-wishlist v2-cards v2 v2-dark">
 
 <header class="site-header">
     <nav class="main-nav">
@@ -130,39 +132,26 @@
     </nav>
 </header>
 
-<main class="sheet-data-page flights-page wishlist-page" id="top">
-    <header class="flights-page-head">
-        <div class="flights-page-head-main">
-            <h1 class="flights-page-title"><i class="fa-solid fa-heart" aria-hidden="true"></i> My Favorites</h1>
-            <p class="flights-iata-badge"><abbr title="Saved on this device">Saved</abbr></p>
-        </div>
-        <p class="flights-page-kicker">Kala Nera <span class="flights-kicker-sep" aria-hidden="true">·</span> Pelion</p>
-        <p class="flights-page-lead flights-page-lead--desktop">Places you saved from the directory — on this phone or browser only.</p>
-        <p class="flights-page-lead flights-page-lead--mobile">Your saved places in Kala Nera.</p>
+<main class="wishlist-v2" id="top">
+    <header class="wl-head">
+        <h1 class="wl-title">Favorites</h1>
+        <p class="wl-lead">The places you saved. They stay on this phone or browser.</p>
     </header>
 
-    <div class="hub-filter-bar wishlist-toolbar" id="wishlist-toolbar" hidden>
-        <p class="hub-results-line" id="wishlist-results-line" aria-live="polite">
-            <span id="wishlist-results-count"><strong>0</strong> saved places</span>
-        </p>
-        <div class="hub-filter-meta">
-            <span class="hub-filter-label">List</span>
-            <div class="hub-filter-util">
-                <button type="button" class="hub-filter-link hub-filter-link--clear" id="clear-wishlist" hidden>
-                    <i class="fa-regular fa-trash-can" aria-hidden="true"></i> Clear wishlist
-                </button>
-            </div>
-        </div>
+    <div class="wl-toolbar" id="wishlist-toolbar" hidden>
+        <p class="wl-count" id="wishlist-results-line" aria-live="polite"><span id="wishlist-results-count"><strong>0</strong> saved places</span></p>
+        <button type="button" class="wl-clear" id="clear-wishlist" hidden>Clear all</button>
     </div>
 
-    <div id="empty-wishlist" class="wishlist-empty" hidden>
-        <i class="fa-regular fa-heart wishlist-empty__icon" aria-hidden="true"></i>
-        <p class="wishlist-empty__text">You haven't saved any favorites yet.</p>
-        <a href="index.html" class="hero-hub-add wishlist-empty__cta">Explore businesses</a>
+    <div id="empty-wishlist" class="wl-empty" hidden>
+        <span class="wl-empty__icon" aria-hidden="true"><i class="fa-regular fa-heart"></i></span>
+        <h2 class="wl-empty__title">No favorites yet</h2>
+        <p class="wl-empty__text">Tap the heart on a business to save it here.</p>
+        <a href="index.html" class="v2-btn v2-btn--primary wl-empty__cta">Browse businesses</a>
     </div>
 
     <div id="business-list">
-        <p class="status-msg">Loading your favorites...</p>
+        <p class="status-msg">Loading your favorites…</p>
     </div>
 </main>
 

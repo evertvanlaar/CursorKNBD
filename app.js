@@ -2379,7 +2379,7 @@ function renderBusinesses(data) {
             const highlightClass = highlighted ? ' is-highlighted' : '';
 
             // Stap 8b (proefontwerp homepage): rij met foto, naam, soort en plaats, twee knoppen met tekst.
-            if (document.body.classList.contains('home-v2')) {
+            if (document.body.classList.contains('v2-cards')) {
                 const catLabel = escapeHtml(t(biz.Category || categoryForColor || 'Other'));
                 const callLabel = currentLang === 'el' ? 'Κλήση' : 'Call';
                 const routeLabel = currentLang === 'el' ? 'Διαδρομή' : 'Route';
@@ -7071,11 +7071,11 @@ function syncWishlistToolbar(count) {
     const n = Number(count) || 0;
     const savedWord = n === 1 ? (isEl ? 'αγαπημένο' : 'saved place') : (isEl ? 'αγαπημένα' : 'saved places');
     countEl.innerHTML = `<strong>${n}</strong> ${savedWord}`;
-    toolbar.hidden = false;
+    toolbar.hidden = n === 0;
 
     if (clearBtn) {
         clearBtn.hidden = n === 0;
-        clearBtn.textContent = isEl ? 'Εκκαθάριση' : 'Clear wishlist';
+        clearBtn.textContent = isEl ? 'Διαγραφή όλων' : 'Clear all';
         clearBtn.title = isEl ? 'Αφαίρεση όλων των αγαπημένων' : 'Remove all saved places';
     }
 }

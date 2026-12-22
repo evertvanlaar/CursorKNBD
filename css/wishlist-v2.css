@@ -1,0 +1,39 @@
+/* Stap 8e: Favorieten (wishlist.html / wishlist-el.html, body.v2.page-wishlist), licht en donker.
+   De kaarten zelf staan in css/v2.css (body.v2-cards), gelijk aan de homepage. */
+
+body.v2.page-wishlist{background:var(--v2-bg)!important;background-image:none!important;color:var(--v2-ink)}
+.wishlist-v2{max-width:1120px;margin:0 auto;padding:24px 16px calc(var(--bottom-nav-h,64px) + 24px);box-sizing:border-box}
+
+/* ---------- Kop ---------- */
+.wl-head{margin:0 0 8px}
+.wl-title{margin:0;font-family:var(--v2-head);font-weight:600;font-size:30px;line-height:1.15;letter-spacing:0;color:var(--v2-ink);text-align:left}
+.wl-lead{margin:6px 0 0;max-width:60ch;font-size:15px;line-height:1.5;color:var(--v2-slate);text-align:left}
+
+/* ---------- Teller en wissen ---------- */
+.wl-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 0;padding:0 0 10px;border-bottom:1px solid var(--v2-line)}
+.wl-toolbar[hidden]{display:none}
+.wl-count{margin:0;font-size:14px;color:var(--v2-slate)}
+.wl-count strong{color:var(--v2-ink);font-weight:600}
+.wl-clear{min-height:40px;padding:0 12px;border-radius:var(--v2-r-ctl);border:1px solid var(--v2-line);background:transparent;color:var(--v2-ink);font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.wl-clear[hidden]{display:none}
+.wl-clear:focus-visible{outline:2px solid var(--v2-olive);outline-offset:2px}
+
+/* ---------- Nog niets bewaard ---------- */
+.wl-empty{display:flex;flex-direction:column;align-items:center;text-align:center;margin:40px auto 0;max-width:360px;padding:0 8px}
+.wl-empty[hidden]{display:none}
+.wl-empty__icon{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:var(--v2-stone);color:var(--v2-olive);font-size:30px}
+.wl-empty__title{margin:18px 0 0;font-family:var(--v2-head);font-weight:600;font-size:21px;line-height:1.25;color:var(--v2-ink)}
+.wl-empty__text{margin:8px 0 0;font-size:15px;line-height:1.5;color:var(--v2-slate)}
+.v2 .wl-empty__cta{margin-top:20px;min-height:48px;padding:0 20px;font-size:15px}
+
+/* ---------- Lijst ---------- */
+.page-wishlist #business-list{margin:0!important;padding:0!important}
+.page-wishlist #business-list .business-grid,.page-wishlist #business-list > div{display:block;gap:0;padding:0!important;margin:0!important;background:transparent;box-shadow:none;border:0}
+.page-wishlist .status-msg{margin:24px 0 0;color:var(--v2-slate);text-align:left}
+
+@media (min-width:768px){
+  .wishlist-v2{padding:40px 24px 48px}
+  .wl-title{font-size:36px}
+  .wl-toolbar{margin-bottom:24px}
+  .page-wishlist #business-list > div{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
+}
