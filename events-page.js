@@ -36,15 +36,16 @@
         desktopAlphaAria: 'Πίνακας αλφαβητικά',
         alphaRailAria: 'Γρήγορη μετάβαση ανά γράμμα',
         sourceLead: 'Πηγή:',
+        sourceNote: 'Ελέγξτε την ημερομηνία με το χωριό πριν πάτε.',
         loadErr: 'Δεν ήταν δυνατή η φόρτωση της λίστας εκδηλώσεων. Δοκιμάστε ξανά αργότερα.',
-        lastReviewed: 'Τελευταία ενημέρωση σελίδας',
         asideAria: 'Πηγή',
         creditLinkText: 'Around Pelion — Cultural events',
         resultsLoading: 'Φόρτωση…',
         resultsAlphaTail: 'αλφαβητικά (χωριό)',
-        expandAll: 'Ανάπτυξη όλων',
-        collapseAll: 'Σύμπτυξη όλων',
-        periodNow: 'Τώρα',
+        expandAll: 'Άνοιγμα όλων',
+        collapseAll: 'Κλείσιμο όλων',
+        periodNow: 'Αυτόν τον μήνα',
+        periodNext: 'Επόμενες',
         alphaLetterPrefix: 'Γράμμα',
       }
     : {
@@ -58,16 +59,17 @@
         desktopPeriodsAria: 'Table by period — open a section to see rows',
         desktopAlphaAria: 'Table A–Z by village',
         alphaRailAria: 'Jump by letter',
-        sourceLead: 'Data source:',
+        sourceLead: 'Source:',
+        sourceNote: 'Check the date with the village before you go.',
         loadErr: 'Could not load the events list. Please try again later.',
-        lastReviewed: 'Page last updated',
         asideAria: 'Source',
         creditLinkText: 'Around Pelion — Cultural events',
         resultsLoading: 'Loading…',
         resultsAlphaTail: 'A–Z by village',
-        expandAll: 'Expand all',
-        collapseAll: 'Collapse all',
-        periodNow: 'Now',
+        expandAll: 'Open all',
+        collapseAll: 'Close all',
+        periodNow: 'This month',
+        periodNext: 'Coming up',
         alphaLetterPrefix: 'Letter',
       };
 
@@ -217,34 +219,20 @@
     });
   }
 
-  function getCurrentPeriodKey(groups) {
-    if (!groups.length) return null;
-    var now = new Date();
-    var month = now.getMonth() + 1;
-    var i;
-    for (i = 0; i < groups.length; i++) {
-      if (MONTH_GROUP_NUM[groups[i].key] === month) return groups[i].key;
+  /** Maand van vandaag als die evenementen heeft ("This month"), anders de eerstvolgende maand ("Coming up"); na september weer maart. */
+  function getCurrentPeriod(groups) {
+    if (!groups.length) return { key: null, now: false };
+    var month = new Date().getMonth() + 1;
+    var next = null;
+    var first = null;
+    for (var i = 0; i < groups.length; i++) {
+      var m = MONTH_GROUP_NUM[groups[i].key];
+      if (!m) continue;
+      if (m === month) return { key: groups[i].key, now: true };
+      if (m > month && (next === null || m < MONTH_GROUP_NUM[next])) next = groups[i].key;
+      if (first === null || m < MONTH_GROUP_NUM[first]) first = groups[i].key;
     }
-    var todaySort = now.getFullYear() * 10000 + month * 100 + now.getDate();
-    var bestKey = groups[0].key;
-    var bestDist = Infinity;
-    for (i = 0; i < groups.length; i++) {
-      var G = groups[i];
-      var minS = G.rows[0].sort;
-      var maxS = G.rows[0].sort;
-      for (var ri = 1; ri < G.rows.length; ri++) {
-        if (G.rows[ri].sort < minS) minS = G.rows[ri].sort;
-        if (G.rows[ri].sort > maxS) maxS = G.rows[ri].sort;
-      }
-      if (todaySort >= minS && todaySort <= maxS + 40) return G.key;
-      var mid = (minS + maxS) / 2;
-      var dist = Math.abs(todaySort - mid);
-      if (dist < bestDist) {
-        bestDist = dist;
-        bestKey = G.key;
-      }
-    }
-    return bestKey;
+    return { key: next || first, now: false };
   }
 
   function periodDetailsOpenAttr(groupKey, currentKey) {
@@ -541,7 +529,8 @@
 
   function renderSeasonView(sortedRows) {
     var groups = buildGroups(sortedRows);
-    var currentKey = getCurrentPeriodKey(groups);
+    var current = getCurrentPeriod(groups);
+    var currentKey = current.key;
     var listHtml = '';
 
     for (var gi = 0; gi < groups.length; gi++) {
@@ -550,7 +539,7 @@
       var isCurrent = G.key === currentKey;
       var openAttr = periodDetailsOpenAttr(G.key, currentKey);
       var nowBadge = isCurrent
-        ? '<span class="events-period-now">' + esc(S.periodNow) + '</span>'
+        ? '<span class="events-period-now">' + esc(current.now ? S.periodNow : S.periodNext) + '</span>'
         : '';
       var summaryInner =
         '<span class="events-period-summary__title events-period-title">' +
@@ -614,11 +603,6 @@
 
     var stackAria = mode === 'season' ? S.stackAria : S.stackAriaAlpha;
 
-    var today = new Date();
-    var iso = today.toISOString().slice(0, 10);
-    var display = isEl
-      ? today.toLocaleDateString('el-GR', { day: 'numeric', month: 'long', year: 'numeric' })
-      : today.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
     root.innerHTML =
       '<div class="flights-stack" aria-label="' +
@@ -633,13 +617,9 @@
       esc(S.sourceLead) +
       ' <a href="https://www.aroundpelion.com/cultural-events" target="_blank" rel="noopener noreferrer">' +
       esc(S.creditLinkText) +
-      '</a><br>' +
-      esc(S.lastReviewed) +
-      ' <time datetime="' +
-      esc(iso) +
-      '">' +
-      esc(display) +
-      '</time></p>' +
+      '</a>. ' +
+      esc(S.sourceNote) +
+      '</p>' +
       '</footer>';
 
     syncEventsResultsLine(rows, mode);
@@ -654,7 +634,7 @@
 
   function fail() {
     teardownEventsAlphaRail();
-    root.innerHTML = '<div class="sheet-data-placeholder">' + esc(S.loadErr) + '</div>';
+    root.innerHTML = '<p class="ev-status">' + esc(S.loadErr) + '</p>';
     syncEventsResultsLine(null, getSortMode());
     syncEventsBulkActions(getSortMode());
   }

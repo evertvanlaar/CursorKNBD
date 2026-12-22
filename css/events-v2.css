@@ -1,0 +1,76 @@
+/* Stap 8g: Evenementen (events.html / events-el.html, body.v2.page-events), licht en donker.
+   Opbouw van de lijst komt uit events-page.js; dit bestand legt de nieuwe opmaak eroverheen.
+   Per maand een uitklapbaar blok (deze of de eerstvolgende maand staat open), of A–Z per dorp. */
+
+body.v2.page-events{background:var(--v2-bg)!important;background-image:none!important;color:var(--v2-ink)}
+.events-v2{max-width:760px;margin:0 auto;padding:24px 16px calc(var(--bottom-nav-h,64px) + 24px);box-sizing:border-box}
+
+/* ---------- Kop ---------- */
+.ev-title{margin:0;font-family:var(--v2-head);font-weight:600;font-size:30px;line-height:1.15;letter-spacing:0;color:var(--v2-ink);text-align:left}
+.ev-lead{margin:8px 0 0;max-width:60ch;font-size:15px;line-height:1.5;color:var(--v2-slate);text-align:left}
+
+/* ---------- Sorteren, teller, alles open/dicht ---------- */
+.ev-controls{margin:20px 0 0}
+.ev-seg{display:inline-flex;padding:3px;border-radius:calc(var(--v2-r-ctl) + 3px);background:var(--v2-stone);gap:2px}
+.ev-seg__btn{min-height:40px;padding:0 18px;border:0;border-radius:var(--v2-r-ctl);background:transparent;color:var(--v2-slate);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+.ev-seg__btn[aria-selected="true"]{background:var(--v2-surface);color:var(--v2-ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.ev-seg__btn:focus-visible{outline:2px solid var(--v2-olive);outline-offset:2px}
+.ev-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:14px 0 0;padding:0 0 10px;border-bottom:1px solid var(--v2-line)}
+.ev-count{margin:0;font-size:14px;color:var(--v2-slate)}
+.ev-count strong{color:var(--v2-ink);font-weight:600}
+.ev-count .events-results-tail{color:inherit}
+.ev-bulk{display:flex;gap:4px;margin:0}
+.ev-bulk[hidden]{display:none}
+.ev-bulk__btn{min-height:36px;padding:0 10px;border:0;border-radius:var(--v2-r-ctl);background:transparent;color:var(--v2-gulf);font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.ev-bulk__btn:focus-visible{outline:2px solid var(--v2-olive);outline-offset:2px}
+.ev-status{margin:24px 0 0;color:var(--v2-slate);font-size:15px}
+
+/* ---------- Lijst: oude kaders weg ---------- */
+.events-v2 .flights-stack{margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+
+/* Maandblok */
+.events-v2 .events-period-details{margin:0!important;padding:0!important;background:none!important;border:0!important;border-bottom:1px solid var(--v2-line)!important;border-radius:0!important;box-shadow:none!important}
+.events-v2 .events-period-summary{display:flex!important;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:8px 0!important;margin:0!important;background:none!important;border:0!important;list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.events-v2 .events-period-summary::-webkit-details-marker{display:none}
+.events-v2 .events-period-summary:focus-visible{outline:2px solid var(--v2-olive);outline-offset:2px;border-radius:var(--v2-r-ctl)}
+.events-v2 .events-period-title{display:flex!important;align-items:center;flex-wrap:wrap;gap:8px;font-family:var(--v2-head)!important;font-weight:600!important;font-size:19px!important;line-height:1.3!important;color:var(--v2-ink)!important;letter-spacing:0!important;text-transform:none!important}
+.events-v2 .events-period-now{display:inline-block!important;margin:0!important;padding:2px 9px!important;border-radius:999px!important;background:var(--v2-gulf-soft)!important;color:var(--v2-gulf)!important;border:0!important;font:700 12px Inter,system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+.events-v2 .events-period-summary__meta{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.events-v2 .events-period-count{font-size:14px!important;font-weight:500!important;color:var(--v2-slate)!important}
+.events-v2 .events-period-chevron{color:var(--v2-slate)!important;font-size:13px!important;transition:transform .2s ease}
+.events-v2 .events-period-details[open] .events-period-chevron{transform:rotate(180deg)}
+.events-v2 .events-period-cards{display:block!important;margin:0!important;padding:0 0 8px!important;background:none!important;border:0!important}
+
+/* Evenement */
+.events-v2 .events-evt-card{display:block!important;margin:0!important;padding:14px 0!important;background:none!important;border:0!important;border-top:1px solid var(--v2-line)!important;border-radius:0!important;box-shadow:none!important}
+.events-v2 .events-evt-head{display:flex!important;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;margin:0!important}
+.events-v2 .events-evt-village{margin:0!important;font:600 17px/1.3 Inter,system-ui,sans-serif!important;color:var(--v2-ink)!important;letter-spacing:0!important;text-transform:none!important}
+.events-v2 .events-evt-when{margin:0!important;font-size:14px!important;font-weight:600!important;line-height:1.35!important;color:var(--v2-gulf)!important;text-align:left!important}
+.events-v2 .events-evt-details{margin:4px 0 0!important;max-width:62ch;font-size:15px!important;line-height:1.5!important;color:var(--v2-slate)!important;text-align:left!important}
+
+/* A–Z */
+.events-v2 .events-alpha-mobile-inner{display:block}
+.events-v2 .events-alpha-letter{margin:20px 0 0!important;padding:0 0 6px!important;font-family:var(--v2-head)!important;font-weight:600!important;font-size:21px!important;line-height:1.2!important;color:var(--v2-ink)!important;background:none!important;border:0!important;scroll-margin-top:90px}
+.events-v2 .events-alpha-letter+.events-evt-card{border-top:1px solid var(--v2-line)!important}
+.events-v2 .events-evt-card[data-events-alpha]{scroll-margin-top:90px}
+.v2.page-events .events-page-alpha-index{background:var(--v2-surface)!important;border:1px solid var(--v2-line)!important;box-shadow:0 2px 10px rgba(0,0,0,.12)!important}
+.v2.page-events .events-page-alpha-index .alpha-letter{color:var(--v2-gulf)!important;background:none!important;font-weight:700}
+.v2.page-events .events-page-alpha-index .alpha-letter.is-disabled{color:var(--v2-slate)!important;opacity:.4}
+.v2.page-events .events-page-alpha-toast{background:var(--v2-surface)!important;color:var(--v2-ink)!important;border:1px solid var(--v2-line)!important}
+
+/* Bron */
+.events-v2 .events-footnote{margin:28px 0 0!important;padding:0!important;background:none!important;border:0!important}
+.events-v2 .events-footnote__line{margin:0!important;font-size:14px!important;line-height:1.5!important;color:var(--v2-slate)!important;text-align:left!important}
+.events-v2 .events-footnote__line a{color:var(--v2-gulf)!important;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+
+@media (min-width:768px){
+  .events-v2{padding:40px 24px 48px}
+  .ev-title{font-size:36px}
+}
+
+/* Oude breedtebeperking en lijnen uit style.css opheffen */
+.events-v2 .flights-stack{max-width:none!important;width:100%!important}
+.events-v2 .ev-seg.events-sort-toggle{border:0!important;box-shadow:none!important}
+.events-v2 .ev-seg.events-sort-toggle::before,.events-v2 .ev-seg.events-sort-toggle::after{display:none!important}
+/* A–Z op mobiel: ruimte voor de letterbalk rechts */
+@media (max-width:991px){.events-v2.events-page--alpha #events-root{padding-right:34px}}

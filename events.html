@@ -20,12 +20,14 @@
     <meta name="theme-color" content="#4a6c4a">
     <link rel="manifest" href="/manifest.json">
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script>try{var p=localStorage.getItem('kalanera_theme')||'dark';document.documentElement.setAttribute('data-theme',p==='dark'||(p==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light')}catch(e){}</script>
     <link id="main-stylesheet" rel="stylesheet" href="style.css?v=3.1.169">
     <link rel="stylesheet" href="css/v2.css?v=3.1.169">
+    <link rel="stylesheet" href="css/events-v2.css?v=3.1.169">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
-<body class="v2">
+<body class="page-events v2 v2-dark">
 
 <div id="offline-indicator" class="offline-banner" style="display: none;">
     <i class="fa fa-plane"></i> You are currently browsing offline. Data is loaded from cache.
@@ -63,33 +65,27 @@
     </nav>
 </header>
 
-<main class="sheet-data-page events-page flights-page" id="top">
-    <header class="flights-page-head">
-        <div class="flights-page-head-main">
-            <h1 class="flights-page-title"><i class="fa-solid fa-masks-theater" aria-hidden="true"></i> Regional events</h1>
-            <p class="flights-iata-badge"><abbr title="Pelion peninsula, Magnesia">Pelion</abbr></p>
+<main class="events-page events-v2" id="top">
+    <header class="ev-head">
+        <h1 class="ev-title">Events</h1>
+        <p class="ev-lead">Festivals and traditions in the Pelion villages. The dates are the same every year, unless the text says otherwise.</p>
+    </header>
+    <div class="ev-controls">
+        <div class="ev-seg events-sort-toggle" role="tablist" aria-label="Sort the list">
+            <button type="button" class="ev-seg__btn" id="events-sort-season" role="tab" aria-selected="true">By month</button>
+            <button type="button" class="ev-seg__btn" id="events-sort-alpha" role="tab" aria-selected="false">A–Z</button>
         </div>
-        <p class="flights-page-kicker">Magnesia <span class="flights-kicker-sep" aria-hidden="true">·</span> villages &amp; coast</p>
-        <p class="flights-page-lead flights-page-lead--desktop">Festivals, name days, wine and harvest celebrations, and other traditions from around the peninsula. Dates in the list are fixed each year unless the description says otherwise.</p>
-        <p class="flights-page-lead flights-page-lead--mobile">Village traditions — fixed dates unless noted in the text.</p>
-        <div class="events-sort-wrap">
-            <div class="events-sort-toggle" role="tablist" aria-label="Sort list">
-                <button type="button" class="view-toggle-btn" id="events-sort-season" role="tab" aria-selected="true">By season</button>
-                <button type="button" class="view-toggle-btn" id="events-sort-alpha" role="tab" aria-selected="false">A–Z</button>
-            </div>
-        </div>
-        <div class="events-results-row" id="events-results-row">
-            <p class="hub-results-line events-results-line" id="events-results-line" aria-live="polite"></p>
-            <p class="events-bulk-actions" id="events-bulk-actions" hidden>
-                <button type="button" class="hub-filter-link events-bulk-link" id="events-expand-all">Expand all</button>
-                <span class="events-bulk-sep" aria-hidden="true">·</span>
-                <button type="button" class="hub-filter-link events-bulk-link" id="events-collapse-all">Collapse all</button>
+        <div class="ev-meta" id="events-results-row">
+            <p class="ev-count" id="events-results-line" aria-live="polite"></p>
+            <p class="ev-bulk" id="events-bulk-actions" hidden>
+                <button type="button" class="ev-bulk__btn" id="events-expand-all">Open all</button>
+                <button type="button" class="ev-bulk__btn" id="events-collapse-all">Close all</button>
             </p>
         </div>
-    </header>
+    </div>
 
     <div id="events-root" aria-live="polite">
-        <div class="sheet-data-placeholder">Loading events…</div>
+        <p class="ev-status">Loading events…</p>
     </div>
 </main>
 
