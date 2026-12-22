@@ -1,0 +1,144 @@
+/* Stap 8c: buspagina in het nieuwe ontwerp (bus.html / bus-el.html, body.v2.bus-page-poc), licht en donker.
+   Opbouw blijft uit app.js komen; dit bestand legt alleen de nieuwe opmaak eroverheen.
+   Volgorde op de pagina: titel, keuze bestemming/dag, volgende bus (groot), dagdelen, vertreklijst, KTEL-gegevens. */
+
+body.v2.bus-page-poc{background:var(--v2-bg)!important;color:var(--v2-ink)}
+.v2.bus-page-poc .bus-page{max-width:720px;margin:0 auto!important;padding:20px 16px 32px!important;background:transparent!important;box-sizing:border-box}
+
+/* ---------- Titel ---------- */
+.v2.bus-page-poc .flights-page-head{margin:0 0 16px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;text-align:left}
+.v2.bus-page-poc .flights-page-head::before,.v2.bus-page-poc .flights-page-head::after{display:none!important}
+.v2.bus-page-poc .flights-page-head-main{display:flex;align-items:center;gap:12px;margin:0}
+.v2.bus-page-poc .flights-page-title{margin:0!important;font-family:var(--v2-head)!important;font-weight:600!important;font-size:28px!important;line-height:1.15!important;letter-spacing:0!important;color:var(--v2-ink)!important;text-align:left!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+.v2.bus-page-poc .flights-page-title i{display:none}
+.v2.bus-page-poc .flights-iata-badge{display:none!important}
+.v2.bus-page-poc .flights-page-kicker{display:none!important}
+.v2.bus-page-poc .bus-schedule-badge{display:inline-flex!important;align-items:center;gap:8px;margin:8px 0 0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;font-size:14px!important;font-weight:600!important;color:var(--v2-slate)!important}
+.v2.bus-page-poc .bus-schedule-badge[hidden]{display:none!important}
+.v2.bus-page-poc .bus-schedule-badge::before{background:var(--v2-olive)!important}
+.v2.bus-page-poc .flights-page-lead{margin:6px 0 0!important;font-size:14px!important;line-height:1.5!important;color:var(--v2-slate)!important;max-width:60ch;text-align:left!important}
+.v2.bus-page-poc .flights-page-head .page-share-btn,.v2.bus-page-poc .flights-page-head [class*="share"]{background:transparent!important;border:1px solid var(--v2-line)!important;color:var(--v2-ink)!important;box-shadow:none!important}
+
+/* ---------- Kaart zonder kader: alles staat direct op de pagina ---------- */
+.v2.bus-page-poc .bus-timetable-card{margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+.v2.bus-page-poc .bus-timetable-card::before,.v2.bus-page-poc .bus-timetable-card::after{display:none!important}
+.v2.bus-page-poc .bus-sticky-zone{background:var(--v2-bg)!important;box-shadow:none!important;border:0!important;padding:0 0 12px!important;margin:0!important}
+
+/* ---------- Keuze bestemming en dag ---------- */
+.v2.bus-page-poc .bus-filter-bar{display:flex;gap:8px;align-items:stretch;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important}
+.v2.bus-page-poc .bus-filter-bar__main{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px;height:48px;padding:0 14px!important;border-radius:var(--v2-r-ctl)!important;border:1px solid var(--v2-line)!important;background:var(--v2-surface)!important;color:var(--v2-ink)!important;box-shadow:none!important;font:600 16px Inter,sans-serif!important}
+.v2.bus-page-poc .bus-filter-bar__summary{color:var(--v2-ink)!important;font-weight:600!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v2.bus-page-poc .bus-filter-bar__chev{color:var(--v2-slate)!important}
+.v2.bus-page-poc .bus-filter-bar__actions{display:flex;gap:8px}
+.v2.bus-page-poc .bus-filter-today,.v2.bus-page-poc .bus-map-open{height:48px;min-width:48px;padding:0 14px!important;border-radius:var(--v2-r-ctl)!important;border:1px solid var(--v2-line)!important;background:var(--v2-surface)!important;color:var(--v2-ink)!important;box-shadow:none!important;font:600 15px Inter,sans-serif!important;opacity:1!important}
+.v2.bus-page-poc .bus-map-open i{color:var(--v2-olive)!important;font-size:17px}
+.v2.bus-page-poc .bus-filter-today[disabled]{color:var(--v2-slate)!important;background:transparent!important;cursor:default}
+.v2.bus-page-poc .bus-filter-bar__main:focus-visible,.v2.bus-page-poc .bus-filter-today:focus-visible,.v2.bus-page-poc .bus-map-open:focus-visible{outline:2px solid var(--v2-olive);outline-offset:2px}
+.v2.bus-page-poc .bus-line-hint{color:var(--v2-slate)!important;font-size:14px!important}
+
+/* ---------- Kopje "Vertrek vandaag" met info-knop ---------- */
+.v2.bus-page-poc .bus-full-section,.v2.bus-page-poc .bus-full-panel{margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+.v2.bus-page-poc .bus-full-head{margin:8px 0 10px!important;padding:0!important;border:0!important}
+.v2.bus-page-poc .bus-subsection-pill{display:flex!important;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important}
+.v2.bus-page-poc .bus-subsection-pill::after,.v2.bus-page-poc .bus-subsection-pill::before{display:none!important}
+.v2.bus-page-poc .bus-subsection-pill__text{font-family:var(--v2-head)!important;font-weight:600!important;font-size:19px!important;letter-spacing:0!important;text-transform:none!important;color:var(--v2-ink)!important}
+.v2.bus-page-poc .bus-trust-info-btn{width:36px!important;height:36px!important;border-radius:50%!important;border:1px solid var(--v2-line)!important;background:transparent!important;color:var(--v2-slate)!important;box-shadow:none!important}
+.v2.bus-page-poc .bus-trust-info-btn i{color:var(--v2-slate)!important}
+
+/* ---------- Volgende bus: het belangrijkste van de pagina ---------- */
+.v2.bus-page-poc .bus-next-inline{margin:0 0 16px!important;padding:0!important;background:none!important;border:0!important}
+.v2.bus-page-poc .bus-container--next .bus-timeline-wrap,.v2.bus-page-poc .bus-container--next .bus-timeline{margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+.v2.bus-page-poc .bus-timeline--next-preview .bus-timeline__item{display:grid!important;grid-template-columns:auto 1fr!important;grid-template-areas:"time eta" "tip tip";align-items:baseline;gap:4px 16px!important;padding:16px 18px!important;margin:0!important;border-radius:16px!important;border:0!important;background:var(--v2-gulf-soft)!important;box-shadow:none!important}
+.v2.bus-page-poc .bus-timeline--next-preview .bus-timeline__item::before,.v2.bus-page-poc .bus-timeline--next-preview .bus-timeline__item::after{display:none!important}
+.v2.bus-page-poc .bus-timeline--next-preview .bus-timeline__axis{display:none!important}
+.v2.bus-page-poc .bus-timeline--next-preview .bus-timeline__time-col{grid-area:time}
+.v2.bus-page-poc .bus-timeline--next-preview .bus-timeline__time{font-size:40px!important;font-weight:700!important;letter-spacing:-0.01em!important;line-height:1!important;font-variant-numeric:tabular-nums;color:var(--v2-ink)!important}
+.v2.bus-page-poc .bus-timeline--next-preview .bus-timeline__time-bus{display:none!important}
+.v2.bus-page-poc .bus-timeline--next-preview .bus-timeline__body{grid-area:eta;justify-self:end;text-align:right}
+.v2.bus-page-poc .bus-timeline--next-preview .bus-timeline__badge-row{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.v2.bus-page-poc .bus-timeline--next-preview .bus-timeline__badge{font-size:13px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:var(--v2-slate)!important;background:none!important;padding:0!important}
+.v2.bus-page-poc .bus-timeline--next-preview .bus-next-eta{font-size:17px!important;font-weight:700!important;color:var(--v2-gulf)!important;background:none!important;padding:0!important;border:0!important}
+.v2.bus-page-poc .bus-timeline--next-preview .bus-timeline__next-tip,.v2.bus-page-poc .bus-next-tip{grid-area:tip;margin:8px 0 0!important;padding:8px 0 0!important;border-top:1px solid color-mix(in srgb,var(--v2-gulf) 18%,transparent)!important;background:none!important;font-size:14px!important;font-weight:500!important;color:var(--v2-slate)!important;text-align:left!important}
+
+/* ---------- Dagdelen: zelfde schuifkeuze als de gebieden op de homepage ---------- */
+.v2.bus-page-poc .bus-timeband-ui{margin:0 0 8px!important}
+.v2.bus-page-poc .bus-timeband-seg{display:flex!important;padding:3px!important;border-radius:12px!important;background:var(--v2-stone)!important;border:0!important;box-shadow:none!important}
+.v2.bus-page-poc .bus-timeband-seg__thumb{display:none!important}
+.v2.bus-page-poc .bus-timeline-jumpbar__btn{flex:1 1 auto;min-height:38px;padding:0 8px!important;border:0!important;border-radius:9px!important;background:transparent!important;color:var(--v2-slate)!important;font:600 14px Inter,sans-serif!important;box-shadow:none!important;white-space:nowrap}
+.v2.bus-page-poc .bus-timeline-jumpbar__btn.is-active,.v2.bus-page-poc .bus-timeline-jumpbar__btn[aria-pressed="true"]{background:var(--v2-surface)!important;color:var(--v2-ink)!important;box-shadow:0 1px 2px rgba(0,0,0,.08)!important}
+html[data-theme="dark"] .v2.bus-page-poc .bus-timeline-jumpbar__btn.is-active,html[data-theme="dark"] .v2.bus-page-poc .bus-timeline-jumpbar__btn[aria-pressed="true"]{background:#2b4048!important}
+.v2.bus-page-poc .bus-timeline-jumpbar__btn[disabled]{color:color-mix(in srgb,var(--v2-slate) 60%,transparent)!important;opacity:1!important}
+.v2.bus-page-poc .bus-timeband-menu__open{border-radius:var(--v2-r-ctl)!important;border:1px solid var(--v2-line)!important;background:var(--v2-surface)!important;color:var(--v2-ink)!important;box-shadow:none!important}
+
+/* ---------- Vertreklijst: tijd links, bestemming en route rechts, één lijn ertussen ---------- */
+.v2.bus-page-poc .bus-container--full .bus-timeline-wrap,.v2.bus-page-poc .bus-container--full .bus-timeline{margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+.v2.bus-page-poc .bus-container--full .bus-timeline__item{display:grid!important;grid-template-columns:64px minmax(0,1fr)!important;gap:2px 14px!important;align-items:baseline;padding:13px 0!important;margin:0!important;border:0!important;border-bottom:1px solid var(--v2-line)!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+.v2.bus-page-poc .bus-container--full .bus-timeline__item::before,.v2.bus-page-poc .bus-container--full .bus-timeline__item::after{display:none!important}
+.v2.bus-page-poc .bus-container--full .bus-timeline__axis{display:none!important}
+.v2.bus-page-poc .bus-container--full .bus-timeline__time{font-size:18px!important;font-weight:700!important;letter-spacing:0!important;font-variant-numeric:tabular-nums;color:var(--v2-ink)!important}
+.v2.bus-page-poc .bus-container--full .bus-timeline__time-bus{display:none!important}
+.v2.bus-page-poc .bus-container--full .bus-timeline__badge{display:none!important}
+.v2.bus-page-poc .bus-container--full .bus-timeline__body{min-width:0}
+.v2.bus-page-poc .bus-route-stops,.v2.bus-page-poc .bus-route-compact-unit{font-size:15px!important;font-weight:500!important;color:var(--v2-ink)!important}
+.v2.bus-page-poc .bus-route-compact-sep{color:var(--v2-slate)!important}
+.v2.bus-page-poc .bus-timeline__note,.v2.bus-page-poc .bus-timeline__meta,.v2.bus-page-poc .bus-timeline__arrival{margin-top:3px!important;font-size:13px!important;color:var(--v2-slate)!important;background:none!important;padding:0!important;border:0!important}
+.v2.bus-page-poc .bus-next-eta{color:var(--v2-gulf)!important;background:none!important;border:0!important;font-weight:600!important}
+/* de eerstvolgende in de lijst: golfblauwe streep links */
+.v2.bus-page-poc .bus-container--full .bus-timeline__item--next{position:relative;background:none!important;box-shadow:inset 3px 0 0 var(--v2-gulf)!important;padding-left:12px!important;grid-template-columns:52px minmax(0,1fr)!important}
+.v2.bus-page-poc .bus-container--full .bus-timeline__item--next .bus-timeline__time{color:var(--v2-gulf)!important}
+/* geweest */
+.v2.bus-page-poc .bus-timeline__item--past,.v2.bus-page-poc .bus-timeline__item.is-past{opacity:.55}
+
+.v2.bus-page-poc .bus-empty,.v2.bus-page-poc .bus-error{padding:18px!important;border-radius:14px!important;border:1px solid var(--v2-line)!important;background:var(--v2-surface)!important;color:var(--v2-ink)!important;font-size:15px!important;box-shadow:none!important}
+.v2.bus-page-poc .bus-retry{border-radius:var(--v2-r-ctl)!important;background:var(--v2-olive)!important;color:var(--v2-on-olive)!important;border:0!important}
+
+/* ---------- Bijgewerkt-regel ---------- */
+.v2.bus-page-poc #bus-last-updated,.v2.bus-page-poc .bus-last-updated{display:block;margin:14px 0 0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;font-size:13px!important;font-weight:400!important;color:var(--v2-slate)!important;text-align:left!important}
+.v2.bus-page-poc .bus-last-updated-wrap,.v2.bus-page-poc .bus-last-updated-row{background:none!important;border:0!important;margin:0!important;padding:0!important}
+.v2.bus-page-poc .bus-last-updated-wrap::before,.v2.bus-page-poc .bus-last-updated-wrap::after,.v2.bus-page-poc .bus-last-updated-row::before,.v2.bus-page-poc .bus-last-updated-row::after{display:none!important}
+
+/* ---------- KTEL-gegevens ---------- */
+.v2.bus-page-poc .bus-page-footnote{margin:28px 0 0!important;padding:16px 0 0!important;border:0!important;border-top:1px solid var(--v2-line)!important;background:none!important;box-shadow:none!important}
+.v2.bus-page-poc .bus-page-footnote .events-footnote__line{margin:0 0 8px!important;font-size:14px!important;line-height:1.5!important;color:var(--v2-slate)!important}
+.v2.bus-page-poc .bus-page-footnote strong{color:var(--v2-ink)!important;font-weight:600!important}
+.v2.bus-page-poc .bus-page-footnote a{color:var(--v2-gulf)!important;text-decoration:underline!important;text-underline-offset:3px}
+.v2.bus-page-poc .bus-page-footnote i,.v2.bus-page-poc .bus-page-footnote .fa-phone{color:var(--v2-olive)!important}
+.v2.bus-page-poc .bus-page-footnote [class*="phone-ico"],.v2.bus-page-poc .bus-page-footnote [class*="icon"]{background:var(--v2-stone)!important}
+
+/* ---------- Vensters (bestemming kiezen, uitleg, kaart, dagdeel) ---------- */
+.v2.bus-page-poc dialog{background:var(--v2-surface)!important;color:var(--v2-ink)!important;border:0!important;border-radius:18px!important;box-shadow:0 24px 60px rgba(0,0,0,.3)!important}
+.v2.bus-page-poc dialog::backdrop{background:rgba(10,20,24,.45)!important}
+.v2.bus-page-poc dialog h2,.v2.bus-page-poc dialog h3{font-family:var(--v2-head)!important;font-weight:600!important;color:var(--v2-ink)!important;letter-spacing:0!important;text-transform:none!important}
+.v2.bus-page-poc dialog [class*="__shell"],.v2.bus-page-poc dialog [class*="__head"],.v2.bus-page-poc dialog [class*="__body"]{background:transparent!important;color:var(--v2-ink)!important;border-color:var(--v2-line)!important}
+.v2.bus-page-poc dialog label,.v2.bus-page-poc dialog p,.v2.bus-page-poc dialog li{color:var(--v2-slate)!important}
+.v2.bus-page-poc dialog select,.v2.bus-page-poc dialog input{height:48px;border-radius:var(--v2-r-ctl)!important;border:1px solid var(--v2-line)!important;background:var(--v2-bg)!important;color:var(--v2-ink)!important;font-size:16px!important}
+.v2.bus-page-poc dialog [class*="__close"]{width:40px;height:40px;border-radius:50%!important;border:0!important;background:var(--v2-stone)!important;color:var(--v2-ink)!important}
+.v2.bus-page-poc .bus-trip-chooser__done,.v2.bus-page-poc .bus-trust-dialog__done{width:100%;opacity:1!important;min-height:48px;border-radius:var(--v2-r-ctl)!important;border:0!important;background:var(--v2-olive)!important;color:var(--v2-on-olive)!important;font:600 16px Inter,sans-serif!important}
+.v2.bus-page-poc dialog a{color:var(--v2-gulf)!important}
+.v2.bus-page-poc .bus-timeband-menu__item{background:transparent!important;color:var(--v2-ink)!important;border-color:var(--v2-line)!important}
+.v2.bus-page-poc .bus-timeband-menu__item.is-active{background:var(--v2-gulf-soft)!important}
+
+@media (min-width:768px){
+  .v2.bus-page-poc .bus-page{padding-top:36px!important}
+  .v2.bus-page-poc .flights-page-title{font-size:34px!important}
+}
+
+/* ---------- Ronde 2: uitlijning en smalle schermen ---------- */
+.v2.bus-page-poc .bus-filter-bar__summary{font-size:16px!important;letter-spacing:0!important}
+.v2.bus-page-poc .bus-timeline--next-preview .bus-timeline__body,.v2.bus-page-poc .bus-timeline__body--next-compact{display:flex!important;justify-content:flex-end!important;justify-self:stretch!important;width:auto}
+.v2.bus-page-poc .bus-timeline--next-preview .bus-timeline__badge-row{align-items:flex-end!important;text-align:right}
+.v2.bus-page-poc .bus-full-divider__line{display:none!important}
+.v2.bus-page-poc .bus-full-divider{display:block!important;margin:0!important;padding:0!important}
+.v2.bus-page-poc .bus-last-updated--divider{max-width:none!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-align:left!important;font-weight:400!important}
+/* heel smal: dagdeel als uitklapknop (zoals de bestaande pagina), niet als vijf knoppen */
+@media (max-width:360px){
+  .v2.bus-page-poc .bus-timeband-seg{display:none!important}
+  .v2.bus-page-poc .bus-timeband-menu__open{display:flex!important;align-items:center;justify-content:space-between;width:100%;height:44px;padding:0 14px!important;font:600 15px Inter,sans-serif!important}
+}
+@media (min-width:361px){.v2.bus-page-poc .bus-timeband-menu__open{display:none!important}}
+.v2.bus-page-poc .bus-timeline--next-preview .bus-timeline__time-col{grid-area:time!important}
+.v2.bus-page-poc .bus-timeline--next-preview .bus-timeline__body{grid-area:eta!important}
+.v2.bus-page-poc .bus-timeline--next-preview .bus-timeline__next-tip{grid-area:tip!important}
+.v2.bus-page-poc .bus-timeline--next-preview .bus-timeline__badge-row{margin-left:auto!important}
+.v2.bus-page-poc .bus-pelion-dialog__note{background:transparent!important;color:var(--v2-slate)!important;border-top:1px solid var(--v2-line)!important;font-weight:400!important}
+.v2.bus-page-poc dialog p{font-weight:400!important}

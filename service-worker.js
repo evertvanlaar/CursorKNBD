@@ -1,6 +1,6 @@
 // service-worker.js
-const VERSION = '3.1.168'; // Dit sturen we naar de Sheet
-const CACHE_NAME = 'kalanera-cache-v3.1.168'; // Per versie: app.js/style.css?v=…, manifest, iconen
+const VERSION = '3.1.169'; // Dit sturen we naar de Sheet
+const CACHE_NAME = 'kalanera-cache-v3.1.169'; // Per versie: app.js/style.css?v=…, manifest, iconen
 
 // Vaste namen (niet per versie): blijven na een deploy staan, zodat de app offline blijft werken.
 // Network-first houdt ze online actueel. Bij een wijziging van de cache-opbouw: -v1 ophogen.
@@ -50,7 +50,7 @@ const WARM_DATA = [
   '/data/photo-focus.json',
   '/locales/bus-strings.json'
 ];
-const WARM_SCRIPTS = [`/events-page.js?v=${VERSION}`, `/flights-page.js?v=${VERSION}`, `/css/home-v2.css?v=${VERSION}`, `/js/home-v2.js?v=${VERSION}`];
+const WARM_SCRIPTS = [`/events-page.js?v=${VERSION}`, `/flights-page.js?v=${VERSION}`, `/css/v2.css?v=${VERSION}`, `/js/v2.js?v=${VERSION}`, `/css/home-v2.css?v=${VERSION}`, `/js/home-v2.js?v=${VERSION}`];
 // Afbeeldingen uit style.css (hero, achtergrond). Eigen <img> op de pagina's worden er tijdens het ophalen bij gezocht.
 const WARM_IMAGES = ['/pix/hero/villageoverview-1600.webp', '/pix/hero/villageoverview-2048.webp', '/pix/bg.webp', '/logo.png', '/favicon.png'];
 const WARM_MARKER = '/__offline-warm';   // in PAGES_CACHE: welke versie is al volledig opgehaald

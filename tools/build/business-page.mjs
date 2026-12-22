@@ -5,6 +5,8 @@
  * Hier wijzigen; daarna `node tools/build/build-site.mjs` draaien.
  */
 
+import { v2Nav, v2Footer, v2LangLabel } from './v2-chrome.mjs';
+
 let SITE_ORIGIN = 'https://kalanera.gr';
 
 const dict = {
@@ -258,28 +260,6 @@ export function renderBusinessPages(row, { origin, appVersion, focus = null, pre
     const summaryRaw = isGreek ? biz.Summary_el_imp : biz.Summary_en_imp;
     const summary = summaryRaw && String(summaryRaw).trim() !== '' && summaryRaw !== '-' ? String(summaryRaw).trim() : '';
 
-    const footerAboutText = isGreek
-      ? 'Βοηθάμε τους επισκέπτες να ανακαλύψουν τα καλύτερα σημεία—από αυθεντικές ταβέρνες μέχρι όμορφες διαμονές—στα Καλά Νερά και το ευρύτερο Πήλιο.'
-      : 'We help travelers discover the best places—from authentic taverns to wonderful stays—in Kala Nera and the wider Pelion area.';
-    const footerSiteTitle = isGreek ? 'Ιστότοπος' : 'Site';
-    const footerInfoTitle = isGreek ? 'Πληροφορίες' : 'Info';
-    const footerTagline = isGreek ? 'Καλά Νερά · Πήλιο, Ελλάδα' : 'Kala Nera · Pelion, Greece';
-    const footerBusLabel = isGreek ? 'Λεωφορείο (Καλά Νερά)' : 'Bus (Kala Nera)';
-    const footerTravelLabel = isGreek ? 'Οδηγός Πηλίου' : 'Pelion guide';
-    const footerFavoritesLabel = isGreek ? 'Αγαπημένα' : 'Favorites';
-    const footerAddBizLabel = isGreek ? 'Προσθέστε Επιχείρηση' : 'Add your Business';
-    const footerSocialTitle = isGreek ? 'Κοινωνικά' : 'Social';
-    const footerMobileApp = isGreek ? 'Εφαρμογή Κινητού' : 'Mobile App';
-    const footerContactTitle = isGreek ? 'Επικοινωνία' : 'Contact';
-    const footerAboutLabel = isGreek ? 'Σχετικά με εμάς' : 'About us';
-    const footerPrivacyLabel = isGreek ? 'Πολιτική απορρήτου' : 'Privacy policy';
-    const footerCopyright = isGreek
-      ? '© 2026 Οδηγός Καλών Νερών. E-Project όλα τα δικαιώματα διατηρούνται - Developed by Evert van Laar'
-      : '© 2026 Kala Nera Guide. E-Project all rights reserved - Developed by Evert van Laar';
-    const footerPoweredLabel = isGreek ? 'Με την υποστήριξη' : 'Powered by';
-    const footerPoweredAria = isGreek
-      ? 'Με την υποστήριξη KanteKlik — επικοινωνία μέσω email'
-      : 'Powered by KanteKlik — email contact';
 
     const catEn = String(biz.Category ?? 'Other').trim() || 'Other';
     const cat = t(catEn, isGreek);
@@ -292,9 +272,7 @@ export function renderBusinessPages(row, { origin, appVersion, focus = null, pre
     const tabGuide = isGreek ? 'Οδηγός' : 'Guide';
     const tabMore = isGreek ? 'Περισσότερα' : 'More';
     const tabBus = isGreek ? 'Λεωφορείο' : 'Bus';
-    const navInstall = isGreek ? 'Εγκατάσταση Εφαρμογής' : 'Install App';
     const navMenuAria = isGreek ? 'Άνοιγμα μενού' : 'Open menu';
-    const moreTravelNumbers = isGreek ? 'Χρήσιμα τηλέφωνα' : 'Useful numbers';
 
     const lblCategory = isGreek ? 'Κατηγορία' : 'Category';
     const lblPelion = isGreek ? 'Πήλιο' : 'Pelion';
@@ -311,8 +289,6 @@ export function renderBusinessPages(row, { origin, appVersion, focus = null, pre
 
     const ix = isGreek ? 'index-el.html' : 'index.html';
     const langAltPath = isGreek ? `${slug}.html` : `${slug}-el.html`;
-    const langAltLabel = isGreek ? 'English' : 'Ελληνικά';
-    const langFlagFile = isGreek ? 'gb' : 'gr';
     const pageUrl = `${SITE_ORIGIN}/business/${slug}${isGreek ? '-el' : ''}.html`;
     const alternateEn = `${SITE_ORIGIN}/business/${slug}.html`;
     const alternateEl = `${SITE_ORIGIN}/business/${slug}-el.html`;
@@ -484,6 +460,7 @@ ${preview ? '  <meta name="robots" content="noindex, nofollow">\n' : ''}  <!-- A
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css?v=${appVersion}">
   <link rel="stylesheet" href="../css/business.css?v=${appVersion}">
+  <link rel="stylesheet" href="../css/v2.css?v=${appVersion}">
   <link rel="manifest" href="/manifest.json">
   <style>
     /* Contact-waarden (MH.T.E. / AMA / License): zelfde gewicht/kleur als phone/email/website-links */
@@ -497,21 +474,13 @@ ${preview ? '  <meta name="robots" content="noindex, nofollow">\n' : ''}  <!-- A
     }
   </style>
 </head>
-<body class="biz-detail-page">
+<body class="biz-detail-page v2">
   <header class="site-header"><nav class="main-nav"><div class="nav-container">
         <a href="../${escapeHtml(ix)}" class="logo logo--with-tag" aria-label="${isGreek ? 'Οδηγός Καλών Νερών — αρχική' : 'Kala Nera Guide — home'}"><span class="logo-main">${isGreek ? 'Καλά <span>Νερά</span>' : 'Kala <span>Nera</span>'}</span><span class="logo-tag" aria-hidden="true">Guide</span></a>
-        <a href="${escapeHtml(langAltPath)}" class="lang-link-mobile" title="${escapeHtml(langAltLabel)}" aria-label="${escapeHtml(langAltLabel)}"><img src="../pix/flags/${escapeHtml(langFlagFile)}.svg" alt="${escapeHtml(langAltLabel)}"></a>
-        <a href="https://www.meteoblue.com/en/weather/forecast/week/kal%c3%a1-ner%c3%a1_greece_261556" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="weather-icon-container"><span id="weather-icon"></span><span id="weather-temp">--°C</span></div></a>
+        <a href="${escapeHtml(langAltPath)}" class="lang-link-mobile">${v2LangLabel(isGreek)}</a>
+        <a id="weather-open" href="https://www.meteoblue.com/en/weather/forecast/week/kal%c3%a1-ner%c3%a1_greece_261556" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="weather-icon-container"><span id="weather-icon"></span><span id="weather-temp">--°C</span></div></a>
         <button class="menu-toggle" id="mobile-menu" type="button" aria-label="${escapeHtml(navMenuAria)}" title="${escapeHtml(navMenuAria)}"><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
-        <ul class="nav-links" id="nav-list">
-          <li><a href="../${escapeHtml(ix)}"><i class="fa-solid fa-house" aria-hidden="true"></i> ${escapeHtml(tabHome)}</a></li>
-          <li><a href="../bus${isGreek ? '-el' : ''}.html"><i class="fa-solid fa-bus" aria-hidden="true"></i> ${escapeHtml(footerBusLabel)}</a></li>
-          <li><a href="../wishlist${isGreek ? '-el' : ''}.html"><i class="fa-solid fa-heart menu-heart" aria-hidden="true"></i> ${escapeHtml(footerFavoritesLabel)}</a></li>
-          <li><a href="../t-form${isGreek ? '-el' : ''}.html"><i class="fa-solid fa-circle-plus" aria-hidden="true"></i> ${escapeHtml(footerAddBizLabel)}</a></li>
-          <li><a href="../info${isGreek ? '-el' : ''}.html"><i class="fa-solid fa-compass" aria-hidden="true"></i> ${escapeHtml(footerTravelLabel)}</a></li>
-          <li id="menu-install-item" class="mobile-only-item"><a href="#" onclick="triggerManualInstall(event)"><i class="fa fa-download" style="color:var(--install-color)!important"></i> ${escapeHtml(navInstall)}</a></li>
-          <li><a href="${escapeHtml(langAltPath)}" class="lang-link" title="${escapeHtml(langAltLabel)}" aria-label="${escapeHtml(langAltLabel)}"><img src="../pix/flags/${escapeHtml(langFlagFile)}.svg" alt="${escapeHtml(langAltLabel)}" style="width:20px;vertical-align:middle;margin-right:5px"></a></li>
-        </ul>
+        ${v2Nav({ el: isGreek, prefix: '../', langAltHref: langAltPath, indent: '        ' })}
       </div></nav></header>
   <main class="sheet-data-page biz-detail-page flights-page" id="top">
     <header class="flights-page-head"><div class="flights-page-head-main"><h1 class="flights-page-title">${escapeHtml(name)}</h1><p class="flights-iata-badge"><abbr title="${escapeHtml(lblCategory)}">${escapeHtml(cat)}</abbr></p></div>
@@ -527,36 +496,7 @@ ${contactCardHtml}
           <a href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer" class="btn-icon nav-btn-action" title="${escapeHtml(lblLocation)}" aria-label="${escapeHtml(lblMapsAria)}" onclick="gtag('event', 'open_maps', {'biz_name': '${gtagBiz}'})"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></a>
         </div></div></div></article>
   </main>
-  <footer class="site-footer"><div class="footer-container footer-container--hub"><div class="footer-column footer-column--brand">
-        <a href="../${escapeHtml(ix)}" class="footer-brand-lockup"><img src="../logo.png" alt="${escapeHtml(isGreek ? 'Καλά Νερά' : 'Kala Nera')}" width="52" height="52" class="footer-brand-logo" loading="lazy"><span class="footer-lockup-wordmark logo">${isGreek ? 'Καλά <span>Νερά</span>' : 'Kala <span>Nera</span>'}</span></a>
-        <p class="footer-tagline">${escapeHtml(footerTagline)}</p><p class="footer-lead">${escapeHtml(footerAboutText)}</p>
-        <div class="footer-install-strip footer-install-strip--compact">
-          <div class="footer-install-strip__stack">
-            <span class="footer-install-strip__label">${escapeHtml(isGreek ? 'Λήψη εφαρμογής' : 'Get the app')}</span>
-            <div class="footer-install-strip__actions">
-              <a href="https://play.google.com/store/apps/details?id=com.kalanera.app" class="play-store-badge play-store-badge--footer js-play-store-promo js-play-store-android" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(isGreek ? 'Λήψη Οδηγού Καλών Νερών από το Google Play' : 'Get Kala Nera Guide on Google Play')}"><img src="../${isGreek ? 'pix/google-play-badge-el.png' : 'pix/google-play-badge-en.png'}" width="135" height="40" alt="${escapeHtml(isGreek ? 'Διαθέσιμο στο Google Play' : 'Get it on Google Play')}" loading="lazy"></a>
-              <a href="https://play.google.com/store/apps/details?id=com.kalanera.app" class="footer-install-qr footer-install-qr--play footer-install-qr--icon-only js-play-store-promo js-play-store-android" aria-label="${escapeHtml(isGreek ? 'Σάρωση QR — Google Play Οδηγός Καλών Νερών' : 'Scan QR code — open Kala Nera Guide on Google Play')}"><img src="../${isGreek ? 'pix/play-store-qr-el.png' : 'pix/play-store-qr-en.png'}" width="76" height="76" alt="${escapeHtml(isGreek ? 'QR κωδικός: Google Play — Kala Nera Guide' : 'QR code: Google Play — Kala Nera Guide')}" loading="eager" decoding="sync"></a>
-            </div>
-          </div>
-          <a href="../${isGreek ? 'install-el.html' : 'install.html'}" class="install-badge install-badge--footer install-badge--ios-only js-install-ios-promo" aria-label="${escapeHtml(isGreek ? 'Εγκατάσταση στο iPhone μέσω Safari' : 'Install Kala Nera Guide on iPhone via Safari')}"><span class="install-badge__icon" aria-hidden="true"><i class="fa-brands fa-safari"></i></span><span class="install-badge__text"><span class="install-badge__title">${escapeHtml(isGreek ? 'Μέσω Safari' : 'Add via Safari')}</span><span class="install-badge__note">${escapeHtml(isGreek ? 'Δωρεάν · Χωρίς App Store' : 'Free · No App Store')}</span></span><i class="fa-solid fa-chevron-right install-badge__chevron" aria-hidden="true"></i></a>
-        </div></div>
-      <div class="footer-aside"><div class="footer-aside-cols">
-        <div class="footer-column footer-column--site"><div class="footer-nav-section"><h3>${escapeHtml(footerSiteTitle)}</h3><ul>
-            <li><a href="../bus${isGreek ? '-el' : ''}.html"><i class="fa-solid fa-bus" aria-hidden="true"></i> ${escapeHtml(footerBusLabel)}</a></li>
-            <li><a href="../wishlist${isGreek ? '-el' : ''}.html"><i class="fa-solid fa-heart" aria-hidden="true"></i> ${escapeHtml(footerFavoritesLabel)}</a></li>
-            <li><a href="../t-form${isGreek ? '-el' : ''}.html"><i class="fa-solid fa-circle-plus" aria-hidden="true"></i> ${escapeHtml(footerAddBizLabel)}</a></li>
-            <li><a href="../info${isGreek ? '-el' : ''}.html"><i class="fa-solid fa-compass" aria-hidden="true"></i> ${escapeHtml(footerTravelLabel)}</a></li>
-            <li><a href="../useful-numbers${isGreek ? '-el' : ''}.html"><i class="fa-solid fa-phone" aria-hidden="true"></i> ${escapeHtml(moreTravelNumbers)}</a></li>
-          </ul></div></div>
-        <div class="footer-column footer-column--social"><h3>${escapeHtml(footerSocialTitle)}</h3><div class="social-icons"><a href="https://www.facebook.com/kalanera.info" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="${isGreek ? 'Καλά Νερά στο Facebook' : 'Kala Nera on Facebook'}"><i class="fab fa-facebook-f" aria-hidden="true"></i></a></div>
-          <div class="footer-nav-section footer-nav-section--under-social"><h3>${escapeHtml(footerInfoTitle)}</h3><ul>
-            <li><a href="mailto:info@kanteklik.nl"><i class="fa fa-envelope" aria-hidden="true"></i> ${escapeHtml(footerContactTitle)}</a></li>
-            <li><a href="../about${isGreek ? '-el' : ''}.html"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> ${escapeHtml(footerAboutLabel)}</a></li>
-            <li><a href="../privacy${isGreek ? '-el' : ''}.html"><i class="fa-solid fa-user-shield" aria-hidden="true"></i> ${escapeHtml(footerPrivacyLabel)}</a></li>
-          </ul></div></div></div>
-        <p class="footer-legal">${escapeHtml(footerCopyright)}</p>
-      </div></div>
-  </footer>
+  ${v2Footer({ el: isGreek, prefix: '../' })}
   <nav class="bottom-nav" aria-label="${escapeHtml(bottomNavAria)}"><div class="bottom-nav-inner">
       <a href="../${escapeHtml(ix)}"><i class="fa-solid fa-house"></i><span>${escapeHtml(tabHome)}</span></a>
       <a href="../bus${isGreek ? '-el' : ''}.html"><i class="fa-solid fa-bus"></i><span>${escapeHtml(tabBus)}</span></a>
@@ -565,6 +505,7 @@ ${contactCardHtml}
       <a href="#" data-more><i class="fa-solid fa-ellipsis"></i><span>${escapeHtml(tabMore)}</span></a>
     </div></nav>
   <script src="../app.js?v=${appVersion}"></script>
+  <script src="../js/v2.js?v=${appVersion}"></script>
 </body>
 </html>`;
   };

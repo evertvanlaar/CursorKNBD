@@ -28,8 +28,9 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://kalanera.gr/business/dimoula.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kalanera.gr/index.html"},{"@type":"ListItem","position":2,"name":"Dimoula","item":"https://kalanera.gr/business/dimoula.html"}]},{"@type":"LodgingBusiness","@id":"https://kalanera.gr/business/dimoula.html#business","name":"Dimoula","alternateName":"Δημουλά","image":"https://kalanera.gr/pix/dimoula.jpg","url":"https://kalanera.gr/business/dimoula.html","description":"This family-run hotel is recently fully renovated and offers rooms and apartments. It is located at a short distance from the beach and village centre with all ","address":{"@type":"PostalAddress","addressLocality":"Kala Nera","addressRegion":"Pelion","postalCode":"37010","addressCountry":"GR"},"telephone":"+30 24230 22245","sameAs":"https://hoteldimoula.gr/","identifier":[{"@type":"PropertyValue","name":"MH.T.E.","value":"0726Κ012Α0170701"}]}]}</script>
   <link rel="icon" type="image/png" href="../favicon.png">
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=3.1.168">
-  <link rel="stylesheet" href="../css/business.css?v=3.1.168">
+  <link rel="stylesheet" href="../style.css?v=3.1.169">
+  <link rel="stylesheet" href="../css/business.css?v=3.1.169">
+  <link rel="stylesheet" href="../css/v2.css?v=3.1.169">
   <link rel="manifest" href="/manifest.json">
   <style>
     /* Contact-waarden (MH.T.E. / AMA / License): zelfde gewicht/kleur als phone/email/website-links */
@@ -43,20 +44,21 @@
     }
   </style>
 </head>
-<body class="biz-detail-page">
+<body class="biz-detail-page v2">
   <header class="site-header"><nav class="main-nav"><div class="nav-container">
         <a href="../index.html" class="logo logo--with-tag" aria-label="Kala Nera Guide — home"><span class="logo-main">Kala <span>Nera</span></span><span class="logo-tag" aria-hidden="true">Guide</span></a>
-        <a href="dimoula-el.html" class="lang-link-mobile" title="Ελληνικά" aria-label="Ελληνικά"><img src="../pix/flags/gr.svg" alt="Ελληνικά"></a>
-        <a href="https://www.meteoblue.com/en/weather/forecast/week/kal%c3%a1-ner%c3%a1_greece_261556" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="weather-icon-container"><span id="weather-icon"></span><span id="weather-temp">--°C</span></div></a>
+        <a href="dimoula-el.html" class="lang-link-mobile"><span lang="el" aria-label="Ελληνικά">EL</span></a>
+        <a id="weather-open" href="https://www.meteoblue.com/en/weather/forecast/week/kal%c3%a1-ner%c3%a1_greece_261556" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="weather-icon-container"><span id="weather-icon"></span><span id="weather-temp">--°C</span></div></a>
         <button class="menu-toggle" id="mobile-menu" type="button" aria-label="Open menu" title="Open menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
-        <ul class="nav-links" id="nav-list">
-          <li><a href="../index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Home</a></li>
-          <li><a href="../bus.html"><i class="fa-solid fa-bus" aria-hidden="true"></i> Bus (Kala Nera)</a></li>
-          <li><a href="../wishlist.html"><i class="fa-solid fa-heart menu-heart" aria-hidden="true"></i> Favorites</a></li>
-          <li><a href="../t-form.html"><i class="fa-solid fa-circle-plus" aria-hidden="true"></i> Add your Business</a></li>
-          <li><a href="../info.html"><i class="fa-solid fa-compass" aria-hidden="true"></i> Pelion guide</a></li>
-          <li id="menu-install-item" class="mobile-only-item"><a href="#" onclick="triggerManualInstall(event)"><i class="fa fa-download" style="color:var(--install-color)!important"></i> Install App</a></li>
-          <li><a href="dimoula-el.html" class="lang-link" title="Ελληνικά" aria-label="Ελληνικά"><img src="../pix/flags/gr.svg" alt="Ελληνικά" style="width:20px;vertical-align:middle;margin-right:5px"></a></li>
+        <ul class="nav-links v2-nav" id="nav-list" aria-label="Main menu">
+            <li><a href="../bus.html">Bus</a></li>
+            <li><a href="../events.html">Events</a></li>
+            <li><a href="../flights.html">Flights</a></li>
+            <li><a href="../info.html">Pelion guide</a></li>
+            <li class="v2-nav__photos"><a href="../gallery.html">Photos</a></li>
+            <li class="v2-nav__fav"><a href="../wishlist.html"><i class="fa-solid fa-heart menu-heart" aria-hidden="true"></i> Favorites</a></li>
+            <li id="menu-install-item" class="mobile-only-item"><a href="#" onclick="triggerManualInstall(event)"><i class="fa fa-download" style="color: var(--install-color) !important;" aria-hidden="true"></i> Install App</a></li>
+            <li class="v2-nav__lang"><a href="dimoula-el.html" class="lang-link"><span lang="el" aria-label="Ελληνικά">EL</span></a></li>
         </ul>
       </div></nav></header>
   <main class="sheet-data-page biz-detail-page flights-page" id="top">
@@ -91,36 +93,55 @@
           <a href="https://www.google.com/maps/search/Dimoula%20Kala%20Nera" target="_blank" rel="noopener noreferrer" class="btn-icon nav-btn-action" title="Location" aria-label="Open in Google Maps" onclick="gtag('event', 'open_maps', {'biz_name': 'Dimoula'})"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></a>
         </div></div></div></article>
   </main>
-  <footer class="site-footer"><div class="footer-container footer-container--hub"><div class="footer-column footer-column--brand">
-        <a href="../index.html" class="footer-brand-lockup"><img src="../logo.png" alt="Kala Nera" width="52" height="52" class="footer-brand-logo" loading="lazy"><span class="footer-lockup-wordmark logo">Kala <span>Nera</span></span></a>
-        <p class="footer-tagline">Kala Nera · Pelion, Greece</p><p class="footer-lead">We help travelers discover the best places—from authentic taverns to wonderful stays—in Kala Nera and the wider Pelion area.</p>
-        <div class="footer-install-strip footer-install-strip--compact">
-          <div class="footer-install-strip__stack">
-            <span class="footer-install-strip__label">Get the app</span>
-            <div class="footer-install-strip__actions">
-              <a href="https://play.google.com/store/apps/details?id=com.kalanera.app" class="play-store-badge play-store-badge--footer js-play-store-promo js-play-store-android" target="_blank" rel="noopener noreferrer" aria-label="Get Kala Nera Guide on Google Play"><img src="../pix/google-play-badge-en.png" width="135" height="40" alt="Get it on Google Play" loading="lazy"></a>
-              <a href="https://play.google.com/store/apps/details?id=com.kalanera.app" class="footer-install-qr footer-install-qr--play footer-install-qr--icon-only js-play-store-promo js-play-store-android" aria-label="Scan QR code — open Kala Nera Guide on Google Play"><img src="../pix/play-store-qr-en.png" width="76" height="76" alt="QR code: Google Play — Kala Nera Guide" loading="eager" decoding="sync"></a>
+  <footer class="site-footer v2-footer">
+    <div class="v2-footer__inner">
+        <div class="v2-footer__brand">
+            <a href="../index.html" class="v2-footer__logo"><img src="../logo.png" alt="" width="40" height="40" loading="lazy"><span>Kala Nera Guide</span></a>
+            <p class="footer-lead">Where to eat, stay and shop in Kala Nera and the wider Pelion area, with the local bus times and events.</p>
+            <div class="footer-install-strip footer-install-strip--compact">
+                <div class="footer-install-strip__stack">
+                    <span class="footer-install-strip__label">Get the app</span>
+                    <div class="footer-install-strip__actions">
+                        <a href="https://play.google.com/store/apps/details?id=com.kalanera.app" class="play-store-badge play-store-badge--footer js-play-store-promo js-play-store-android" target="_blank" rel="noopener noreferrer" aria-label="Get Kala Nera Guide on Google Play"><img src="../pix/google-play-badge-en.png" width="135" height="40" alt="Get it on Google Play" loading="lazy"></a>
+                        <a href="https://play.google.com/store/apps/details?id=com.kalanera.app" class="footer-install-qr footer-install-qr--play footer-install-qr--icon-only js-play-store-promo js-play-store-android" aria-label="Scan QR code — open Kala Nera Guide on Google Play"><img src="../pix/play-store-qr-en.png" width="76" height="76" alt="QR code: Google Play — Kala Nera Guide" loading="lazy"></a>
+                    </div>
+                </div>
+                <a href="../install.html" class="install-badge install-badge--footer install-badge--ios-only js-install-ios-promo" aria-label="Install Kala Nera Guide on iPhone via Safari"><span class="install-badge__icon" aria-hidden="true"><i class="fa-brands fa-safari"></i></span><span class="install-badge__text"><span class="install-badge__title">Add via Safari</span><span class="install-badge__note">Free · No App Store</span></span><i class="fa-solid fa-chevron-right install-badge__chevron" aria-hidden="true"></i></a>
             </div>
-          </div>
-          <a href="../install.html" class="install-badge install-badge--footer install-badge--ios-only js-install-ios-promo" aria-label="Install Kala Nera Guide on iPhone via Safari"><span class="install-badge__icon" aria-hidden="true"><i class="fa-brands fa-safari"></i></span><span class="install-badge__text"><span class="install-badge__title">Add via Safari</span><span class="install-badge__note">Free · No App Store</span></span><i class="fa-solid fa-chevron-right install-badge__chevron" aria-hidden="true"></i></a>
-        </div></div>
-      <div class="footer-aside"><div class="footer-aside-cols">
-        <div class="footer-column footer-column--site"><div class="footer-nav-section"><h3>Site</h3><ul>
-            <li><a href="../bus.html"><i class="fa-solid fa-bus" aria-hidden="true"></i> Bus (Kala Nera)</a></li>
-            <li><a href="../wishlist.html"><i class="fa-solid fa-heart" aria-hidden="true"></i> Favorites</a></li>
-            <li><a href="../t-form.html"><i class="fa-solid fa-circle-plus" aria-hidden="true"></i> Add your Business</a></li>
-            <li><a href="../info.html"><i class="fa-solid fa-compass" aria-hidden="true"></i> Pelion guide</a></li>
-            <li><a href="../useful-numbers.html"><i class="fa-solid fa-phone" aria-hidden="true"></i> Useful numbers</a></li>
-          </ul></div></div>
-        <div class="footer-column footer-column--social"><h3>Social</h3><div class="social-icons"><a href="https://www.facebook.com/kalanera.info" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Kala Nera on Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a></div>
-          <div class="footer-nav-section footer-nav-section--under-social"><h3>Info</h3><ul>
-            <li><a href="mailto:info@kanteklik.nl"><i class="fa fa-envelope" aria-hidden="true"></i> Contact</a></li>
-            <li><a href="../about.html"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> About us</a></li>
-            <li><a href="../privacy.html"><i class="fa-solid fa-user-shield" aria-hidden="true"></i> Privacy policy</a></li>
-          </ul></div></div></div>
+        </div>
+        <nav class="v2-footer__group" aria-label="Discover">
+            <h3>Discover</h3>
+            <ul>
+                <li><a href="../events.html">Events</a></li>
+                <li><a href="../info.html">Pelion guide</a></li>
+                <li><a href="../gallery.html">Photos</a></li>
+            </ul>
+        </nav>
+        <nav class="v2-footer__group" aria-label="Practical">
+            <h3>Practical</h3>
+            <ul>
+                <li><a href="../bus.html">Bus timetable</a></li>
+                <li><a href="../flights.html">Flights Volos (VOL)</a></li>
+                <li><a href="../useful-numbers.html">Useful numbers</a></li>
+                <li><a href="../wishlist.html">Favorites</a></li>
+            </ul>
+        </nav>
+        <div class="v2-footer__group v2-footer__owners">
+            <h3>For businesses</h3>
+            <p>Run a taverna, shop or rental in the area? Your business can be in the guide too.</p>
+            <a class="v2-footer__cta" href="../t-form.html">List your business</a>
+        </div>
+    </div>
+    <div class="v2-footer__bottom">
+        <ul class="v2-footer__links">
+            <li><a href="../about.html">About</a></li>
+            <li><a href="mailto:info@kanteklik.nl">Contact</a></li>
+            <li><a href="../privacy.html">Privacy</a></li>
+            <li class="footer-column"><h3 class="v2-sr">Social</h3><span class="social-icons"><a href="https://www.facebook.com/kalanera.info" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Kala Nera on Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a></span></li>
+        </ul>
         <p class="footer-legal">© 2026 Kala Nera Guide. E-Project all rights reserved - Developed by Evert van Laar</p>
-      </div></div>
-  </footer>
+    </div>
+</footer>
   <nav class="bottom-nav" aria-label="Primary"><div class="bottom-nav-inner">
       <a href="../index.html"><i class="fa-solid fa-house"></i><span>Home</span></a>
       <a href="../bus.html"><i class="fa-solid fa-bus"></i><span>Bus</span></a>
@@ -128,6 +149,7 @@
       <a href="../info.html"><i class="fa-solid fa-compass"></i><span>Guide</span></a>
       <a href="#" data-more><i class="fa-solid fa-ellipsis"></i><span>More</span></a>
     </div></nav>
-  <script src="../app.js?v=3.1.168"></script>
+  <script src="../app.js?v=3.1.169"></script>
+  <script src="../js/v2.js?v=3.1.169"></script>
 </body>
 </html>

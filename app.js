@@ -42,6 +42,7 @@ async function loadLocalDevBusinessSnapshot() {
         const freshData = activeBusinessRows(rawData);
         if (!freshData.length) return false;
         allBusinesses = freshData;
+        if (businessSearchText.cache) businessSearchText.cache.clear();
         try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(freshData));
             const now = new Date();
@@ -285,6 +286,8 @@ function applyBusinessDirectoryRows(rawData, meta, showData) {
     }
 
     allBusinesses = freshData;
+
+    if (businessSearchText.cache) businessSearchText.cache.clear();
 
     const now = new Date();
     const locale = (currentLang === 'el') ? 'el-GR' : 'en-GB';
@@ -559,7 +562,7 @@ const translations = {
         'bus_full_title_date': 'Αναχωρήσεις · {date}',
         'bus_full_title_today': 'Αναχωρήσεις σήμερα',
         'bus_timeline_list_aria_date': 'Αναχωρήσεις {date} σε χρονική σειρά',
-        'bus_first_departure_title': 'ΠΡΩΤΟ',
+        'bus_first_departure_title': 'Πρώτο',
         'bus_day_none': 'Δεν υπάρχουν δρομολόγια αυτή την ημέρα.',
         'bus_day_strip_aria': 'Επιλογή ημέρας (Αθήνα, έως 7 ημέρες)',
         'bus_day_strip_hint': '7 ημέρες · τοπικά',
@@ -569,7 +572,7 @@ const translations = {
         'bus_trust_sheet_title': 'Σχετικά με τις εκτιμήσεις ωρών',
         'bus_trust_dialog_close': 'Κλείσιμο',
         'bus_trust_open_sheet_hint': 'Ανοίγει λεπτομέρειες και επίσημο σύνδεσμο ΚΤΕΛ.',
-        'bus_next_heading': 'ΕΠΟΜΕΝΟ',
+        'bus_next_heading': 'Επόμενο',
         'bus_origin_kala_nera': 'Καλά Νερά',
         'bus_route_from_to': 'Από: {origin} προς: {dest}',
         'bus_route_origin_only': 'Από {origin}'
@@ -857,7 +860,7 @@ function rewriteDomPixImagesToSameOrigin(root = document) {
 }
 
 // --- STAP 2: VERSIE-BEHEER (SLECHTS OP 1 PLEK AANPASSEN) ---
-const APP_VERSION = '3.1.168'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
+const APP_VERSION = '3.1.169'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
 let CURRENT_APP_VERSION = APP_VERSION; 
 
 if ('serviceWorker' in navigator) {
@@ -2219,20 +2222,40 @@ function syncHubCategoryForSearch(filtered, isSearching) {
     syncLangSwitchLinks();
 }
 
+/** Kleine letters, zonder accenten (ά→α, é→e), Griekse ς als σ: zo vindt "ταβερνα" ook "Ταβέρνα". */
+function normalizeSearchText(s) {
+    return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ς/g, 'σ');
+}
+
+/** Doorzoekbare tekst van één bedrijf, per taal één keer opgebouwd. */
+function businessSearchText(biz) {
+    const isEl = currentLang === 'el';
+    const key = `${isEl ? 'el' : 'en'}|${biz.row_number || ''}|${biz.Name || ''}`;
+    // aan de functie gehangen: werkt ongeacht de opstartvolgorde van app.js
+    const cache = businessSearchText.cache || (businessSearchText.cache = new Map());
+    let text = cache.get(key);
+    if (text === undefined) {
+        const summary = isEl ? biz.Summary_el_imp : biz.Summary_en_imp;
+        text = normalizeSearchText([
+            biz.Name, biz.Name_EL, biz.Category, t(biz.Category), biz.Location, t(biz.Location),
+            summary && summary !== '-' ? summary : '',
+        ].filter(Boolean).join(' '));
+        cache.set(key, text);
+    }
+    return text;
+}
+
 function applyFilters() {
     const searchInput = document.getElementById('search-input');
     const searchTermRaw = searchInput ? searchInput.value.trim() : '';
-    const searchTerm = searchTermRaw.toLowerCase();
-    const isSearching = searchTerm.length > 0;
+    // Zoeken (8): naam, categorie, plaats en de omschrijving in de taal van de pagina;
+    // hoofdletters en accenten tellen niet mee, elk woord moet ergens voorkomen
+    const searchWords = normalizeSearchText(searchTermRaw).split(/\s+/).filter(Boolean);
+    const isSearching = searchWords.length > 0;
 
     const filtered = allBusinesses.filter((biz) => {
-        const matchesSearch =
-            !isSearching ||
-            (biz.Name || "").toLowerCase().includes(searchTerm) ||
-            (biz.Name_EL || "").toLowerCase().includes(searchTerm) ||
-            (biz.Category || "").toLowerCase().includes(searchTerm) ||
-            t(biz.Category).toLowerCase().includes(searchTerm) ||
-            t(biz.Location).toLowerCase().includes(searchTerm);
+        const haystack = isSearching ? businessSearchText(biz) : '';
+        const matchesSearch = !isSearching || searchWords.every((w) => haystack.includes(w));
 
         const matchesLocation =
             locationFilterShowsAllBusinesses() || activeLocations.has(biz.Location);
@@ -4221,9 +4244,6 @@ function busClassifyDataSource(data) {
     return 'webhook';
 }
 
-function busSourceTag(dataSource) {
-    return dataSource === 'json' ? ' (static JSON)' : '';
-}
 
 function busSavedAtFromFetch(data) {
     const g = data && data.meta && data.meta.generatedAt;
@@ -4240,9 +4260,10 @@ function busFormatLastUpdated(isoString, dataSource) {
     if (Number.isNaN(d.getTime())) return '';
     const isEl = (currentLang === 'el');
     const locale = isEl ? 'el-GR' : 'en-GB';
-    const txt = d.toLocaleString(locale, { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
+    const txt = d.toLocaleString(locale, { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
     const prefix = busT('bus_last_updated', 'Last updated');
-    return `${prefix}: ${txt}${busSourceTag(dataSource)}`;
+    // 8c: gewone datum, zonder technische bronvermelding
+    return `${prefix}: ${txt}`;
 }
 
 function busNormalizeItem(item) {
@@ -4745,8 +4766,8 @@ function busRenderTimelineList(container, buses, {
             }
         }
         const nextBadgePlain = nextPreview && isNext
-            ? (off === 0 ? busText('bus_next_heading', { en: 'NEXT', nl: 'VOLGENDE', el: busT('bus_next_heading', 'ΕΠΟΜΕΝΟ') })
-                : busText('bus_first_departure_title', { en: 'FIRST', nl: 'EERSTE', el: busT('bus_first_departure_title', 'ΠΡΩΤΟ') }))
+            ? (off === 0 ? busText('bus_next_heading', { en: 'Next', nl: 'Volgende', el: busT('bus_next_heading', 'Επόμενο') })
+                : busText('bus_first_departure_title', { en: 'First', nl: 'Eerste', el: busT('bus_first_departure_title', 'Πρώτο') }))
             : '';
         const nextBadgeHtml = nextBadgePlain ? `<span class="bus-timeline__badge" aria-hidden="true">${busEscapeHtml(nextBadgePlain)}</span>` : '';
         const nextBadgeBodyHtml = nextBadgePlain ? `<span class="bus-timeline__badge bus-timeline__badge--col" aria-hidden="true">${busEscapeHtml(nextBadgePlain)}</span>` : '';
@@ -5582,14 +5603,14 @@ async function initBusSchedule() {
         if (nextTitleEl) {
             const plain = activeDayOffset === 0
                 ? busText('bus_next_heading', {
-                    en: 'NEXT',
-                    nl: 'VOLGENDE',
-                    el: busT('bus_next_heading', 'ΕΠΟΜΕΝΟ'),
+                    en: 'Next',
+                    nl: 'Volgende',
+                    el: busT('bus_next_heading', 'Επόμενο'),
                 })
                 : busText('bus_first_departure_title', {
-                    en: 'FIRST',
-                    nl: 'EERSTE',
-                    el: busT('bus_first_departure_title', 'ΠΡΩΤΟ'),
+                    en: 'First',
+                    nl: 'Eerste',
+                    el: busT('bus_first_departure_title', 'Πρώτο'),
                 });
             const ariaVerbose = activeDayOffset === 0
                 ? busText('bus_next_heading_verbose', {
@@ -6737,15 +6758,16 @@ function renderMoreSheetContent(options) {
         travelBusSub: isEl ? 'Δρομολόγια & κατευθύνσεις' : 'Timetables & directions',
         addBusiness: isEl ? 'Προσθέστε την επιχείρησή σας' : 'Add your Business',
         addBusinessSub: isEl ? 'Δωρεάν' : 'Free',
+        discoverTitle: isEl ? 'Ανακαλύψτε' : 'Discover',
+        practicalTitle: isEl ? 'Πρακτικά' : 'Practical',
+        ownersTitle: isEl ? 'Για επιχειρήσεις' : 'For businesses',
     };
     const newBeaches = showWhatsNewLabels && isMoreWhatsNewKey('beaches');
     const newWalking = showWhatsNewLabels && isMoreWhatsNewKey('walking');
     const newGallery = showWhatsNewLabels && isMoreWhatsNewKey('gallery');
-    const newBus = showWhatsNewLabels && isMoreWhatsNewKey('bus');
     const beachesAside = `${moreNewLabelHtml(isEl, newBeaches)}<span class="more-link-aside-meta">${labels.travelExternal}</span>`;
     const walkingAside = `${moreNewLabelHtml(isEl, newWalking)}<span class="more-link-aside-meta">${labels.travelExternal}</span>`;
     const galleryAside = `${moreNewLabelHtml(isEl, newGallery)}<span class="more-link-aside-meta">${labels.travelGallerySub}</span>`;
-    const busAside = `${moreNewLabelHtml(isEl, newBus)}<span class="more-link-aside-meta">${labels.travelBusSub}</span>`;
 
     const fb = getFooterFacebookLink();
     const fbHref = (fb && fb.href) ? fb.href : 'https://www.facebook.com/kalanera.info';
@@ -6769,12 +6791,10 @@ function renderMoreSheetContent(options) {
     })();
     const privacyHref = isEl ? 'privacy-el.html' : 'privacy.html';
     const aboutHref = isEl ? 'about-el.html' : 'about.html';
-    const infoHref = isEl ? 'info-el.html' : 'info.html';
     const flightsHref = isEl ? 'flights-el.html' : 'flights.html';
     const eventsHref = isEl ? 'events-el.html' : 'events.html';
     const usefulNumbersHref = isEl ? 'useful-numbers-el.html' : 'useful-numbers.html';
     const galleryHref = isEl ? 'gallery-el.html' : 'gallery.html';
-    const busHref = isEl ? 'bus-el.html' : 'bus.html';
     const tFormHref = isEl ? 't-form-el.html' : 't-form.html';
     const walkingPelionHref = 'https://walking-pelion.blogspot.com/';
     const beachAtlasHref = 'https://www.beachatlas.com/kala-nera';
@@ -6790,28 +6810,18 @@ function renderMoreSheetContent(options) {
             .replace(/\sE-Project\b/g, '<br>E-Project');
     })();
 
+    // 8: één lijst zonder dubbelingen met de onderbalk (Home, Bus, Favorieten, Gids):
+    // Ontdekken, Praktisch, app, Over ons, en onderaan Voor ondernemers
     container.innerHTML = `
-        <section class="more-section more-section--cta">
-            <div class="more-links">
-                <a href="${pathPrefix}${tFormHref}" class="more-link--add-business">
-                    <span class="more-link-leading"><i class="fa-solid fa-circle-plus"></i><span class="more-link-label">${labels.addBusiness}</span></span>
-                    <small>${labels.addBusinessSub}</small>
-                </a>
-            </div>
-        </section>
-
         <section class="more-section">
-            <h3>${labels.travelTitle}</h3>
+            <h3>${labels.discoverTitle}</h3>
             <div class="more-links">
-                <a href="${pathPrefix}${infoHref}">
-                    <span class="more-link-leading"><i class="fa-solid fa-compass"></i><span class="more-link-label">${labels.travelHub}</span></span>
-                    <small>kalanera.gr</small>
-                </a>
-                <a href="${pathPrefix}${flightsHref}">
-                    <span class="more-link-leading"><i class="fa-solid fa-plane-departure"></i><span class="more-link-label">${labels.travelFlights}</span></span>
-                </a>
                 <a href="${pathPrefix}${eventsHref}">
                     <span class="more-link-leading"><i class="fa-solid fa-calendar-days"></i><span class="more-link-label">${labels.travelEvents}</span></span>
+                </a>
+                <a href="${pathPrefix}${galleryHref}" onclick="acknowledgeMoreWhatsNewForLink('gallery')">
+                    <span class="more-link-leading"><i class="fa-solid fa-images"></i><span class="more-link-label">${labels.travelGallery}</span></span>
+                    <small class="more-link-aside">${galleryAside}</small>
                 </a>
                 <a href="${walkingPelionHref}" target="_blank" rel="noopener noreferrer" onclick="trackExternalGuideClick('walking_pelion','more_sheet')">
                     <span class="more-link-leading"><i class="fa-solid fa-person-hiking"></i><span class="more-link-label">${labels.travelWalking}</span></span>
@@ -6821,17 +6831,18 @@ function renderMoreSheetContent(options) {
                     <span class="more-link-leading"><i class="fa-solid fa-umbrella-beach"></i><span class="more-link-label">${labels.travelBeaches}</span></span>
                     <small class="more-link-aside">${beachesAside}</small>
                 </a>
-                <a href="${pathPrefix}${galleryHref}" onclick="acknowledgeMoreWhatsNewForLink('gallery')">
-                    <span class="more-link-leading"><i class="fa-solid fa-images"></i><span class="more-link-label">${labels.travelGallery}</span></span>
-                    <small class="more-link-aside">${galleryAside}</small>
+            </div>
+        </section>
+
+        <section class="more-section">
+            <h3>${labels.practicalTitle}</h3>
+            <div class="more-links">
+                <a href="${pathPrefix}${flightsHref}">
+                    <span class="more-link-leading"><i class="fa-solid fa-plane-departure"></i><span class="more-link-label">${labels.travelFlights}</span></span>
                 </a>
                 <a href="${pathPrefix}${usefulNumbersHref}">
                     <span class="more-link-leading"><i class="fa-solid fa-phone"></i><span class="more-link-label">${labels.travelNumbers}</span></span>
                     <small>${labels.travelNumbersSub}</small>
-                </a>
-                <a href="${pathPrefix}${busHref}" onclick="acknowledgeMoreWhatsNewForLink('bus')">
-                    <span class="more-link-leading"><i class="fa-solid fa-bus"></i><span class="more-link-label">${labels.travelBus}</span></span>
-                    <small class="more-link-aside">${busAside}</small>
                 </a>
             </div>
         </section>
@@ -6843,7 +6854,6 @@ function renderMoreSheetContent(options) {
             <div class="more-links">
                 <a href="${pathPrefix}${aboutHref}">
                     <span class="more-link-leading"><i class="fa-solid fa-circle-info"></i><span class="more-link-label">${labels.about}</span></span>
-                    <small>kalanera.gr</small>
                 </a>
                 <a href="${fbHref}" target="_blank" rel="noopener">
                     <span class="more-link-leading"><i class="fab fa-facebook-f"></i><span class="more-link-label">${fbLabel}</span></span>
@@ -6855,9 +6865,21 @@ function renderMoreSheetContent(options) {
                 </a>
                 <a href="${pathPrefix}${privacyHref}">
                     <span class="more-link-leading"><i class="fa-solid fa-user-shield"></i><span class="more-link-label">${labels.privacy}</span></span>
-                    <small>kalanera.gr</small>
                 </a>
             </div>
+        </section>
+
+        <section class="more-section more-section--cta">
+            <h3>${labels.ownersTitle}</h3>
+            <div class="more-links">
+                <a href="${pathPrefix}${tFormHref}" class="more-link--add-business">
+                    <span class="more-link-leading"><i class="fa-solid fa-circle-plus"></i><span class="more-link-label">${labels.addBusiness}</span></span>
+                    <small>${labels.addBusinessSub}</small>
+                </a>
+            </div>
+        </section>
+
+        <section class="more-section more-section--meta">
             <div class="more-links" style="margin-top:10px;">
                 <div class="more-card is-meta">
                     <div class="meta-row">

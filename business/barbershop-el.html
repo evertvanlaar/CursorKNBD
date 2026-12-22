@@ -29,8 +29,9 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://kalanera.gr/business/barbershop-el.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Αρχική","item":"https://kalanera.gr/index-el.html"},{"@type":"ListItem","position":2,"name":"Κομμωτήριο και κουρείο","item":"https://kalanera.gr/business/barbershop-el.html"}]},{"@type":"LocalBusiness","@id":"https://kalanera.gr/business/barbershop-el.html#business","name":"Κομμωτήριο και κουρείο","alternateName":"Barbershop","image":"https://kalanera.gr/pix/barbershop.jpg","url":"https://kalanera.gr/business/barbershop-el.html","description":"Ο Απόστολος Φόβος στα Καλά Νερά εξυπηρετεί με υπερηφάνεια τόσο τους κατοίκους της περιοχής όσο και τους επισκέπτες που αναζητούν περιποίηση κατά τη διάρκεια των","address":{"@type":"PostalAddress","addressLocality":"Kala Nera","addressRegion":"Pelion","postalCode":"37010","addressCountry":"GR"},"telephone":"+30 69741 08619","sameAs":"https://www.facebook.com/groups/391445124265487"}]}</script>
   <link rel="icon" type="image/png" href="../favicon.png">
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=3.1.168">
-  <link rel="stylesheet" href="../css/business.css?v=3.1.168">
+  <link rel="stylesheet" href="../style.css?v=3.1.169">
+  <link rel="stylesheet" href="../css/business.css?v=3.1.169">
+  <link rel="stylesheet" href="../css/v2.css?v=3.1.169">
   <link rel="manifest" href="/manifest.json">
   <style>
     /* Contact-waarden (MH.T.E. / AMA / License): zelfde gewicht/kleur als phone/email/website-links */
@@ -44,20 +45,21 @@
     }
   </style>
 </head>
-<body class="biz-detail-page">
+<body class="biz-detail-page v2">
   <header class="site-header"><nav class="main-nav"><div class="nav-container">
         <a href="../index-el.html" class="logo logo--with-tag" aria-label="Οδηγός Καλών Νερών — αρχική"><span class="logo-main">Καλά <span>Νερά</span></span><span class="logo-tag" aria-hidden="true">Guide</span></a>
-        <a href="barbershop.html" class="lang-link-mobile" title="English" aria-label="English"><img src="../pix/flags/gb.svg" alt="English"></a>
-        <a href="https://www.meteoblue.com/en/weather/forecast/week/kal%c3%a1-ner%c3%a1_greece_261556" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="weather-icon-container"><span id="weather-icon"></span><span id="weather-temp">--°C</span></div></a>
+        <a href="barbershop.html" class="lang-link-mobile"><span lang="en" aria-label="English">EN</span></a>
+        <a id="weather-open" href="https://www.meteoblue.com/en/weather/forecast/week/kal%c3%a1-ner%c3%a1_greece_261556" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="weather-icon-container"><span id="weather-icon"></span><span id="weather-temp">--°C</span></div></a>
         <button class="menu-toggle" id="mobile-menu" type="button" aria-label="Άνοιγμα μενού" title="Άνοιγμα μενού"><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
-        <ul class="nav-links" id="nav-list">
-          <li><a href="../index-el.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Αρχική</a></li>
-          <li><a href="../bus-el.html"><i class="fa-solid fa-bus" aria-hidden="true"></i> Λεωφορείο (Καλά Νερά)</a></li>
-          <li><a href="../wishlist-el.html"><i class="fa-solid fa-heart menu-heart" aria-hidden="true"></i> Αγαπημένα</a></li>
-          <li><a href="../t-form-el.html"><i class="fa-solid fa-circle-plus" aria-hidden="true"></i> Προσθέστε Επιχείρηση</a></li>
-          <li><a href="../info-el.html"><i class="fa-solid fa-compass" aria-hidden="true"></i> Οδηγός Πηλίου</a></li>
-          <li id="menu-install-item" class="mobile-only-item"><a href="#" onclick="triggerManualInstall(event)"><i class="fa fa-download" style="color:var(--install-color)!important"></i> Εγκατάσταση Εφαρμογής</a></li>
-          <li><a href="barbershop.html" class="lang-link" title="English" aria-label="English"><img src="../pix/flags/gb.svg" alt="English" style="width:20px;vertical-align:middle;margin-right:5px"></a></li>
+        <ul class="nav-links v2-nav" id="nav-list" aria-label="Κύριο μενού">
+            <li><a href="../bus-el.html">Λεωφορείο</a></li>
+            <li><a href="../events-el.html">Εκδηλώσεις</a></li>
+            <li><a href="../flights-el.html">Πτήσεις</a></li>
+            <li><a href="../info-el.html">Οδηγός Πηλίου</a></li>
+            <li class="v2-nav__photos"><a href="../gallery-el.html">Φωτογραφίες</a></li>
+            <li class="v2-nav__fav"><a href="../wishlist-el.html"><i class="fa-solid fa-heart menu-heart" aria-hidden="true"></i> Αγαπημένα</a></li>
+            <li id="menu-install-item" class="mobile-only-item"><a href="#" onclick="triggerManualInstall(event)"><i class="fa fa-download" style="color: var(--install-color) !important;" aria-hidden="true"></i> Εγκατάσταση Εφαρμογής</a></li>
+            <li class="v2-nav__lang"><a href="barbershop.html" class="lang-link"><span lang="en" aria-label="English">EN</span></a></li>
         </ul>
       </div></nav></header>
   <main class="sheet-data-page biz-detail-page flights-page" id="top">
@@ -84,36 +86,55 @@
           <a href="https://www.google.com/maps/search/Barbershop%20Kala%20Nera" target="_blank" rel="noopener noreferrer" class="btn-icon nav-btn-action" title="Τοποθεσία" aria-label="Άνοιγμα στο Google Maps" onclick="gtag('event', 'open_maps', {'biz_name': 'Barbershop'})"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></a>
         </div></div></div></article>
   </main>
-  <footer class="site-footer"><div class="footer-container footer-container--hub"><div class="footer-column footer-column--brand">
-        <a href="../index-el.html" class="footer-brand-lockup"><img src="../logo.png" alt="Καλά Νερά" width="52" height="52" class="footer-brand-logo" loading="lazy"><span class="footer-lockup-wordmark logo">Καλά <span>Νερά</span></span></a>
-        <p class="footer-tagline">Καλά Νερά · Πήλιο, Ελλάδα</p><p class="footer-lead">Βοηθάμε τους επισκέπτες να ανακαλύψουν τα καλύτερα σημεία—από αυθεντικές ταβέρνες μέχρι όμορφες διαμονές—στα Καλά Νερά και το ευρύτερο Πήλιο.</p>
-        <div class="footer-install-strip footer-install-strip--compact">
-          <div class="footer-install-strip__stack">
-            <span class="footer-install-strip__label">Λήψη εφαρμογής</span>
-            <div class="footer-install-strip__actions">
-              <a href="https://play.google.com/store/apps/details?id=com.kalanera.app" class="play-store-badge play-store-badge--footer js-play-store-promo js-play-store-android" target="_blank" rel="noopener noreferrer" aria-label="Λήψη Οδηγού Καλών Νερών από το Google Play"><img src="../pix/google-play-badge-el.png" width="135" height="40" alt="Διαθέσιμο στο Google Play" loading="lazy"></a>
-              <a href="https://play.google.com/store/apps/details?id=com.kalanera.app" class="footer-install-qr footer-install-qr--play footer-install-qr--icon-only js-play-store-promo js-play-store-android" aria-label="Σάρωση QR — Google Play Οδηγός Καλών Νερών"><img src="../pix/play-store-qr-el.png" width="76" height="76" alt="QR κωδικός: Google Play — Kala Nera Guide" loading="eager" decoding="sync"></a>
+  <footer class="site-footer v2-footer">
+    <div class="v2-footer__inner">
+        <div class="v2-footer__brand">
+            <a href="../index-el.html" class="v2-footer__logo"><img src="../logo.png" alt="" width="40" height="40" loading="lazy"><span>Οδηγός Καλών Νερών</span></a>
+            <p class="footer-lead">Πού θα φάτε, θα μείνετε και θα ψωνίσετε στα Καλά Νερά και στο Πήλιο, με τα δρομολόγια του λεωφορείου και τις εκδηλώσεις.</p>
+            <div class="footer-install-strip footer-install-strip--compact">
+                <div class="footer-install-strip__stack">
+                    <span class="footer-install-strip__label">Λήψη εφαρμογής</span>
+                    <div class="footer-install-strip__actions">
+                        <a href="https://play.google.com/store/apps/details?id=com.kalanera.app" class="play-store-badge play-store-badge--footer js-play-store-promo js-play-store-android" target="_blank" rel="noopener noreferrer" aria-label="Λήψη Οδηγού Καλών Νερών από το Google Play"><img src="../pix/google-play-badge-el.png" width="135" height="40" alt="Διαθέσιμο στο Google Play" loading="lazy"></a>
+                        <a href="https://play.google.com/store/apps/details?id=com.kalanera.app" class="footer-install-qr footer-install-qr--play footer-install-qr--icon-only js-play-store-promo js-play-store-android" aria-label="Σάρωση QR — Google Play Οδηγός Καλών Νερών"><img src="../pix/play-store-qr-el.png" width="76" height="76" alt="QR κωδικός: Google Play — Kala Nera Guide" loading="lazy"></a>
+                    </div>
+                </div>
+                <a href="../install-el.html" class="install-badge install-badge--footer install-badge--ios-only js-install-ios-promo" aria-label="Εγκατάσταση στο iPhone μέσω Safari"><span class="install-badge__icon" aria-hidden="true"><i class="fa-brands fa-safari"></i></span><span class="install-badge__text"><span class="install-badge__title">Μέσω Safari</span><span class="install-badge__note">Δωρεάν · Χωρίς App Store</span></span><i class="fa-solid fa-chevron-right install-badge__chevron" aria-hidden="true"></i></a>
             </div>
-          </div>
-          <a href="../install-el.html" class="install-badge install-badge--footer install-badge--ios-only js-install-ios-promo" aria-label="Εγκατάσταση στο iPhone μέσω Safari"><span class="install-badge__icon" aria-hidden="true"><i class="fa-brands fa-safari"></i></span><span class="install-badge__text"><span class="install-badge__title">Μέσω Safari</span><span class="install-badge__note">Δωρεάν · Χωρίς App Store</span></span><i class="fa-solid fa-chevron-right install-badge__chevron" aria-hidden="true"></i></a>
-        </div></div>
-      <div class="footer-aside"><div class="footer-aside-cols">
-        <div class="footer-column footer-column--site"><div class="footer-nav-section"><h3>Ιστότοπος</h3><ul>
-            <li><a href="../bus-el.html"><i class="fa-solid fa-bus" aria-hidden="true"></i> Λεωφορείο (Καλά Νερά)</a></li>
-            <li><a href="../wishlist-el.html"><i class="fa-solid fa-heart" aria-hidden="true"></i> Αγαπημένα</a></li>
-            <li><a href="../t-form-el.html"><i class="fa-solid fa-circle-plus" aria-hidden="true"></i> Προσθέστε Επιχείρηση</a></li>
-            <li><a href="../info-el.html"><i class="fa-solid fa-compass" aria-hidden="true"></i> Οδηγός Πηλίου</a></li>
-            <li><a href="../useful-numbers-el.html"><i class="fa-solid fa-phone" aria-hidden="true"></i> Χρήσιμα τηλέφωνα</a></li>
-          </ul></div></div>
-        <div class="footer-column footer-column--social"><h3>Κοινωνικά</h3><div class="social-icons"><a href="https://www.facebook.com/kalanera.info" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Καλά Νερά στο Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a></div>
-          <div class="footer-nav-section footer-nav-section--under-social"><h3>Πληροφορίες</h3><ul>
-            <li><a href="mailto:info@kanteklik.nl"><i class="fa fa-envelope" aria-hidden="true"></i> Επικοινωνία</a></li>
-            <li><a href="../about-el.html"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Σχετικά με εμάς</a></li>
-            <li><a href="../privacy-el.html"><i class="fa-solid fa-user-shield" aria-hidden="true"></i> Πολιτική απορρήτου</a></li>
-          </ul></div></div></div>
+        </div>
+        <nav class="v2-footer__group" aria-label="Ανακαλύψτε">
+            <h3>Ανακαλύψτε</h3>
+            <ul>
+                <li><a href="../events-el.html">Εκδηλώσεις</a></li>
+                <li><a href="../info-el.html">Οδηγός Πηλίου</a></li>
+                <li><a href="../gallery-el.html">Φωτογραφίες</a></li>
+            </ul>
+        </nav>
+        <nav class="v2-footer__group" aria-label="Πρακτικά">
+            <h3>Πρακτικά</h3>
+            <ul>
+                <li><a href="../bus-el.html">Δρομολόγια λεωφορείου</a></li>
+                <li><a href="../flights-el.html">Πτήσεις Βόλου (VOL)</a></li>
+                <li><a href="../useful-numbers-el.html">Χρήσιμα τηλέφωνα</a></li>
+                <li><a href="../wishlist-el.html">Αγαπημένα</a></li>
+            </ul>
+        </nav>
+        <div class="v2-footer__group v2-footer__owners">
+            <h3>Για επιχειρήσεις</h3>
+            <p>Έχετε ταβέρνα, κατάστημα ή ενοικιαζόμενα στην περιοχή; Η επιχείρησή σας μπορεί να μπει στον οδηγό.</p>
+            <a class="v2-footer__cta" href="../t-form-el.html">Προσθήκη επιχείρησης</a>
+        </div>
+    </div>
+    <div class="v2-footer__bottom">
+        <ul class="v2-footer__links">
+            <li><a href="../about-el.html">Σχετικά</a></li>
+            <li><a href="mailto:info@kanteklik.nl">Επικοινωνία</a></li>
+            <li><a href="../privacy-el.html">Απόρρητο</a></li>
+            <li class="footer-column"><h3 class="v2-sr">Κοινωνικά</h3><span class="social-icons"><a href="https://www.facebook.com/kalanera.info" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Καλά Νερά στο Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a></span></li>
+        </ul>
         <p class="footer-legal">© 2026 Οδηγός Καλών Νερών. E-Project όλα τα δικαιώματα διατηρούνται - Developed by Evert van Laar</p>
-      </div></div>
-  </footer>
+    </div>
+</footer>
   <nav class="bottom-nav" aria-label="Κύρια πλοήγηση"><div class="bottom-nav-inner">
       <a href="../index-el.html"><i class="fa-solid fa-house"></i><span>Αρχική</span></a>
       <a href="../bus-el.html"><i class="fa-solid fa-bus"></i><span>Λεωφορείο</span></a>
@@ -121,6 +142,7 @@
       <a href="../info-el.html"><i class="fa-solid fa-compass"></i><span>Οδηγός</span></a>
       <a href="#" data-more><i class="fa-solid fa-ellipsis"></i><span>Περισσότερα</span></a>
     </div></nav>
-  <script src="../app.js?v=3.1.168"></script>
+  <script src="../app.js?v=3.1.169"></script>
+  <script src="../js/v2.js?v=3.1.169"></script>
 </body>
 </html>
