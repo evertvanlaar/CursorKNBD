@@ -459,7 +459,7 @@ export function renderBusinessPages(row, { origin, appVersion, focus = null, pre
 ${siteLangScript}  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#4a6c4a">
-${preview ? '  <meta name="robots" content="noindex, nofollow">\n' : ''}  <script async src="https://www.googletagmanager.com/gtag/js?id=${gtagId}"></script>
+${preview ? '  <meta name="robots" content="noindex, nofollow">\n' : ''}  <!-- Analytics pas na het laden, zodat de hoofdfoto voorrang krijgt (8a-5) -->\n  <script>addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${gtagId}';document.head.appendChild(s)},0)})</script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gtagId}');</script>
   <title>${escapeHtml(pageTitle)}</title>
   <meta name="description" content="${escapeHtml(metaDescPlain)}">
