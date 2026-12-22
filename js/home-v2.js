@@ -10,14 +10,16 @@
         wind: 'άνεμος', bft: 'Μποφόρ', sunset: 'δύση', seaNA: '—', weatherTitle: 'Καιρός στα Καλά Νερά',
         today: 'Σήμερα', windLong: 'Άνεμος', sea: 'Θάλασσα', waves: 'Κύμα', sunsetLong: 'Δύση ηλίου', more: 'Αναλυτική πρόγνωση στο Meteoblue',
         stale: 'Τελευταία ενημέρωση', offline: 'Χωρίς σύνδεση: δεν υπάρχουν πρόσφατα στοιχεία καιρού.', close: 'Κλείσιμο',
-        theme: 'Εμφάνιση', auto: 'Αυτόματα', light: 'Φωτεινή', dark: 'Σκοτεινή',
+        theme: 'Εμφάνιση', auto: 'Αυτόματα', light: 'Φωτεινή', dark: 'Σκοτεινή', toLight: 'Φωτεινή εμφάνιση', toDark: 'Σκοτεινή εμφάνιση',
+        camTitle: 'Ζωντανή κάμερα', camAlt: 'Ζωντανή εικόνα από τη Μηλίνα, Πήλιο', camNote: 'Μηλίνα, Πήλιο. Η εικόνα ανανεώνεται κάθε 10 δευτερόλεπτα (meteology.gr).',
         dirs: ['Β', 'ΒΑ', 'Α', 'ΝΑ', 'Ν', 'ΝΔ', 'Δ', 'ΒΔ']
     } : {
         tomorrow: 'tomorrow', inMin: (n) => `in ${n} min`, inH: (h, m) => `in ${h} h ${m} min`, now: 'now',
         wind: 'wind', bft: 'Bft', sunset: 'sunset', seaNA: '—', weatherTitle: 'Weather in Kala Nera',
         today: 'Today', windLong: 'Wind', sea: 'Sea', waves: 'Waves', sunsetLong: 'Sunset', more: 'Full forecast on Meteoblue',
         stale: 'Last updated', offline: 'Offline: no recent weather data.', close: 'Close',
-        theme: 'Display', auto: 'Automatic', light: 'Light', dark: 'Dark',
+        theme: 'Display', auto: 'Automatic', light: 'Light', dark: 'Dark', toLight: 'Switch to light', toDark: 'Switch to dark',
+        camTitle: 'Live webcam', camAlt: 'Live view from Milina, Pelion', camNote: 'Milina, Pelion. The image refreshes every 10 seconds (meteology.gr).',
         dirs: ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW']
     };
 
@@ -141,15 +143,57 @@
         if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
     }
 
+    // ---------------------------------------------------------------- webcam
+    // Eén net venster (mobiel en desktop) in plaats van het uitklappende paneel uit app.js
+    const CAM_SRC = 'https://www.meteology.gr/cam/milina/index.php';
+    let camTimer = null;
+    function openWebcam() {
+        let dlg = $('v2-cam-dialog');
+        if (!dlg) {
+            dlg = document.createElement('dialog');
+            dlg.id = 'v2-cam-dialog';
+            dlg.className = 'v2-weather v2-cam';
+            dlg.innerHTML = `<div class="v2-weather__inner">
+                <div class="v2-weather__head"><h2><span class="v2-cam__dot" aria-hidden="true"></span>${T.camTitle}</h2><button type="button" class="v2-weather__close" aria-label="${T.close}">✕</button></div>
+                <div class="v2-cam__frame"><img alt="${T.camAlt}" width="1280" height="720"></div>
+                <p class="v2-weather__note">${T.camNote}</p>
+            </div>`;
+            document.body.appendChild(dlg);
+            dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+            dlg.querySelector('.v2-weather__close').onclick = () => dlg.close();
+            dlg.addEventListener('close', () => { clearInterval(camTimer); camTimer = null; });
+        }
+        const img = dlg.querySelector('img');
+        const load = () => { img.src = `${CAM_SRC}?t=${Date.now()}`; };
+        load();
+        clearInterval(camTimer);
+        camTimer = setInterval(load, 10000);
+        if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    }
+    const camWrap = $('floating-webcam');
+    if (camWrap) {
+        // Vangen vóór de knoppen van app.js het paneel openen of vergroten
+        camWrap.addEventListener('click', (e) => { e.stopPropagation(); e.preventDefault(); openWebcam(); }, true);
+    }
+
     // ---------------------------------------------------------------- weergave
     const THEME_KEY = 'kalanera_theme';
+    const svg = (d) => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const ICON_SUN = svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>');
+    const ICON_MOON = svg('<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>');
     function applyTheme() {
-        let pref = 'auto';
-        try { pref = localStorage.getItem(THEME_KEY) || 'auto'; } catch (e) { /* */ }
+        let pref = 'dark';
+        try { pref = localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) { /* */ }
         const dark = pref === 'dark' || (pref === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
         const meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute('content', dark ? '#0f1a1f' : '#4a6c4a');
+        const tg = $('v2-theme-toggle');
+        if (tg) {
+            tg.innerHTML = dark ? ICON_SUN : ICON_MOON;
+            tg.setAttribute('aria-label', dark ? T.toLight : T.toDark);
+            tg.title = dark ? T.toLight : T.toDark;
+        }
         return pref;
     }
     function themeSection() {
@@ -171,6 +215,20 @@
         const c = $('more-sheet-content');
         if (c && c.childElementCount && !c.querySelector('.v2-theme')) c.prepend(themeSection());
     }).observe(document.body, { childList: true, subtree: true });
+    // Desktop: zon/maan-knop in de kop, naast de taalknop
+    const navList = $('nav-list');
+    const langLi = navList && navList.querySelector('a.lang-link')?.closest('li');
+    if (navList && langLi) {
+        const li = document.createElement('li');
+        li.className = 'v2-theme-toggle-item';
+        li.innerHTML = '<button type="button" id="v2-theme-toggle" class="v2-theme-toggle"></button>';
+        navList.insertBefore(li, langLi.nextSibling);
+        li.querySelector('button').addEventListener('click', () => {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            try { localStorage.setItem(THEME_KEY, isDark ? 'light' : 'dark'); } catch (e) { /* */ }
+            applyTheme();
+        });
+    }
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
     applyTheme();
 

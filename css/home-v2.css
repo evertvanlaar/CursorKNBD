@@ -201,3 +201,13 @@ html[data-theme="dark"] .home-v2 .more-sheet-close{color:var(--v2-ink)!important
 }
 html[data-theme="dark"] .home-v2 .more-links a i,html[data-theme="dark"] .home-v2 .more-links button i,html[data-theme="dark"] .home-v2 .more-sheet-title i{color:var(--v2-olive)!important}
 html[data-theme="dark"] .home-v2 .more-link-aside,html[data-theme="dark"] .home-v2 .more-link-aside *{color:var(--v2-slate)!important}
+
+/* ---------- Webcamvenster en desktop-weergaveknop (8b ronde 3) ---------- */
+.v2-cam{width:min(900px,calc(100vw - 24px))}
+.v2-cam__frame{position:relative;margin-top:14px;border-radius:12px;overflow:hidden;background:#0b1418;aspect-ratio:16/9}
+.v2-cam__frame img{display:block;width:100%;height:100%;object-fit:cover}
+.v2-cam__dot{display:inline-block;width:10px;height:10px;margin-right:10px;border-radius:50%;background:#e5484d;vertical-align:middle;position:relative;top:-2px}
+.home-v2 .v2-theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:40px;height:36px;margin:0 0 0 8px;padding:0;border-radius:var(--v2-r-ctl);border:1px solid var(--v2-line);background:transparent;color:var(--v2-ink);font-size:15px;cursor:pointer}
+.home-v2 .v2-theme-toggle:hover{background:var(--v2-stone)}
+.home-v2 .v2-theme-toggle:focus-visible{outline:2px solid var(--v2-olive);outline-offset:2px}
+@media (max-width:991px){.home-v2 .v2-theme-toggle-item{display:none!important}}

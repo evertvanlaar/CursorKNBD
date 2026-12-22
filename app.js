@@ -857,7 +857,7 @@ function rewriteDomPixImagesToSameOrigin(root = document) {
 }
 
 // --- STAP 2: VERSIE-BEHEER (SLECHTS OP 1 PLEK AANPASSEN) ---
-const APP_VERSION = '3.1.166'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
+const APP_VERSION = '3.1.167'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
 let CURRENT_APP_VERSION = APP_VERSION; 
 
 if ('serviceWorker' in navigator) {
@@ -2022,7 +2022,9 @@ function scrollToBusinessList() {
         return;
     }
     const header = document.querySelector('.site-header');
-    const anchor = document.getElementById('hub-results-line') || document.getElementById('business-list');
+    // Proefontwerp (8b): categorieën bovenaan houden, zodat je meteen kunt wisselen
+    const anchor = (document.body.classList.contains('home-v2') && document.querySelector('.v2-chips'))
+        || document.getElementById('hub-results-line') || document.getElementById('business-list');
     if (!anchor) return;
     const headerH = header ? header.offsetHeight : 0;
     const top = anchor.getBoundingClientRect().top + window.scrollY - headerH - 6;
@@ -2997,7 +2999,8 @@ document.addEventListener('DOMContentLoaded', () => {
         listMode = 'categories';
         const urlCat = readCategoryFromUrl();
         activeCategory = urlCat || HUB_DEFAULT_CATEGORY;
-        if (urlCat) hubCategoryScrollPending = true;
+        // Proefontwerp (8b): filters staan direct onder het Vandaag-blok, dus niet wegscrollen bij laden of taalwissel
+        if (urlCat && !document.body.classList.contains('home-v2')) hubCategoryScrollPending = true;
         generateHeroCategoryTiles();
         syncHeroCategoryTilesUI();
         syncHubFilterBar();
