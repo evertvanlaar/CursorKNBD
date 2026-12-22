@@ -20,12 +20,14 @@
     <meta name="theme-color" content="#4a6c4a">
     <link rel="manifest" href="/manifest.json">
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script>try{var p=localStorage.getItem('kalanera_theme')||'dark';document.documentElement.setAttribute('data-theme',p==='dark'||(p==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light')}catch(e){}</script>
     <link id="main-stylesheet" rel="stylesheet" href="style.css?v=3.1.169">
     <link rel="stylesheet" href="css/v2.css?v=3.1.169">
+    <link rel="stylesheet" href="css/guide-v2.css?v=3.1.169">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
-<body class="v2">
+<body class="page-guide v2 v2-dark">
 
 <div id="offline-indicator" class="offline-banner" style="display: none;">
     <i class="fa fa-plane"></i> You are currently browsing offline. Data is loaded from cache.
@@ -63,54 +65,61 @@
     </nav>
 </header>
 
-<main class="sheet-data-page info-hub-page flights-page" id="top">
-    <header class="flights-page-head">
-        <div class="flights-page-head-main">
-            <h1 class="flights-page-title"><i class="fa-solid fa-compass" aria-hidden="true"></i> Pelion guide</h1>
-            <p class="flights-iata-badge"><abbr title="Pelion peninsula, Magnesia">Pelion</abbr></p>
-        </div>
-        <p class="flights-page-kicker">Kala Nera <span class="flights-kicker-sep" aria-hidden="true">·</span> Magnesia</p>
-        <p class="flights-page-lead flights-page-lead--desktop">This page gathers the main topics for your stay: flights, local events, walking inspiration, beaches, a photo gallery and a dedicated list of useful phone numbers.</p>
-        <p class="flights-page-lead flights-page-lead--mobile">Flights, events, walking routes, beaches, photos and useful numbers for your stay.</p>
+<main class="guide-v2" id="top">
+    <figure class="guide-hero">
+        <img src="photogallery/thumbs/AddText_08-06-05.25.05.webp" srcset="photogallery/thumbs/AddText_08-06-05.25.05.webp 560w, photogallery/full/AddText_08-06-05.25.05.webp 1500w" sizes="(min-width:1120px) 1072px, 100vw" alt="The coast at Kala Nera with the Pelion mountains behind it" width="1500" height="1129" fetchpriority="high" decoding="async">
+    </figure>
+    <header class="guide-head">
+        <h1 class="guide-title">Pelion guide</h1>
+        <p class="guide-lead">Everything for your stay in Kala Nera: buses, events, flights, photos and useful numbers.</p>
     </header>
-    <p class="info-hub-hint" role="note">Tap or click a card to open that topic.</p>
-    <div class="info-hub-grid" role="navigation" aria-label="Pelion guide topics">
-        <a class="info-hub-card flights-card" href="flights.html">
-            <span class="info-hub-card__icon" aria-hidden="true"><i class="fa-solid fa-plane-departure"></i></span>
-            <h2>Flights</h2>
-            <p>Seasonal charter routes at Nea Anchialos (VOL): nine weekly flights May–October, in one clear table.</p>
-        </a>
-        <a class="info-hub-card flights-card" href="events.html">
-            <span class="info-hub-card__icon" aria-hidden="true"><i class="fa-solid fa-calendar-days"></i></span>
-            <h2>Regional events</h2>
-            <p>Regional events and village traditions across Pelion — by season (fold-out sections) or A–Z, with a letter rail on longer lists. Dates repeat each year unless noted in the text; source on the page.</p>
-        </a>
-        <a class="info-hub-card flights-card" href="https://walking-pelion.blogspot.com/" target="_blank" rel="noopener noreferrer" title="Walking Pelion — opens in a new tab" onclick="trackExternalGuideClick('walking_pelion','info_hub')">
-            <span class="info-hub-card__icon" aria-hidden="true"><i class="fa-solid fa-person-hiking"></i></span>
-            <h2>Walking routes</h2>
-            <p>Hiking and walking ideas in English on an independent site. Opens in a new tab.</p>
-        </a>
-        <a class="info-hub-card flights-card" href="https://www.beachatlas.com/kala-nera" target="_blank" rel="noopener noreferrer" title="BeachAtlas — opens in a new tab" onclick="trackExternalGuideClick('beachatlas','info_hub')">
-            <span class="info-hub-card__icon" aria-hidden="true"><i class="fa-solid fa-umbrella-beach"></i></span>
-            <h2>Beaches</h2>
-            <p>Beach guide for Kala Nera and nearby Pelion shores on BeachAtlas. Opens in a new tab.</p>
-        </a>
-        <a class="info-hub-card flights-card" href="gallery.html">
-            <span class="info-hub-card__icon" aria-hidden="true"><i class="fa-solid fa-images"></i></span>
-            <h2>Photo gallery</h2>
-            <p>Photos of the village and surroundings — tap to enlarge and browse.</p>
-        </a>
-        <a class="info-hub-card flights-card" id="useful-numbers" href="useful-numbers.html">
-            <span class="info-hub-card__icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
-            <h2>Useful numbers</h2>
-            <p>Local contacts around Kala Nera plus Greek emergency and national short codes — tap any row to dial.</p>
-        </a>
-        <a class="info-hub-card flights-card" href="bus.html">
-            <span class="info-hub-card__icon" aria-hidden="true"><i class="fa-solid fa-bus"></i></span>
-            <h2>Bus (Kala Nera)</h2>
-            <p>KTEL timetables from the Kala Nera stop toward Volos and villages across Pelion — by day and direction.</p>
-        </a>
-    </div>
+    <nav class="guide-groups" aria-label="Pelion guide topics">
+        <section class="guide-group">
+            <h2 class="guide-group__title">In this guide</h2>
+            <ul class="guide-list">
+            <li><a class="guide-row" href="bus.html">
+                <span class="guide-row__icon" aria-hidden="true"><i class="fa-solid fa-bus"></i></span>
+                <span class="guide-row__text"><span class="guide-row__title">Bus</span><span class="guide-row__desc">KTEL times from Kala Nera to Volos and the Pelion villages.</span></span>
+                <i class="fa-solid fa-chevron-right guide-row__go" aria-hidden="true"></i>
+            </a></li>
+            <li><a class="guide-row" href="events.html">
+                <span class="guide-row__icon" aria-hidden="true"><i class="fa-solid fa-calendar-days"></i></span>
+                <span class="guide-row__text"><span class="guide-row__title">Events</span><span class="guide-row__desc">Village festivals and traditions across Pelion, by season.</span></span>
+                <i class="fa-solid fa-chevron-right guide-row__go" aria-hidden="true"></i>
+            </a></li>
+            <li><a class="guide-row" href="flights.html">
+                <span class="guide-row__icon" aria-hidden="true"><i class="fa-solid fa-plane-departure"></i></span>
+                <span class="guide-row__text"><span class="guide-row__title">Flights</span><span class="guide-row__desc">Seasonal charter flights at Volos airport (VOL), May to October.</span></span>
+                <i class="fa-solid fa-chevron-right guide-row__go" aria-hidden="true"></i>
+            </a></li>
+            <li><a class="guide-row" href="gallery.html">
+                <span class="guide-row__icon" aria-hidden="true"><i class="fa-solid fa-images"></i></span>
+                <span class="guide-row__text"><span class="guide-row__title">Photos</span><span class="guide-row__desc">Kala Nera and its surroundings. Tap a photo to enlarge it.</span></span>
+                <i class="fa-solid fa-chevron-right guide-row__go" aria-hidden="true"></i>
+            </a></li>
+            <li><a class="guide-row" href="useful-numbers.html" id="useful-numbers">
+                <span class="guide-row__icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
+                <span class="guide-row__text"><span class="guide-row__title">Useful numbers</span><span class="guide-row__desc">Local contacts and Greek emergency numbers. Tap a row to call.</span></span>
+                <i class="fa-solid fa-chevron-right guide-row__go" aria-hidden="true"></i>
+            </a></li>
+            </ul>
+        </section>
+        <section class="guide-group">
+            <h2 class="guide-group__title">On other websites</h2>
+            <ul class="guide-list">
+            <li><a class="guide-row" href="https://walking-pelion.blogspot.com/" target="_blank" rel="noopener noreferrer" onclick="trackExternalGuideClick('walking_pelion','info_hub')">
+                <span class="guide-row__icon" aria-hidden="true"><i class="fa-solid fa-person-hiking"></i></span>
+                <span class="guide-row__text"><span class="guide-row__title">Walking routes</span><span class="guide-row__desc">Hiking ideas in English on Walking Pelion.</span></span>
+                <i class="fa-solid fa-chevron-right guide-row__go" aria-hidden="true"></i><span class="visually-hidden"> (Opens another website)</span>
+            </a></li>
+            <li><a class="guide-row" href="https://www.beachatlas.com/kala-nera" target="_blank" rel="noopener noreferrer" onclick="trackExternalGuideClick('beachatlas','info_hub')">
+                <span class="guide-row__icon" aria-hidden="true"><i class="fa-solid fa-umbrella-beach"></i></span>
+                <span class="guide-row__text"><span class="guide-row__title">Beaches</span><span class="guide-row__desc">Kala Nera and nearby beaches on BeachAtlas.</span></span>
+                <i class="fa-solid fa-chevron-right guide-row__go" aria-hidden="true"></i><span class="visually-hidden"> (Opens another website)</span>
+            </a></li>
+            </ul>
+        </section>
+    </nav>
 </main>
 
 <footer class="site-footer v2-footer">

@@ -1,0 +1,45 @@
+/* Stap 8f: Pelion guide (info.html / info-el.html, body.v2.page-guide), licht en donker.
+   Foto van de kust, titel, dan twee groepen: pagina's in deze gids en andere websites. */
+
+body.v2.page-guide{background:var(--v2-bg)!important;background-image:none!important;color:var(--v2-ink)}
+.guide-v2{max-width:1120px;margin:0 auto;padding:0 0 calc(var(--bottom-nav-h,64px) + 24px);box-sizing:border-box}
+.visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- Foto ---------- */
+.guide-hero{margin:0;background:var(--v2-stone)}
+.guide-hero img{display:block;width:100%;height:min(58vw,380px);object-fit:cover;object-position:center 55%}
+
+/* ---------- Titel ---------- */
+.guide-head{padding:20px 16px 0}
+.guide-title{margin:0;font-family:var(--v2-head);font-weight:600;font-size:30px;line-height:1.15;letter-spacing:0;color:var(--v2-ink);text-align:left}
+.guide-lead{margin:8px 0 0;max-width:60ch;font-size:16px;line-height:1.5;color:var(--v2-slate);text-align:left}
+
+/* ---------- Groepen ---------- */
+.guide-groups{padding:0 16px}
+.guide-group{margin:28px 0 0}
+.guide-group__title{margin:0 0 4px;font-family:var(--v2-head);font-weight:600;font-size:19px;line-height:1.3;color:var(--v2-ink);text-align:left}
+.guide-list{list-style:none;margin:0;padding:0}
+.guide-list li{margin:0;padding:0;border-bottom:1px solid var(--v2-line)}
+.guide-row{display:flex;align-items:center;gap:14px;min-height:72px;padding:12px 0;color:var(--v2-ink)!important;text-decoration:none!important;-webkit-tap-highlight-color:transparent}
+.guide-row__icon{display:flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:var(--v2-stone);color:var(--v2-olive);font-size:18px}
+.guide-row__text{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.guide-row__title{font-size:17px;font-weight:600;line-height:1.3;color:var(--v2-ink)}
+.guide-row__desc{font-size:14px;line-height:1.45;color:var(--v2-slate)}
+.guide-row__go{flex:0 0 auto;color:var(--v2-slate);font-size:14px}
+.guide-row:focus-visible{outline:2px solid var(--v2-olive);outline-offset:2px;border-radius:var(--v2-r-ctl)}
+@media (hover:hover){.guide-row:hover .guide-row__title{text-decoration:underline;text-underline-offset:3px}}
+.guide-row:active{opacity:.75}
+
+/* ---------- Groter scherm ---------- */
+@media (min-width:600px){
+  .guide-v2{padding:24px 24px 48px}
+  .guide-hero{border-radius:var(--v2-r-photo);overflow:hidden}
+  .guide-head,.guide-groups{padding-left:0;padding-right:0}
+  .guide-head{padding-top:24px}
+}
+@media (min-width:900px){
+  .guide-v2{padding-top:32px}
+  .guide-hero img{height:360px}
+  .guide-title{font-size:36px}
+  .guide-groups{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;align-items:start}
+}
