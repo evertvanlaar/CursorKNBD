@@ -179,6 +179,21 @@
     if (wxOpen) wxOpen.addEventListener('click', (e) => { e.preventDefault(); openWeather(); });
     ['v2-weather-row', 'v2-sea-row'].forEach((id) => { const b = $(id); if (b) b.addEventListener('click', openWeather); });
 
+    // Schuifbalken (categorieën, gebieden): zachte rand rechts zolang er nog meer staat
+    function watchOverflow(el) {
+        if (!el) return;
+        const upd = () => {
+            el.classList.toggle('is-overflow', el.scrollWidth > el.clientWidth + 2);
+            el.classList.toggle('is-end', el.scrollLeft + el.clientWidth >= el.scrollWidth - 2);
+        };
+        el.addEventListener('scroll', upd, { passive: true });
+        new ResizeObserver(upd).observe(el);
+        new MutationObserver(upd).observe(el, { childList: true, subtree: true });
+        upd();
+    }
+    watchOverflow(document.querySelector('.v2-chips'));
+    watchOverflow(document.querySelector('.hub-filter-scroll'));
+
     renderBus();
     setInterval(renderBus, 60 * 1000);
     loadWeather();

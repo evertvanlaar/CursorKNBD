@@ -295,6 +295,7 @@ function applyBusinessDirectoryRows(rawData, meta, showData) {
     try {
         if (freshData.length > 0) {
             localStorage.setItem('kalanera_last_sync', timeString + sourceTag);
+            localStorage.setItem('kalanera_last_sync_at', now.toISOString());
             localStorage.setItem(STORAGE_KEY, JSON.stringify(freshData));
         }
     } catch (storageErr) {
@@ -856,7 +857,7 @@ function rewriteDomPixImagesToSameOrigin(root = document) {
 }
 
 // --- STAP 2: VERSIE-BEHEER (SLECHTS OP 1 PLEK AANPASSEN) ---
-const APP_VERSION = '3.1.165'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
+const APP_VERSION = '3.1.166'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
 let CURRENT_APP_VERSION = APP_VERSION; 
 
 if ('serviceWorker' in navigator) {
@@ -1897,7 +1898,7 @@ function hubLocationLabel(loc) {
 function hubFilterResetLabels() {
     const isEl = currentLang === 'el';
     return {
-        areas: isEl ? 'Όλες' : 'All areas',
+        areas: isEl ? 'Όλες' : (document.body.classList.contains('home-v2') ? 'All' : 'All areas'),
         areasTitle: isEl ? 'Όλες οι περιοχές' : 'Show businesses in all areas',
         categories: isEl ? 'Καθαρισμός' : 'Clear',
         categoriesTitle: isEl ? 'Αφαίρεση επιλογής κατηγορίας' : 'Clear category filter',
@@ -2254,6 +2255,31 @@ function applyFilters() {
 
 // --- DE HOOFDLIJST RENDEREN ---
 
+/** Regel onder de lijst: wanneer de bedrijfsgegevens voor het laatst zijn opgehaald, in gewone taal (8b). */
+function syncInfoText() {
+    const el = currentLang === 'el';
+    let iso = null;
+    let old = '';
+    try {
+        iso = localStorage.getItem('kalanera_last_sync_at');
+        old = (localStorage.getItem('kalanera_last_sync') || '').replace(/\s*\((static JSON|dev snapshot)\)\s*$/, '');
+    } catch { /* ignore */ }
+    const d = iso ? new Date(iso) : null;
+    if (!d || isNaN(d.getTime())) {
+        if (!old) return '';
+        return el ? `Ενημέρωση: ${old}` : `Updated: ${old}`;
+    }
+    const locale = el ? 'el-GR' : 'en-GB';
+    const time = d.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    const now = new Date();
+    const yesterday = new Date(now);
+    yesterday.setDate(now.getDate() - 1);
+    if (d.toDateString() === now.toDateString()) return el ? `Ενημερώθηκε σήμερα στις ${time}` : `Updated today at ${time}`;
+    if (d.toDateString() === yesterday.toDateString()) return el ? `Ενημερώθηκε χθες στις ${time}` : `Updated yesterday at ${time}`;
+    const date = d.toLocaleDateString(locale, { day: 'numeric', month: 'long' });
+    return el ? `Ενημερώθηκε ${date}, ${time}` : `Updated ${date}, ${time}`;
+}
+
 function renderBusinesses(data) {
     const container = document.getElementById('business-list');
     if (!container) return;
@@ -2446,11 +2472,9 @@ grid.innerHTML += `
             hubCategoryScrollPending = false;
             requestAnimationFrame(() => scrollToBusinessList());
         }
-        const syncLabel = (currentLang === 'el') ? 'Τελευταίος συγχρονισμός' : 'Last sync';
-        const lastSync = localStorage.getItem('kalanera_last_sync') || (currentLang === 'el' ? 'Άγνωστο' : 'Unknown');
-        const syncDiv = document.createElement('div');
+                        const syncDiv = document.createElement('div');
         syncDiv.className = 'sync-info';
-        syncDiv.innerHTML = `<small style="display:block; text-align:center; margin-top:20px; color:var(--kn-ink-600); font-size:12px;">${syncLabel}: ${lastSync}</small>`;
+        syncDiv.innerHTML = `<small style="display:block; text-align:center; margin-top:20px; color:var(--kn-ink-600); font-size:12px;">${syncInfoText()}</small>`;
         container.appendChild(syncDiv);
         setTimeout(() => {
             document.querySelectorAll('.biz-card-mini').forEach((card, index) => {
@@ -2528,11 +2552,9 @@ grid.innerHTML += `
     buildAlphaIndex();
 
     // NIEUW: Vertaal "Last sync"
-    const syncLabel = (currentLang === 'el') ? 'Τελευταίος συγχρονισμός' : 'Last sync';
-    const lastSync = localStorage.getItem('kalanera_last_sync') || (currentLang === 'el' ? 'Άγνωστο' : 'Unknown');
-    const syncDiv = document.createElement('div');
+            const syncDiv = document.createElement('div');
     syncDiv.className = 'sync-info';
-    syncDiv.innerHTML = `<small style="display:block; text-align:center; margin-top:20px; color:var(--kn-ink-600); font-size:12px;">${syncLabel}: ${lastSync}</small>`;
+    syncDiv.innerHTML = `<small style="display:block; text-align:center; margin-top:20px; color:var(--kn-ink-600); font-size:12px;">${syncInfoText()}</small>`;
     container.appendChild(syncDiv);
 
  
