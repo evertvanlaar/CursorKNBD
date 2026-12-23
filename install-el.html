@@ -22,12 +22,14 @@
 
     <link rel="manifest" href="/manifest.json">
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script>try{var p=localStorage.getItem('kalanera_theme')||'dark';document.documentElement.setAttribute('data-theme',p==='dark'||(p==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light')}catch(e){}</script>
     <link id="main-stylesheet" rel="stylesheet" href="style.css?v=3.1.169">
     <link rel="stylesheet" href="css/v2.css?v=3.1.169">
+    <link rel="stylesheet" href="css/pages-v2.css?v=3.1.169">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
-<body class="page-install-landing v2">
+<body class="page-install-landing v2 v2-dark">
 <script>
 (function () {
     var ua = navigator.userAgent || '';
@@ -147,7 +149,7 @@
         <p id="install-landing-done-msg"><i class="fa fa-check-circle" aria-hidden="true"></i> Η εφαρμογή είναι ήδη στην αρχική οθόνη. Ανοίξτε την από εκεί.</p>
     </div>
 
-    <p style="text-align:center">
+    <p class="install-landing-home-wrap">
         <a href="index-el.html" class="install-landing-home"><i class="fa-solid fa-compass" aria-hidden="true"></i> Περιήγηση στον οδηγό χωρίς εγκατάσταση</a>
     </p>
 </main>

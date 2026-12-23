@@ -74,14 +74,16 @@
     <meta name="twitter:image" content="https://kalanera.gr/villageoverview.jpg">
     
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script>try{var p=localStorage.getItem('kalanera_theme')||'dark';document.documentElement.setAttribute('data-theme',p==='dark'||(p==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light')}catch(e){}</script>
     <link id="main-stylesheet" rel="stylesheet" href="style.css?v=3.1.169">
     <link rel="stylesheet" href="css/v2.css?v=3.1.169">
+    <link rel="stylesheet" href="css/pages-v2.css?v=3.1.169">
     <link rel="manifest" href="/manifest.json">
 
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
-<body class="v2">
+<body class="page-tform v2 v2-dark">
 
 <header class="site-header">
     <nav class="main-nav">
@@ -124,15 +126,10 @@
     </nav>
 </header>
 
-<main class="sheet-data-page flights-page t-form-page" id="top">
-    <header class="flights-page-head">
-        <div class="flights-page-head-main">
-            <h1 class="flights-page-title"><i class="fa-solid fa-circle-plus" aria-hidden="true"></i> Προσθήκη επιχείρησης</h1>
-            <p class="flights-iata-badge"><abbr title="Δωρεάν καταχώριση στον οδηγό">Δωρεάν</abbr></p>
-        </div>
-        <p class="flights-page-kicker">Καλά Νερά <span class="flights-kicker-sep" aria-hidden="true">·</span> Πήλιο</p>
-        <p class="flights-page-lead flights-page-lead--desktop">Καταχωρήστε την επιχείρησή σας δωρεάν στον οδηγό. Συμπληρώστε τη φόρμα — ελέγχουμε κάθε αίτηση πριν τη δημοσιεύσουμε.</p>
-        <p class="flights-page-lead flights-page-lead--mobile">Δωρεάν καταχώριση — συμπληρώστε τη φόρμα.</p>
+<main class="tf-v2 t-form-page" id="top">
+    <header class="tf-head" data-v2-share>
+        <h1 class="tf-title">Προσθήκη επιχείρησης</h1>
+        <p class="tf-lead">Η επιχείρησή σας στον οδηγό, δωρεάν. Συμπληρώστε τη φόρμα παρακάτω· ελέγχουμε κάθε καταχώριση πριν δημοσιευτεί.</p>
     </header>
 
     <section class="t-form-embed" aria-label="Φόρμα καταχώρισης επιχείρησης">

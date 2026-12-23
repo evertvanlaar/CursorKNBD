@@ -74,14 +74,16 @@
     <meta name="twitter:image" content="https://kalanera.gr/villageoverview.jpg">
     
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script>try{var p=localStorage.getItem('kalanera_theme')||'dark';document.documentElement.setAttribute('data-theme',p==='dark'||(p==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light')}catch(e){}</script>
     <link id="main-stylesheet" rel="stylesheet" href="style.css?v=3.1.169">
     <link rel="stylesheet" href="css/v2.css?v=3.1.169">
+    <link rel="stylesheet" href="css/pages-v2.css?v=3.1.169">
     <link rel="manifest" href="/manifest.json">
 
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
-<body class="v2">
+<body class="page-tform v2 v2-dark">
 
 <header class="site-header">
     <nav class="main-nav">
@@ -124,15 +126,10 @@
     </nav>
 </header>
 
-<main class="sheet-data-page flights-page t-form-page" id="top">
-    <header class="flights-page-head">
-        <div class="flights-page-head-main">
-            <h1 class="flights-page-title"><i class="fa-solid fa-circle-plus" aria-hidden="true"></i> Add your business</h1>
-            <p class="flights-iata-badge"><abbr title="Free listing in the guide">Free</abbr></p>
-        </div>
-        <p class="flights-page-kicker">Kala Nera <span class="flights-kicker-sep" aria-hidden="true">·</span> Pelion</p>
-        <p class="flights-page-lead flights-page-lead--desktop">List your business in our guide at no cost. Complete the form below — we review each submission before it goes live.</p>
-        <p class="flights-page-lead flights-page-lead--mobile">Free listing — fill in the form below.</p>
+<main class="tf-v2 t-form-page" id="top">
+    <header class="tf-head" data-v2-share>
+        <h1 class="tf-title">Add your business</h1>
+        <p class="tf-lead">Your business in the guide, free of charge. Fill in the form below; we check every entry before it goes live.</p>
     </header>
 
     <section class="t-form-embed" aria-label="Business listing form">

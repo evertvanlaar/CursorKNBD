@@ -14,12 +14,14 @@
 
     <link rel="manifest" href="/manifest.json">
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script>try{var p=localStorage.getItem('kalanera_theme')||'dark';document.documentElement.setAttribute('data-theme',p==='dark'||(p==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light')}catch(e){}</script>
     <link id="main-stylesheet" rel="stylesheet" href="style.css?v=3.1.169">
     <link rel="stylesheet" href="css/v2.css?v=3.1.169">
+    <link rel="stylesheet" href="css/pages-v2.css?v=3.1.169">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
-<body class="v2">
+<body class="page-text v2 v2-dark">
 
 <header class="site-header">
     <nav class="main-nav">
@@ -64,7 +66,7 @@
 
 <main class="legal-page" id="top">
     <h1>Privacy policy</h1>
-    <p class="legal-meta">Last updated: 21&nbsp;December&nbsp;2026 · Applies to <strong>kalanera.gr</strong> (website and installable PWA). This notice reflects how the published frontend and backends behave today.</p>
+    <p class="legal-meta">Last updated: 23&nbsp;December&nbsp;2026 · Applies to <strong>kalanera.gr</strong> (website and installable PWA). This notice reflects how the published frontend and backends behave today.</p>
 
     <h2>1. Who we are</h2>
     <p>The <strong>Kala Nera Guide</strong> website and mobile-style web app (“PWA”) are operated for local discovery of businesses and related services around Kala Nera, Pelion, Greece (project “E‑Project”). For privacy questions contact <a href="mailto:info@kanteklik.nl">info@kanteklik.nl</a>.</p>
@@ -93,7 +95,7 @@
     <p>Listings may also be published as static pages under <code>/business/</code> on this domain. For privacy purposes, treat them like other public pages on the site: the same client bundle applies unless this notice says otherwise.</p>
 
     <h2>6. Weather widget</h2>
-    <p>Where the weather chip is shown, the app calls <strong>Open‑Meteo</strong> (<code>api.open-meteo.com</code>) using fixed coordinates for Kala&nbsp;Nera. No precise device GPS is sent for that lookup. Review Open‑Meteo’s privacy statement for details.</p>
+    <p>Where the weather chip or weather window is shown, the app calls <strong>Open‑Meteo</strong> (<code>api.open-meteo.com</code> for the weather and <code>marine-api.open-meteo.com</code> for sea temperature and waves) using fixed coordinates for Kala&nbsp;Nera. No precise device GPS is sent for that lookup. The result is kept on your device for a few hours so it does not have to be fetched on every page. Review Open‑Meteo’s privacy statement for details.</p>
 
     <h2>7. Embedded content &amp; outbound links</h2>
     <p>Pages may embed or link to external resources (e.g. live webcam images, Meteoblue, Google&nbsp;Maps, Facebook, KTEL websites). Opening those links or embeds exposes standard connection data to those third parties under their policies.</p>
@@ -105,7 +107,7 @@
     <p>On narrow viewports the bottom bar includes a <strong>More</strong> action that opens a sheet of shortcuts (e.g. Pelion guide hub, flights, events, walking resources, useful numbers, install prompt, Facebook, email, privacy). Content is assembled in the browser from the same script bundle as other pages; internal links are adjusted when you are viewing a page under <code>/business/</code> so you stay on the correct origin.</p>
 
     <h2>8. Local storage on your device</h2>
-    <p>The app uses <strong>browser localStorage</strong> and <strong>PWA / service-worker caches</strong> so content loads faster and parts of the directory or bus views can work offline. Typical categories stored locally include UI preferences (such as theme and directory layout), favourites, cached snapshots of listings or timetables with refresh timestamps, bus-screen choices, and markers linked to version reporting.</p>
+    <p>The app uses <strong>browser localStorage</strong> and <strong>PWA / service-worker caches</strong> so content loads faster and parts of the directory or bus views can work offline. Typical categories stored locally include UI preferences (such as light or dark theme, directory layout, and the sort or filter you chose on the events and flights pages), favourites, cached snapshots of listings, timetables and the weather with refresh timestamps, bus-screen choices, and markers linked to version reporting.</p>
     <p>Favourites stay on your device.</p>
     <p><strong>Language choice:</strong> English and Greek are separate HTML pages; switching language is normal navigation.</p>
     <p>You can clear site data via browser or installed-app settings.</p>
@@ -115,7 +117,7 @@
     <p>The service worker reports its version string to the page for display/diagnostics. It does not replace the analytics/telemetry statements above.</p>
 
     <h2>10. Fonts &amp; CDN</h2>
-    <p>Fonts (Inter, Kalam) and icons (Font&nbsp;Awesome) are served from <strong>kalanera.gr</strong> itself. Your browser does not connect to Google&nbsp;Fonts or a CDN for them.</p>
+    <p>Fonts (Inter, Literata, Kalam) and icons (Font&nbsp;Awesome) are served from <strong>kalanera.gr</strong> itself. Your browser does not connect to Google&nbsp;Fonts or a CDN for them.</p>
 
     <h2>11. Legal bases &amp; rights (EEA/UK overview)</h2>
     <p>Where GDPR/UK GDPR applies, we rely on appropriate grounds such as <strong>legitimate interests</strong> (secure operation, aggregated statistics, product improvement) and, where required, <strong>consent</strong> for non-essential cookies or similar technologies — in line with national guidance (e.g. cookie rules for analytics). You may have rights of access, rectification, erasure, restriction, portability, and objection; contact <a href="mailto:info@kanteklik.nl">info@kanteklik.nl</a>. You may also lodge a complaint with your supervisory authority.</p>
