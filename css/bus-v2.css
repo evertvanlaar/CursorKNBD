@@ -182,3 +182,11 @@ html[lang="el"] .v2.bus-page-poc .bus-container--full .bus-timeline__item--next:
 .v2.bus-page-poc .bus-next-inline:has(.bus-skeleton){min-height:134px}
 .v2.bus-page-poc #bus-next-container .bus-skeleton{height:107px}
 .v2.bus-page-poc #bus-full-container:has(.bus-skeleton){min-height:255px}
+/* Stap 8j: dagdelen als kopje, bustijden ingesprongen met een lijn (zoals Evenementen en Vluchten). */
+.v2.bus-page-poc .bus-container--full .bus-timeline__section-head{display:flex!important;align-items:baseline;justify-content:flex-start;gap:10px;margin:18px 0 2px!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.v2.bus-page-poc .bus-container--full .bus-timeline__section:first-child .bus-timeline__section-head{margin-top:6px!important}
+.v2.bus-page-poc .bus-container--full .bus-timeline__section-title{font-family:var(--v2-head)!important;font-size:17px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:var(--v2-ink)!important}
+.v2.bus-page-poc .bus-container--full .bus-timeline__section-range{font-size:13px!important;font-weight:500!important;color:var(--v2-slate)!important}
+.v2.bus-page-poc .bus-container--full .bus-timeline__item{margin-left:7px!important;padding-left:18px!important;border-left:2px solid var(--v2-line)!important}
+.v2.bus-page-poc .bus-container--full .bus-timeline__item--band-now{border-left-color:var(--v2-gulf)!important}
+.v2.bus-page-poc .bus-container--full .bus-timeline__item--next{box-shadow:none!important;padding-left:18px!important;grid-template-columns:64px minmax(0,1fr)!important}

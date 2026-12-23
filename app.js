@@ -3816,7 +3816,7 @@ function busTimeBandAnchorId(bandKey) {
     return `bus-timeband-${String(bandKey || '').toLowerCase()}`;
 }
 
-function busTimelineTimeSectionHtml(bandKey) {
+function busTimelineTimeSectionHtml(bandKey, isNow = false) {
     const titles = { morning: 'timeBandMorning', midday: 'timeBandMidday', evening: 'timeBandEvening', night: 'timeBandNight' };
     const ranges = { morning: 'timeBandMorningRange', midday: 'timeBandMiddayRange', evening: 'timeBandEveningRange', night: 'timeBandNightRange' };
     const tk = titles[bandKey];
@@ -3828,7 +3828,7 @@ function busTimelineTimeSectionHtml(bandKey) {
     const sectionAria = busEscapeHtml(`${titlePlain} · ${rangePlain}`);
     const title = busEscapeHtml(titlePlain);
     const range = busEscapeHtml(rangePlain);
-    return `<li class="bus-timeline__section" id="${anchorId}" aria-label="${sectionAria}"><div class="bus-timeline__section-head" aria-hidden="true"><span class="bus-timeline__section-title">${title}</span><span class="bus-timeline__section-range">${range}</span></div></li>`;
+    return `<li class="bus-timeline__section${isNow ? ' bus-timeline__section--now' : ''}" id="${anchorId}" aria-label="${sectionAria}"><div class="bus-timeline__section-head" aria-hidden="true"><span class="bus-timeline__section-title">${title}</span><span class="bus-timeline__section-range">${range}</span></div></li>`;
 }
 
 function busTimelineTimeBandAllLabel() {
@@ -4763,7 +4763,9 @@ function busRenderTimelineList(container, buses, {
     const useTimeSections = timeSections !== false
         && !nextPreview
         && list.length > 1
-        && String(activeTimeBand || '') !== 'all';
+        && (String(activeTimeBand || '') !== 'all' || document.body.classList.contains('v2'));
+    // Stap 8j: in het nieuwe ontwerp ook bij "Alles" kopjes per dagdeel; vandaag krijgt het huidige dagdeel een blauwe lijn.
+    const nowBand = useTimeSections && off === 0 ? busTimeBandForNowAthens() : null;
     let lastBand = null;
     const bandsSeen = [];
     const itemFragments = [];
@@ -4774,10 +4776,11 @@ function busRenderTimelineList(container, buses, {
             const band = busTimeBandForDeparture(rawDep);
             if (band !== lastBand) {
                 bandsSeen.push(band);
-                itemFragments.push(busTimelineTimeSectionHtml(band));
+                itemFragments.push(busTimelineTimeSectionHtml(band, band === nowBand));
                 lastBand = band;
             }
         }
+        const inNowBand = nowBand !== null && busTimeBandForDeparture(rawDep) === nowBand;
         const dep = busEscapeHtml(bus.departure);
         const stopsPlain = busUnifiedDestinationsPlain(bus, dirKey);
         const stopsHtml = nextPreview ? '' : busUnifiedDestinationsHtml(bus, dirKey);
@@ -4814,7 +4817,7 @@ function busRenderTimelineList(container, buses, {
             ? `<span class="bus-timeline__badge-row">${nextBadgeBodyHtml}${etaTimelineHtml}</span>`
             : '';
         itemFragments.push(`
-            <li class="bus-timeline__item${isNext ? ' bus-timeline__item--next' : ''}${isLast ? ' bus-timeline__item--last' : ''}" aria-label="${itemAria}">
+            <li class="bus-timeline__item${inNowBand ? ' bus-timeline__item--band-now' : ''}${isNext ? ' bus-timeline__item--next' : ''}${isLast ? ' bus-timeline__item--last' : ''}" aria-label="${itemAria}">
                 <div class="bus-timeline__axis" aria-hidden="true">
                     <span class="bus-timeline__dot"></span>
                     ${isLast ? '' : '<span class="bus-timeline__stem"></span>'}
