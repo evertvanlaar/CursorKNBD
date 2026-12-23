@@ -138,4 +138,4 @@ export function v2Footer({ el = false, prefix = '' }) {
 }
 
 /** Scriptje in <head>: zet licht/donker vóór de eerste weergave (alleen op pagina's die donker aankunnen). */
-export const V2_THEME_SCRIPT = `<script>try{var p=localStorage.getItem('kalanera_theme')||'dark';document.documentElement.setAttribute('data-theme',p==='dark'||(p==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light')}catch(e){}</script>`;
+export const V2_THEME_SCRIPT = `<script>try{var p=localStorage.getItem('kalanera_theme')||'auto';document.documentElement.setAttribute('data-theme',p==='dark'||(p==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light')}catch(e){}</script>`;
