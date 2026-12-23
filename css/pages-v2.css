@@ -79,3 +79,7 @@ body.v2.page-text,body.v2.page-tform,body.v2.page-install-landing{background:var
 .v2.page-text .legal-page .legal-note{margin-top:28px!important;padding-top:14px!important;border-top:1px solid var(--v2-line);font-size:14px!important;color:var(--v2-slate)!important}
 .v2.page-install-landing .install-landing-help,.v2.page-install-landing .install-landing-btn-primary{width:100%!important;max-width:none!important;box-sizing:border-box}
 .v2 .tf-v2 .t-form-embed,.v2 .tf-v2 .t-form-embed-inner{width:100%!important;max-width:none!important;box-sizing:border-box}
+/* De Google Play-QR heeft zelf 10% witte rand (de iPhone-QR niet): op deze pagina wegvallen in het witte kader, zodat beide codes even groot zijn.
+   Het kader houdt 10px wit eromheen als rustzone. 492/396 ≈ 1,242. */
+.v2.page-install-landing .install-landing-qr-frame{overflow:hidden}
+.v2.page-install-landing .install-landing-qr-tile--android .install-landing-qr-frame img{transform:scale(1.242)}
