@@ -2940,12 +2940,32 @@ function wireShareButtons() {
     });
 }
 
+/** Nieuw ontwerp (stap 8): pagina's met <header data-v2-share> krijgen de deelknop rechts naast de titel. */
+function initV2HeadShareButton() {
+    const head = document.querySelector('header[data-v2-share]');
+    if (!head || head.querySelector('.share-btn')) return;
+    const { title, text, url } = getCurrentPageSharePayload();
+    const label = currentLang === 'el' ? 'Κοινοποίηση' : 'Share';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'share-btn share-btn--v2-head';
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('title', label);
+    btn.dataset.shareTitle = title;
+    btn.dataset.shareText = text;
+    btn.dataset.shareUrl = url;
+    btn.dataset.shareSource = 'page_header';
+    btn.innerHTML = '<i class="fa-solid fa-share-nodes" aria-hidden="true"></i>';
+    head.prepend(btn);
+}
+
 function initPageHeaderShareButton() {
     if (document.body.classList.contains('page-home-hub')) return;
     if (document.body.classList.contains('biz-detail-page')) return;
 
     const headMain = document.querySelector('.flights-page-head .flights-page-head-main');
-    if (!headMain || headMain.querySelector('.share-btn--page-head')) return;
+    if (!headMain) { initV2HeadShareButton(); return; }
+    if (headMain.querySelector('.share-btn--page-head')) return;
 
     const badge = headMain.querySelector('.flights-iata-badge');
     if (!badge) return;

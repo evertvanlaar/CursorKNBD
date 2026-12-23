@@ -187,3 +187,9 @@ html[data-theme="dark"] .v2 .v2-footer__group a:hover,html[data-theme="dark"] .v
 @keyframes v2-sc-light{from{opacity:.12}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.v2 .v2-scene .sc-move,.v2 .v2-scene .sc-light{animation:none}}
 @media (max-width:767px){.v2 .v2-scene{margin:10px 0 14px}}
+/* Stap 8: deelknop rechtsboven in de kop van de nieuwe pagina's (zelfde stijl als de buspagina) */
+.v2 header[data-v2-share]{position:relative;padding-right:56px}
+.v2 .share-btn--v2-head{position:absolute;top:2px;right:0;left:auto;z-index:2;display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid var(--v2-line);background:transparent;color:var(--v2-ink);font-size:15px;cursor:pointer;box-shadow:none}
+.v2 .share-btn--v2-head:focus-visible{outline:2px solid var(--v2-olive);outline-offset:2px}
+@media (hover:hover){.v2 .share-btn--v2-head:hover{background:var(--v2-stone)}}
+.v2 .share-btn--v2-head i{font-size:15px;color:var(--v2-ink)}

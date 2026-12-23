@@ -43,3 +43,7 @@ body.v2.page-guide{background:var(--v2-bg)!important;background-image:none!impor
   .guide-title{font-size:36px}
   .guide-groups{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;align-items:start}
 }
+/* deelknop: binnen de kop-marges van de gids */
+.v2 .guide-head[data-v2-share]{padding-right:72px}
+.v2 .guide-head .share-btn--v2-head{top:22px;right:16px}
+@media (min-width:768px){.v2 .guide-head .share-btn--v2-head{top:26px}}
