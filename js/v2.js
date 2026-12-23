@@ -180,8 +180,19 @@
         text: 'We use one analytics cookie (Google Analytics) to see how the guide is used. It stays off until you accept.',
         privacy: 'Privacy', accept: 'Accept', reject: 'Reject', cookies: 'Cookies'
     };
+    // Na een weigering vragen we het na 12 maanden opnieuw; een akkoord blijft gelden tot de gebruiker het wijzigt.
+    const CONSENT_AT = 'kalanera_consent_at';
+    const REASK_MS = 365 * 24 * 60 * 60 * 1000;
     function readConsent() {
-        try { const v = localStorage.getItem(CONSENT_KEY); return v === 'granted' || v === 'denied' ? v : null; } catch (e) { return null; }
+        try {
+            const v = localStorage.getItem(CONSENT_KEY);
+            if (v === 'granted') return v;
+            if (v !== 'denied') return null;
+            const at = Number(localStorage.getItem(CONSENT_AT));
+            if (!at) { localStorage.setItem(CONSENT_AT, String(Date.now())); return v; } // weigering van voor deze regel: telt vanaf nu
+            if (Date.now() - at > REASK_MS) { localStorage.removeItem(CONSENT_KEY); localStorage.removeItem(CONSENT_AT); return null; }
+            return v;
+        } catch (e) { return null; }
     }
     function clearGaCookies() {
         const host = location.hostname.replace(/^www\./, '');
@@ -190,7 +201,7 @@
         });
     }
     function chooseConsent(v) {
-        try { localStorage.setItem(CONSENT_KEY, v); } catch (e) { /* */ }
+        try { localStorage.setItem(CONSENT_KEY, v); localStorage.setItem(CONSENT_AT, String(Date.now())); } catch (e) { /* */ }
         if (v === 'granted') {
             if (typeof window.knLoadGa === 'function') window.knLoadGa();
         } else {

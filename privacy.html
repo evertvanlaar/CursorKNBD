@@ -15,9 +15,9 @@
     <link rel="manifest" href="/manifest.json">
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <script>try{var p=localStorage.getItem('kalanera_theme')||'auto';document.documentElement.setAttribute('data-theme',p==='dark'||(p==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light')}catch(e){}</script>
-    <link id="main-stylesheet" rel="stylesheet" href="style.css?v=3.2.4">
-    <link rel="stylesheet" href="css/v2.css?v=3.2.4">
-    <link rel="stylesheet" href="css/pages-v2.css?v=3.2.4">
+    <link id="main-stylesheet" rel="stylesheet" href="style.css?v=3.2.5">
+    <link rel="stylesheet" href="css/v2.css?v=3.2.5">
+    <link rel="stylesheet" href="css/pages-v2.css?v=3.2.5">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
@@ -79,7 +79,7 @@
     <h2>3. Analytics &amp; measurement (browser)</h2>
     <h3>3.1 Google Analytics&nbsp;4</h3>
     <p>Most pages can use <strong>Google Analytics&nbsp;4</strong>, operated by <strong>Google</strong>, to see in aggregate how the guide is used (for example which pages are visited and which buttons are tapped). Google Analytics sets cookies (<code>_ga</code>, <code>_ga_*</code>) and processes usage-related data under Google’s policies; see Google’s privacy documentation for retention, regional controllers, and available controls.</p>
-    <p><strong>Only with your consent.</strong> On your first visit a notice asks whether you accept the analytics cookie. Until you choose <strong>Accept</strong>, Google Analytics is not loaded and no analytics cookies are set. Advertising features (ad storage, ad personalisation) stay switched off in all cases. If you choose <strong>Reject</strong>, nothing is loaded; if you later withdraw consent, we stop analytics and remove the analytics cookies from your device.</p>
+    <p><strong>Only with your consent.</strong> On your first visit a notice asks whether you accept the analytics cookie. Until you choose <strong>Accept</strong>, Google Analytics is not loaded and no analytics cookies are set. Advertising features (ad storage, ad personalisation) stay switched off in all cases. If you choose <strong>Reject</strong>, nothing is loaded and we ask again after 12 months; if you later withdraw consent, we stop analytics and remove the analytics cookies from your device.</p>
     <p>You can change your choice at any time via <strong>Cookies</strong> in the footer, in the mobile “More” sheet, or here: <button type="button" class="legal-consent-btn" data-kn-consent>Change cookie choice</button></p>
 
     <h2>4. Application telemetry</h2>
@@ -109,7 +109,7 @@
     <p>On narrow viewports the bottom bar includes a <strong>More</strong> action that opens a sheet of shortcuts (e.g. Pelion guide hub, flights, events, walking resources, useful numbers, install prompt, Facebook, email, privacy). Content is assembled in the browser from the same script bundle as other pages; internal links are adjusted when you are viewing a page under <code>/business/</code> so you stay on the correct origin.</p>
 
     <h2>8. Local storage on your device</h2>
-    <p>The app uses <strong>browser localStorage</strong> and <strong>PWA / service-worker caches</strong> so content loads faster and parts of the directory or bus views can work offline. Typical categories stored locally include UI preferences (such as light or dark theme, directory layout, and the sort or filter you chose on the events and flights pages), favourites, cached snapshots of listings, timetables and the weather with refresh timestamps, bus-screen choices, markers linked to version reporting, and your cookie choice for analytics (<code>kalanera_consent</code>: accepted or rejected).</p>
+    <p>The app uses <strong>browser localStorage</strong> and <strong>PWA / service-worker caches</strong> so content loads faster and parts of the directory or bus views can work offline. Typical categories stored locally include UI preferences (such as light or dark theme, directory layout, and the sort or filter you chose on the events and flights pages), favourites, cached snapshots of listings, timetables and the weather with refresh timestamps, bus-screen choices, markers linked to version reporting, and your cookie choice for analytics (<code>kalanera_consent</code>: accepted or rejected, with the date of your choice in <code>kalanera_consent_at</code>).</p>
     <p>Favourites stay on your device.</p>
     <p><strong>Language choice:</strong> English and Greek are separate HTML pages; switching language is normal navigation.</p>
     <p>You can clear site data via browser or installed-app settings.</p>
@@ -183,8 +183,8 @@
     </div>
 </footer>
 
-<script src="app.js?v=3.2.4"></script>
-<script src="js/v2.js?v=3.2.4"></script>
+<script src="app.js?v=3.2.5"></script>
+<script src="js/v2.js?v=3.2.5"></script>
 
 <nav class="bottom-nav" aria-label="Primary">
     <div class="bottom-nav-inner">
