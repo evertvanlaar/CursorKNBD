@@ -2,16 +2,8 @@
 <html lang="en">
 <head>
     
-    <!-- Google tag (gtag.js) -->
-        <!-- Analytics pas na het laden, zodat de hoofdfoto voorrang krijgt (8a-5) -->
-        <script>addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-12LDX13JG6';document.head.appendChild(s)},0)})</script>
-        <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-
-        gtag('config', 'G-12LDX13JG6');
-    </script>
+    <!-- Google Analytics pas na toestemming (cookiemelding, js/v2.js); na het laden, zodat de hoofdfoto voorrang krijgt -->
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){if(window.__knGa)dataLayer.push(arguments)}window.knLoadGa=function(){if(window.__knGa)return;window.__knGa=1;gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});gtag('js',new Date());gtag('config','G-12LDX13JG6');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-12LDX13JG6';document.head.appendChild(s)};try{if(localStorage.getItem('kalanera_consent')==='granted')addEventListener('load',function(){setTimeout(window.knLoadGa,0)})}catch(e){}</script>
 
     <script type="application/ld+json">
         {
@@ -75,9 +67,9 @@
     
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <script>try{var p=localStorage.getItem('kalanera_theme')||'auto';document.documentElement.setAttribute('data-theme',p==='dark'||(p==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light')}catch(e){}</script>
-    <link id="main-stylesheet" rel="stylesheet" href="style.css?v=3.2.3">
-    <link rel="stylesheet" href="css/v2.css?v=3.2.3">
-    <link rel="stylesheet" href="css/pages-v2.css?v=3.2.3">
+    <link id="main-stylesheet" rel="stylesheet" href="style.css?v=3.2.4">
+    <link rel="stylesheet" href="css/v2.css?v=3.2.4">
+    <link rel="stylesheet" href="css/pages-v2.css?v=3.2.4">
     <link rel="manifest" href="/manifest.json">
 
     <link rel="icon" type="image/png" href="favicon.png">
@@ -190,8 +182,8 @@
     </div>
 </footer>
 
-<script src="app.js?v=3.2.3"></script>
-<script src="js/v2.js?v=3.2.3"></script>
+<script src="app.js?v=3.2.4"></script>
+<script src="js/v2.js?v=3.2.4"></script>
 
 <nav class="bottom-nav" aria-label="Primary">
     <div class="bottom-nav-inner">

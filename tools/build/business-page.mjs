@@ -6,6 +6,7 @@
  */
 
 import { v2Nav, v2Footer, v2LangLabel } from './v2-chrome.mjs';
+import { CONSENT_COMMENT, CONSENT_GA_SCRIPT } from './consent-ga.mjs';
 
 let SITE_ORIGIN = 'https://kalanera.gr';
 
@@ -255,7 +256,6 @@ export function renderBusinessPages(row, { origin, appVersion, focus = null, pre
 
   const generateHTML = (name, isGreek) => {
     const lang = isGreek ? 'el' : 'en';
-    const gtagId = 'G-12LDX13JG6';
 
     const summaryRaw = isGreek ? biz.Summary_el_imp : biz.Summary_en_imp;
     const summary = summaryRaw && String(summaryRaw).trim() !== '' && summaryRaw !== '-' ? String(summaryRaw).trim() : '';
@@ -420,8 +420,7 @@ export function renderBusinessPages(row, { origin, appVersion, focus = null, pre
 ${siteLangScript}  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#4a6c4a">
-${preview ? '  <meta name="robots" content="noindex, nofollow">\n' : ''}  <!-- Analytics pas na het laden, zodat de hoofdfoto voorrang krijgt (8a-5) -->\n  <script>addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${gtagId}';document.head.appendChild(s)},0)})</script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gtagId}');</script>
+${preview ? '  <meta name="robots" content="noindex, nofollow">\n' : ''}  ${CONSENT_COMMENT}\n  ${CONSENT_GA_SCRIPT}
   <title>${escapeHtml(pageTitle)}</title>
   <meta name="description" content="${escapeHtml(metaDescPlain)}">
   <link rel="canonical" href="${pageUrl}">

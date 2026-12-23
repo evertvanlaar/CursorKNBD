@@ -89,3 +89,6 @@ body.v2.page-text,body.v2.page-tform,body.v2.page-install-landing{background:var
 .v2.page-install-landing .install-landing-done p > i:first-child{position:absolute;left:0;top:4px;color:var(--v2-olive)!important}
 .v2.page-install-landing .install-landing-done strong{font-weight:600}
 .v2.page-install-landing .install-landing-done + .install-landing-home-wrap,.v2.page-install-landing .install-landing-done:not([hidden]) ~ .install-landing-home-wrap{margin-top:18px}
+/* Cookiemelding: knop 'Change cookie choice' in de privacytekst */
+.legal-consent-btn{display:inline-flex;align-items:center;min-height:40px;margin:4px 0 0;padding:0 14px;border-radius:var(--v2-r-ctl);border:1.5px solid var(--v2-olive);background:transparent;color:var(--v2-ink);font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.legal-consent-btn:focus-visible{outline:2px solid var(--v2-olive);outline-offset:2px}

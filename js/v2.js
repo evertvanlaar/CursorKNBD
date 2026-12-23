@@ -169,6 +169,64 @@
     }
     applyTheme();
 
+    // ---------------------------------------------------------------- cookiemelding
+    // Google Analytics laadt pas na 'Accept' (zie tools/build/consent-ga.mjs voor het script in de <head>).
+    // Keuze in localStorage; later te wijzigen via 'Cookies' in de voettekst, het More-menu en de privacypagina.
+    const CONSENT_KEY = 'kalanera_consent';
+    const C = EL ? {
+        text: 'Χρησιμοποιούμε ένα cookie στατιστικών (Google Analytics) για να βλέπουμε πώς χρησιμοποιείται ο οδηγός. Μένει ανενεργό μέχρι να το αποδεχτείτε.',
+        privacy: 'Απόρρητο', accept: 'Αποδοχή', reject: 'Απόρριψη', cookies: 'Cookies'
+    } : {
+        text: 'We use one analytics cookie (Google Analytics) to see how the guide is used. It stays off until you accept.',
+        privacy: 'Privacy', accept: 'Accept', reject: 'Reject', cookies: 'Cookies'
+    };
+    function readConsent() {
+        try { const v = localStorage.getItem(CONSENT_KEY); return v === 'granted' || v === 'denied' ? v : null; } catch (e) { return null; }
+    }
+    function clearGaCookies() {
+        const host = location.hostname.replace(/^www\./, '');
+        document.cookie.split('; ').map((c) => c.split('=')[0]).filter((n) => n === '_ga' || n.startsWith('_ga_')).forEach((n) => {
+            [`; domain=.${host}`, `; domain=${host}`, ''].forEach((d) => { document.cookie = `${n}=; Max-Age=0; path=/${d}`; });
+        });
+    }
+    function chooseConsent(v) {
+        try { localStorage.setItem(CONSENT_KEY, v); } catch (e) { /* */ }
+        if (v === 'granted') {
+            if (typeof window.knLoadGa === 'function') window.knLoadGa();
+        } else {
+            if (window.__knGa && typeof window.gtag === 'function') window.gtag('consent', 'update', { analytics_storage: 'denied' });
+            clearGaCookies();
+        }
+        document.querySelectorAll('.kn-consent').forEach((x) => x.remove());
+    }
+    function openConsent() {
+        if (document.querySelector('.kn-consent')) return;
+        const box = document.createElement('div');
+        box.className = 'kn-consent';
+        box.setAttribute('role', 'region');
+        box.setAttribute('aria-label', C.cookies);
+        box.innerHTML = `<p>${C.text} <a href="/privacy${EL ? '-el' : ''}.html">${C.privacy}</a></p>
+            <div class="kn-consent__actions"><button type="button" class="kn-consent__btn" data-consent="denied">${C.reject}</button><button type="button" class="kn-consent__btn" data-consent="granted">${C.accept}</button></div>`;
+        box.addEventListener('click', (e) => { const b = e.target.closest('[data-consent]'); if (b) chooseConsent(b.dataset.consent); });
+        document.body.appendChild(box);
+    }
+    // Knoppen 'Cookies' (voettekst, More-menu, privacypagina) openen de keuze opnieuw
+    document.addEventListener('click', (e) => {
+        const t = e.target.closest('[data-kn-consent]');
+        if (!t) return;
+        e.preventDefault();
+        if (t.closest('.more-sheet')) { const close = document.querySelector('.more-sheet-close'); if (close) close.click(); }
+        openConsent();
+    });
+    const footLinks = document.querySelector('.v2-footer__links');
+    if (footLinks && !footLinks.querySelector('[data-kn-consent]')) {
+        const li = document.createElement('li');
+        li.innerHTML = `<button type="button" class="v2-footer__cookies" data-kn-consent>${C.cookies}</button>`;
+        const social = footLinks.querySelector('.footer-column');
+        footLinks.insertBefore(li, social || null);
+    }
+    if (readConsent() === null && !/\/offline\.html$/.test(location.pathname)) openConsent();
+
     // ---------------------------------------------------------------- start
     const wxOpen = $('weather-open');
     if (wxOpen) wxOpen.addEventListener('click', (e) => { e.preventDefault(); openWeather(); });

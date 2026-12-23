@@ -860,7 +860,7 @@ function rewriteDomPixImagesToSameOrigin(root = document) {
 }
 
 // --- STAP 2: VERSIE-BEHEER (SLECHTS OP 1 PLEK AANPASSEN) ---
-const APP_VERSION = '3.2.3'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
+const APP_VERSION = '3.2.4'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
 let CURRENT_APP_VERSION = APP_VERSION; 
 
 if ('serviceWorker' in navigator) {
@@ -1504,6 +1504,15 @@ function syncInstallMenuItemLabel() {
         if (typeof window.triggerManualInstall === 'function') window.triggerManualInstall(e);
     };
     enableInstallMenuItem();
+}
+
+/** Cookiemelding: huidige keuze voor Analytics, als bijtekst bij 'Cookies' in het More-menu. */
+function getConsentStateLabel(isEl) {
+    let v = null;
+    try { v = localStorage.getItem('kalanera_consent'); } catch (e) { /* ignore */ }
+    if (v === 'granted') return isEl ? 'Στατιστικά: ενεργά' : 'Analytics: on';
+    if (v === 'denied') return isEl ? 'Στατιστικά: ανενεργά' : 'Analytics: off';
+    return isEl ? 'Επιλέξτε' : 'Choose';
 }
 
 function getMoreInstallSectionHtml() {
@@ -6932,6 +6941,10 @@ function renderMoreSheetContent(options) {
                 <a href="${pathPrefix}${privacyHref}">
                     <span class="more-link-leading"><i class="fa-solid fa-user-shield"></i><span class="more-link-label">${labels.privacy}</span></span>
                 </a>
+                <button type="button" data-kn-consent>
+                    <span class="more-link-leading"><i class="fa-solid fa-check-circle"></i><span class="more-link-label">Cookies</span></span>
+                    <small>${getConsentStateLabel(isEl)}</small>
+                </button>
             </div>
         </section>
 
