@@ -83,3 +83,9 @@ body.v2.page-text,body.v2.page-tform,body.v2.page-install-landing{background:var
    Het kader houdt 10px wit eromheen als rustzone. 492/396 ≈ 1,242. */
 .v2.page-install-landing .install-landing-qr-frame{overflow:hidden}
 .v2.page-install-landing .install-landing-qr-tile--android .install-landing-qr-frame img{transform:scale(1.242)}
+/* "Al geïnstalleerd": compact, vinkje links */
+.v2.page-install-landing .install-landing-done{max-width:none!important;margin:0!important;padding:14px 16px!important;text-align:left!important}
+.v2.page-install-landing .install-landing-done p{position:relative;padding-left:28px!important;margin:0!important;font-size:16px!important;line-height:1.5!important;color:var(--v2-ink)!important;text-align:left!important}
+.v2.page-install-landing .install-landing-done p > i:first-child{position:absolute;left:0;top:4px;color:var(--v2-olive)!important}
+.v2.page-install-landing .install-landing-done strong{font-weight:600}
+.v2.page-install-landing .install-landing-done + .install-landing-home-wrap,.v2.page-install-landing .install-landing-done:not([hidden]) ~ .install-landing-home-wrap{margin-top:18px}

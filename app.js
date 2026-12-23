@@ -7388,6 +7388,14 @@ function applyInstallPlatformUi() {
 
     const ready = document.getElementById('install-landing-ready');
     const done = document.getElementById('install-landing-done');
+    // Stap 8l: staat de app er al op, dan is "zonder installeren" niet logisch; de link wordt "Naar de gids".
+    const homeLink = document.querySelector('.install-landing-home');
+    if (homeLink) {
+        if (!homeLink.dataset.origHtml) homeLink.dataset.origHtml = homeLink.innerHTML;
+        homeLink.innerHTML = platform === 'installed'
+            ? '<i class="fa-solid fa-compass" aria-hidden="true"></i> ' + (currentLang === 'el' ? 'Μετάβαση στον οδηγό' : 'Go to the guide')
+            : homeLink.dataset.origHtml;
+    }
     if (ready) {
         if (platform === 'installed') {
             ready.hidden = true;
