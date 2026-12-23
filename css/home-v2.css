@@ -132,8 +132,8 @@ html[data-theme="dark"] .home-v2 .hub-filter-scroll .loc-btn.active:not(.loc-btn
   .home-v2 .v2-today__row{justify-content:flex-end}
 }
 @media (max-width:1023px){
-  /* Busvakje iets breder (langere teksten, zoals 'Λεωφορείο για Βόλο'), label altijd op één regel */
-  .home-v2 .v2-today{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,1fr)}
+  /* Drie even brede vakjes; label altijd op één regel */
+  .home-v2 .v2-today{grid-template-columns:repeat(3,minmax(0,1fr))}
   .home-v2 .v2-today__label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 }
 @media (max-width:380px){

@@ -1,4 +1,4 @@
-/* version 3.2.1 — stijl alleen voor de buspagina's (bus.html, bus-el.html). Hier wijzigen: deze regels staan sinds 3.1.158 niet meer in style.css (gesplitst met CursorKNBD-intern/tools/css/split-css.mjs). */
+/* version 3.2.2 — stijl alleen voor de buspagina's (bus.html, bus-el.html). Hier wijzigen: deze regels staan sinds 3.1.158 niet meer in style.css (gesplitst met CursorKNBD-intern/tools/css/split-css.mjs). */
 
 .bus-section{margin:16px auto 18px auto;max-width:1040px;background:var(--kn-white);border:1px solid rgba(15,23,42,0.08);border-radius:18px;padding:20px 12px 14px;box-shadow:0 10px 30px rgba(2,6,23,0.06);overflow:visible;position:relative}
 .bus-section > .bus-page-heading:first-child{margin-top:0;margin-bottom:0}
