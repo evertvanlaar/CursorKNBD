@@ -276,9 +276,9 @@ async function warmOffline() {
   // Tweede ronde: afbeeldingen die in de pagina's stonden.
   jobs.push(...laterImages);
   await Promise.all(Array.from({ length: WARM_CONCURRENCY }, worker));
-  // Lettertypen uit style.css: eigen /fonts/*.woff2 (sinds 3.1.157).
+  // Lettertypen uit style.css en css/v2.css (Literata, stap 8): eigen /fonts/*.woff2 (sinds 3.1.157).
   try {
-    const css = await fetch(`/style.css?v=${VERSION}`).then((x) => x.text());
+    const css = (await Promise.all([`/style.css?v=${VERSION}`, `/css/v2.css?v=${VERSION}`].map((u) => fetch(u).then((x) => x.text()).catch(() => '')))).join('\n');
     const ext = await caches.open(EXT_CACHE);
     for (const font of new Set([...css.matchAll(/url\(\s*['"]?(\/fonts\/[^'")]+\.woff2)['"]?\s*\)/g)].map((m) => m[1]))) {
       const res = await fetch(font, { cache: 'no-cache' }).catch(() => null);

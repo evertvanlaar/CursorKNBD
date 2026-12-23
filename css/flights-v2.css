@@ -112,3 +112,5 @@ body.v2.page-flights{background:var(--v2-bg)!important;background-image:none!imp
 .flights-v2 .flights-schedule-table--mode-arriving,.flights-v2 .flights-schedule-table--mode-departing{width:742px}
 .flights-v2 .flights-th-route{width:300px}
 .flights-v2 .flights-schedule-table th,.flights-v2 .flights-schedule-table td{box-sizing:border-box}
+/* Ruimte vasthouden tijdens het laden, zodat de luchthavenregel eronder niet verspringt (CLS). */
+.flights-v2 #flights-root:has(> .fl-status--loading:only-child){min-height:620px}
