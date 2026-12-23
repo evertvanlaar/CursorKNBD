@@ -20,12 +20,14 @@
     <meta name="theme-color" content="#4a6c4a">
     <link rel="manifest" href="/manifest.json">
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script>try{var p=localStorage.getItem('kalanera_theme')||'dark';document.documentElement.setAttribute('data-theme',p==='dark'||(p==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light')}catch(e){}</script>
     <link id="main-stylesheet" rel="stylesheet" href="style.css?v=3.1.169">
     <link rel="stylesheet" href="css/v2.css?v=3.1.169">
+    <link rel="stylesheet" href="css/useful-numbers-v2.css?v=3.1.169">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
-<body class="v2">
+<body class="page-useful-numbers v2 v2-dark">
 
 <div id="offline-indicator" class="offline-banner" style="display: none;">
     <i class="fa fa-plane"></i> You are currently browsing offline. Data is loaded from cache.
@@ -63,162 +65,42 @@
     </nav>
 </header>
 
-<main class="sheet-data-page flights-page useful-numbers-page" id="top">
-    <header class="flights-page-head">
-        <div class="flights-page-head-main">
-            <h1 class="flights-page-title"><i class="fa-solid fa-phone" aria-hidden="true"></i> Useful numbers</h1>
-            <p class="flights-iata-badge"><abbr title="Kala Nera area &amp; Greece">GR</abbr></p>
-        </div>
-        <p class="flights-page-kicker">Kala Nera <span class="flights-kicker-sep" aria-hidden="true">·</span> Pelion &amp; national</p>
-        <p class="flights-page-lead flights-page-lead--desktop">Tap a number to start a call. Short codes (three digits) are the usual emergency and service numbers in Greece when you are on a Greek network.</p>
-        <p class="flights-page-lead flights-page-lead--mobile">Tap a number to call.</p>
+<main class="un-v2" id="top">
+    <header class="un-head">
+        <h1 class="un-title">Useful numbers</h1>
+        <p class="un-lead">Tap a number to call. The short three-digit numbers are the Greek emergency and service lines.</p>
     </header>
 
-    <section id="local-numbers" class="useful-numbers-section">
-        <div class="flights-stack useful-numbers-stack" aria-label="Local numbers (compact view)">
-            <div class="flights-day-group">
-                <h2 class="flights-day-heading">Local (Kala Nera area)</h2>
-                <article class="flights-card useful-numbers-card">
-                    <div class="useful-numbers-card-row">
-                        <span class="useful-numbers-card-label">Pharmacy (Kala Nera)</span>
-                        <a class="useful-numbers-card-call" href="tel:+302423022385" aria-label="Call +30 24230 22385">
-                            <span class="useful-numbers-call-ico" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
-                            <span class="useful-numbers-call-num">+30&nbsp;24230&nbsp;22385</span>
-                        </a>
-                    </div>
-                </article>
-                <article class="flights-card useful-numbers-card">
-                    <div class="useful-numbers-card-row">
-                        <span class="useful-numbers-card-label">Doctor (Kala Nera)</span>
-                        <a class="useful-numbers-card-call" href="tel:+302423023152" aria-label="Call +30 24230 23152">
-                            <span class="useful-numbers-call-ico" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
-                            <span class="useful-numbers-call-num">+30&nbsp;24230&nbsp;23152</span>
-                        </a>
-                    </div>
-                </article>
-                <article class="flights-card useful-numbers-card">
-                    <div class="useful-numbers-card-row">
-                        <span class="useful-numbers-card-label">Pharmacy (Kato Gatzea)</span>
-                        <a class="useful-numbers-card-call" href="tel:+302423022160" aria-label="Call +30 24230 22160">
-                            <span class="useful-numbers-call-ico" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
-                            <span class="useful-numbers-call-num">+30&nbsp;24230&nbsp;22160</span>
-                        </a>
-                    </div>
-                </article>
-                <article class="flights-card useful-numbers-card">
-                    <div class="useful-numbers-card-row">
-                        <span class="useful-numbers-card-label">Police office (Milies)</span>
-                        <a class="useful-numbers-card-call" href="tel:+302423086222" aria-label="Call +30 24230 86222">
-                            <span class="useful-numbers-call-ico" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
-                            <span class="useful-numbers-call-num">+30&nbsp;24230&nbsp;86222</span>
-                        </a>
-                    </div>
-                </article>
-                <article class="flights-card useful-numbers-card">
-                    <div class="useful-numbers-card-row">
-                        <span class="useful-numbers-card-label">Veterinarian (Kala Nera)</span>
-                        <a class="useful-numbers-card-call" href="tel:+302423029157" aria-label="Call +30 24230 29157">
-                            <span class="useful-numbers-call-ico" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
-                            <span class="useful-numbers-call-num">+30&nbsp;24230&nbsp;29157</span>
-                        </a>
-                    </div>
-                </article>  
-                <article class="flights-card useful-numbers-card">
-                    <div class="useful-numbers-card-row">
-                        <span class="useful-numbers-card-label">Veterinarian (Koropi)</span>
-                        <a class="useful-numbers-card-call" href="tel:+302423022308" aria-label="Call +30 24230 22308">
-                            <span class="useful-numbers-call-ico" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
-                            <span class="useful-numbers-call-num">+30&nbsp;24230&nbsp;22308</span>
-                        </a>
-                    </div>
-                </article>                
-            </div>
-        </div>
+    <a class="un-sos" href="tel:112" aria-label="Call 112, emergency">
+        <span class="un-sos__ico" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
+        <span class="un-sos__text"><span class="un-sos__label">Emergency</span><span class="un-sos__num">112</span></span>
+    </a>
+    <p class="un-sos__note">Life-threatening? Call <strong>112</strong> or <strong>166</strong> (ambulance). Unsure? Call <strong>112</strong>.</p>
+
+    <section id="local-numbers" class="un-group" aria-labelledby="un-local-h">
+        <h2 class="un-group__title" id="un-local-h">Local (Kala Nera area)</h2>
+        <ul class="un-list">
+            <li><a class="un-row" href="tel:+302423022385" aria-label="Call +30 24230 22385, Pharmacy (Kala Nera)"><span class="un-row__label">Pharmacy (Kala Nera)</span><span class="un-row__num">+30&nbsp;24230&nbsp;22385</span><span class="un-row__ico" aria-hidden="true"><i class="fa-solid fa-phone"></i></span></a></li>
+            <li><a class="un-row" href="tel:+302423023152" aria-label="Call +30 24230 23152, Doctor (Kala Nera)"><span class="un-row__label">Doctor (Kala Nera)</span><span class="un-row__num">+30&nbsp;24230&nbsp;23152</span><span class="un-row__ico" aria-hidden="true"><i class="fa-solid fa-phone"></i></span></a></li>
+            <li><a class="un-row" href="tel:+302423022160" aria-label="Call +30 24230 22160, Pharmacy (Kato Gatzea)"><span class="un-row__label">Pharmacy (Kato Gatzea)</span><span class="un-row__num">+30&nbsp;24230&nbsp;22160</span><span class="un-row__ico" aria-hidden="true"><i class="fa-solid fa-phone"></i></span></a></li>
+            <li><a class="un-row" href="tel:+302423086222" aria-label="Call +30 24230 86222, Police office (Milies)"><span class="un-row__label">Police office (Milies)</span><span class="un-row__num">+30&nbsp;24230&nbsp;86222</span><span class="un-row__ico" aria-hidden="true"><i class="fa-solid fa-phone"></i></span></a></li>
+            <li><a class="un-row" href="tel:+302423029157" aria-label="Call +30 24230 29157, Veterinarian (Kala Nera)"><span class="un-row__label">Veterinarian (Kala Nera)</span><span class="un-row__num">+30&nbsp;24230&nbsp;29157</span><span class="un-row__ico" aria-hidden="true"><i class="fa-solid fa-phone"></i></span></a></li>
+            <li><a class="un-row" href="tel:+302423022308" aria-label="Call +30 24230 22308, Veterinarian (Koropi)"><span class="un-row__label">Veterinarian (Koropi)</span><span class="un-row__num">+30&nbsp;24230&nbsp;22308</span><span class="un-row__ico" aria-hidden="true"><i class="fa-solid fa-phone"></i></span></a></li>
+        </ul>
     </section>
 
-    <section id="emergency-numbers" class="useful-numbers-section">
-        <div class="flights-stack useful-numbers-stack" aria-label="Emergency numbers (compact view)">
-            <div class="flights-day-group">
-                <h2 class="flights-day-heading">Emergency &amp; national services</h2>
-                <article class="flights-card useful-numbers-card">
-                    <div class="useful-numbers-card-row">
-                        <span class="useful-numbers-card-label">Emergency</span>
-                        <a class="useful-numbers-card-call" href="tel:112" aria-label="Call 112">
-                            <span class="useful-numbers-call-ico" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
-                            <span class="useful-numbers-call-num">112</span>
-                        </a>
-                    </div>
-                </article>
-                <article class="flights-card useful-numbers-card">
-                    <div class="useful-numbers-card-row">
-                        <span class="useful-numbers-card-label">Ambulance — EKAB (medical emergency)</span>
-                        <a class="useful-numbers-card-call" href="tel:166" aria-label="Call 166">
-                            <span class="useful-numbers-call-ico" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
-                            <span class="useful-numbers-call-num">166</span>
-                        </a>
-                    </div>
-                </article>
-                <article class="flights-card useful-numbers-card">
-                    <div class="useful-numbers-card-row">
-                        <span class="useful-numbers-card-label">Police</span>
-                        <a class="useful-numbers-card-call" href="tel:100" aria-label="Call 100">
-                            <span class="useful-numbers-call-ico" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
-                            <span class="useful-numbers-call-num">100</span>
-                        </a>
-                    </div>
-                </article>
-                <article class="flights-card useful-numbers-card">
-                    <div class="useful-numbers-card-row">
-                        <span class="useful-numbers-card-label">Fire department</span>
-                        <a class="useful-numbers-card-call" href="tel:199" aria-label="Call 199">
-                            <span class="useful-numbers-call-ico" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
-                            <span class="useful-numbers-call-num">199</span>
-                        </a>
-                    </div>
-                </article>
-                <article class="flights-card useful-numbers-card">
-                    <div class="useful-numbers-card-row">
-                        <span class="useful-numbers-card-label">Coast guard</span>
-                        <a class="useful-numbers-card-call" href="tel:108" aria-label="Call 108">
-                            <span class="useful-numbers-call-ico" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
-                            <span class="useful-numbers-call-num">108</span>
-                        </a>
-                    </div>
-                </article>
-                <article class="flights-card useful-numbers-card">
-                    <div class="useful-numbers-card-row">
-                        <span class="useful-numbers-card-label">Tourist police</span>
-                        <a class="useful-numbers-card-call" href="tel:171" aria-label="Call 171">
-                            <span class="useful-numbers-call-ico" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
-                            <span class="useful-numbers-call-num">171</span>
-                        </a>
-                    </div>
-                </article>
-                <article class="flights-card useful-numbers-card">
-                    <div class="useful-numbers-card-row">
-                        <span class="useful-numbers-card-label">Road assistance</span>
-                        <a class="useful-numbers-card-call" href="tel:104" aria-label="Call 104">
-                            <span class="useful-numbers-call-ico" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
-                            <span class="useful-numbers-call-num">104</span>
-                        </a>
-                    </div>
-                </article>
-                <article class="flights-card useful-numbers-card">
-                    <div class="useful-numbers-card-row">
-                        <span class="useful-numbers-card-label">General telephone assistance</span>
-                        <a class="useful-numbers-card-call" href="tel:11888" aria-label="Call 11888">
-                            <span class="useful-numbers-call-ico" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
-                            <span class="useful-numbers-call-num">11888</span>
-                        </a>
-                    </div>
-                </article>
-            </div>
-        </div>
+    <section id="emergency-numbers" class="un-group" aria-labelledby="un-national-h">
+        <h2 class="un-group__title" id="un-national-h">Emergency &amp; national services</h2>
+        <ul class="un-list">
+            <li><a class="un-row" href="tel:166" aria-label="Call 166, Ambulance — EKAB (medical emergency)"><span class="un-row__label">Ambulance — EKAB (medical emergency)</span><span class="un-row__num">166</span><span class="un-row__ico" aria-hidden="true"><i class="fa-solid fa-phone"></i></span></a></li>
+            <li><a class="un-row" href="tel:100" aria-label="Call 100, Police"><span class="un-row__label">Police</span><span class="un-row__num">100</span><span class="un-row__ico" aria-hidden="true"><i class="fa-solid fa-phone"></i></span></a></li>
+            <li><a class="un-row" href="tel:199" aria-label="Call 199, Fire department"><span class="un-row__label">Fire department</span><span class="un-row__num">199</span><span class="un-row__ico" aria-hidden="true"><i class="fa-solid fa-phone"></i></span></a></li>
+            <li><a class="un-row" href="tel:108" aria-label="Call 108, Coast guard"><span class="un-row__label">Coast guard</span><span class="un-row__num">108</span><span class="un-row__ico" aria-hidden="true"><i class="fa-solid fa-phone"></i></span></a></li>
+            <li><a class="un-row" href="tel:171" aria-label="Call 171, Tourist police"><span class="un-row__label">Tourist police</span><span class="un-row__num">171</span><span class="un-row__ico" aria-hidden="true"><i class="fa-solid fa-phone"></i></span></a></li>
+            <li><a class="un-row" href="tel:104" aria-label="Call 104, Road assistance"><span class="un-row__label">Road assistance</span><span class="un-row__num">104</span><span class="un-row__ico" aria-hidden="true"><i class="fa-solid fa-phone"></i></span></a></li>
+            <li><a class="un-row" href="tel:11888" aria-label="Call 11888, General telephone assistance"><span class="un-row__label">General telephone assistance</span><span class="un-row__num">11888</span><span class="un-row__ico" aria-hidden="true"><i class="fa-solid fa-phone"></i></span></a></li>
+        </ul>
     </section>
-
-    <footer class="useful-numbers-footnote" role="note">
-        <p class="useful-numbers-footnote__line">For life-threatening situations, use <strong>112</strong> or <strong>166</strong>. If you are unsure, call <strong>112</strong>.</p>
-    </footer>
 </main>
 
 <footer class="site-footer v2-footer">
