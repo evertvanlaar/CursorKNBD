@@ -8,13 +8,13 @@
     const EL = (document.documentElement.lang || 'en') === 'el';
     const T = EL ? {
         bft: 'Μποφόρ', weatherTitle: 'Καιρός στα Καλά Νερά',
-        today: 'Σήμερα', windLong: 'Άνεμος', sea: 'Θάλασσα', waves: 'Κύμα', sunsetLong: 'Δύση ηλίου', more: 'Αναλυτική πρόγνωση στο Meteoblue',
+        today: 'Σήμερα', windLong: 'Άνεμος', sea: 'Θάλασσα', waves: 'Κύμα', sunriseLong: 'Ανατολή ηλίου', sunsetLong: 'Δύση ηλίου', more: 'Αναλυτική πρόγνωση στο Meteoblue',
         stale: 'Τελευταία ενημέρωση', offline: 'Χωρίς σύνδεση: δεν υπάρχουν πρόσφατα στοιχεία καιρού.', close: 'Κλείσιμο',
         theme: 'Εμφάνιση', auto: 'Αυτόματα', light: 'Φωτεινή', dark: 'Σκοτεινή', toLight: 'Φωτεινή εμφάνιση', toDark: 'Σκοτεινή εμφάνιση',
         dirs: ['Β', 'ΒΑ', 'Α', 'ΝΑ', 'Ν', 'ΝΔ', 'Δ', 'ΒΔ']
     } : {
         bft: 'Bft', weatherTitle: 'Weather in Kala Nera',
-        today: 'Today', windLong: 'Wind', sea: 'Sea', waves: 'Waves', sunsetLong: 'Sunset', more: 'Full forecast on Meteoblue',
+        today: 'Today', windLong: 'Wind', sea: 'Sea', waves: 'Waves', sunriseLong: 'Sunrise', sunsetLong: 'Sunset', more: 'Full forecast on Meteoblue',
         stale: 'Last updated', offline: 'Offline: no recent weather data.', close: 'Close',
         theme: 'Display', auto: 'Automatic', light: 'Light', dark: 'Dark', toLight: 'Switch to light', toDark: 'Switch to dark',
         dirs: ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW']
@@ -22,7 +22,7 @@
     const $ = (id) => document.getElementById(id);
 
     // ---------------------------------------------------------------- weer
-    const WX_URL = 'https://api.open-meteo.com/v1/forecast?latitude=39.30&longitude=23.12&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,is_day&daily=temperature_2m_max,temperature_2m_min,sunset&timezone=Europe%2FAthens&forecast_days=1';
+    const WX_URL = 'https://api.open-meteo.com/v1/forecast?latitude=39.30&longitude=23.12&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,is_day&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=Europe%2FAthens&forecast_days=2';
     const SEA_URL = 'https://marine-api.open-meteo.com/v1/marine?latitude=39.30&longitude=23.12&current=sea_surface_temperature,wave_height&timezone=Europe%2FAthens';
     const WX_KEY = 'kalanera_v2_weather';
 
@@ -49,6 +49,8 @@
             wind: wx.current.wind_speed_10m, dir: wx.current.wind_direction_10m,
             max: wx.daily?.temperature_2m_max?.[0], min: wx.daily?.temperature_2m_min?.[0],
             sunset: (wx.daily?.sunset?.[0] || '').slice(11, 16),
+            sunrise: (wx.daily?.sunrise?.[0] || '').slice(11, 16),
+            sunrises: wx.daily?.sunrise || [], sunsets: wx.daily?.sunset || [], // vandaag en morgen, lokale tijd Athene
             sea: sea?.current?.sea_surface_temperature ?? null, waves: sea?.current?.wave_height ?? null
         };
         try { localStorage.setItem(WX_KEY, JSON.stringify(data)); } catch (e) { /* vol of geblokkeerd */ }
@@ -57,7 +59,7 @@
     function cachedWeather() {
         try {
             const d = JSON.parse(localStorage.getItem(WX_KEY) || 'null');
-            return d && Date.now() - d.at < 6 * 3600 * 1000 ? d : null;
+            return d && d.sunrises && Date.now() - d.at < 6 * 3600 * 1000 ? d : null; // zonder zonsopkomst (van voor 3.2.6): opnieuw ophalen
         } catch (e) { return null; }
     }
     let weather = cachedWeather();
@@ -71,6 +73,17 @@
             });
         }
         return loading;
+    }
+    // Eerstvolgende zonsopkomst of zonsondergang (tijden van Open-Meteo zijn lokale tijd Athene, zonder zone)
+    function nextSun(w) {
+        if (!w) return null;
+        const now = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Athens', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date()).replace(' ', 'T');
+        const ev = [];
+        (w.sunrises || []).forEach((t) => ev.push({ kind: 'sunrise', at: t }));
+        (w.sunsets || []).forEach((t) => ev.push({ kind: 'sunset', at: t }));
+        const next = ev.filter((e) => e.at && e.at > now).sort((a, b) => (a.at < b.at ? -1 : 1))[0];
+        if (next) return { kind: next.kind, time: next.at.slice(11, 16) };
+        return w.sunset ? { kind: 'sunset', time: w.sunset } : null; // oud bewaard weer zonder zonsopkomst
     }
     function onWeather(cb) { listeners.push(cb); cb(weather); }
 
@@ -96,6 +109,7 @@
               <dt>${T.windLong}</dt><dd>${beaufort(w.wind)} ${T.bft} ${compass(w.dir)} (${Math.round(w.wind)} km/h)</dd>
               <dt>${T.sea}</dt><dd>${fmt(w.sea)}</dd>
               <dt>${T.waves}</dt><dd>${w.waves == null ? '—' : `${String(w.waves.toFixed(1)).replace('.', EL ? ',' : '.')} m`}</dd>
+              ${w.sunrise ? `<dt>${T.sunriseLong}</dt><dd>${w.sunrise}</dd>` : ''}
               <dt>${T.sunsetLong}</dt><dd>${w.sunset || '—'}</dd>
             </dl>
             <p class="v2-weather__note">${T.stale}: ${time} (Open-Meteo)</p>` : `<p class="v2-weather__note">${T.offline}</p>`}
@@ -242,5 +256,5 @@
     const wxOpen = $('weather-open');
     if (wxOpen) wxOpen.addEventListener('click', (e) => { e.preventDefault(); openWeather(); });
 
-    window.KNv2 = { EL, beaufort, compass, onWeather, loadWeather, openWeather };
+    window.KNv2 = { EL, beaufort, compass, nextSun, onWeather, loadWeather, openWeather };
 })();

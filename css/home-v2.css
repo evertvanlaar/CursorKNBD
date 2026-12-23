@@ -140,3 +140,8 @@ html[data-theme="dark"] .home-v2 .hub-filter-scroll .loc-btn.active:not(.loc-btn
   .home-v2 .v2-today__row{padding:2px 8px}
   .home-v2 .v2-today__label{font-size:11.5px}
 }
+@media (max-width:340px){
+  /* Heel smalle telefoons: 'ανατολή 07:45' past nog in het vak, zonder de vakken ongelijk te maken */
+  .home-v2 .v2-today__row{padding:2px 5px}
+  .home-v2 .v2-today__meta{font-size:11px;letter-spacing:-.01em}
+}

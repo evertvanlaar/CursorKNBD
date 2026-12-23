@@ -4,14 +4,14 @@
     'use strict';
     if (!document.body.classList.contains('home-v2') || !window.KNv2) return;
 
-    const { EL, beaufort, compass, onWeather, loadWeather, openWeather } = window.KNv2;
+    const { EL, beaufort, compass, nextSun, onWeather, loadWeather, openWeather } = window.KNv2;
     const T = EL ? {
         tomorrow: 'αύριο', inMin: (n) => `σε ${n} λ.`, inH: (h, m) => `σε ${h} ώ. ${m} λ.`, now: 'τώρα',
-        bft: 'Μποφόρ', sunset: 'δύση', seaNA: '—', close: 'Κλείσιμο',
+        bft: 'Μποφόρ', sunset: 'δύση', sunrise: 'ανατολή', seaNA: '—', close: 'Κλείσιμο',
         camTitle: 'Ζωντανή κάμερα', camAlt: 'Ζωντανή εικόνα από τη Μηλίνα, Πήλιο', camNote: 'Μηλίνα, Πήλιο. Η εικόνα ανανεώνεται κάθε 10 δευτερόλεπτα (meteology.gr).'
     } : {
         tomorrow: 'tomorrow', inMin: (n) => `in ${n} min`, inH: (h, m) => `in ${h} h ${m} min`, now: 'now',
-        bft: 'Bft', sunset: 'sunset', seaNA: '—', close: 'Close',
+        bft: 'Bft', sunset: 'sunset', sunrise: 'sunrise', seaNA: '—', close: 'Close',
         camTitle: 'Live webcam', camAlt: 'Live view from Milina, Pelion', camNote: 'Milina, Pelion. The image refreshes every 10 seconds (meteology.gr).'
     };
     const $ = (id) => document.getElementById(id);
@@ -55,7 +55,14 @@
         $('v2-temp').textContent = w ? `${Math.round(w.temp)}°` : '–';
         $('v2-wind').textContent = w ? `${beaufort(w.wind)} ${T.bft} ${compass(w.dir)}` : '';
         $('v2-sea').textContent = w && w.sea != null ? `${Math.round(w.sea)}°` : T.seaNA;
-        $('v2-sunset').textContent = w && w.sunset ? `${T.sunset} ${w.sunset}` : '';
+        lastWeather = w;
+        renderSun();
+    }
+    // Toont steeds de eerstvolgende: na zonsondergang de zonsopkomst van morgen
+    let lastWeather = null;
+    function renderSun() {
+        const s = nextSun(lastWeather);
+        $('v2-sunset').textContent = s ? `${T[s.kind]} ${s.time}` : '';
     }
 
     // ---------------------------------------------------------------- webcam
@@ -110,7 +117,7 @@
     watchOverflow(document.querySelector('.hub-filter-scroll'));
 
     renderBus();
-    setInterval(renderBus, 60 * 1000);
+    setInterval(() => { renderBus(); renderSun(); }, 60 * 1000);
     onWeather(renderWeather);
     loadWeather();
 })();
