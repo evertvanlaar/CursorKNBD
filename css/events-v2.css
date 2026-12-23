@@ -74,3 +74,10 @@ body.v2.page-events{background:var(--v2-bg)!important;background-image:none!impo
 .events-v2 .ev-seg.events-sort-toggle::before,.events-v2 .ev-seg.events-sort-toggle::after{display:none!important}
 /* A–Z op mobiel: ruimte voor de letterbalk rechts */
 @media (max-width:991px){.events-v2.events-page--alpha #events-root{padding-right:34px}}
+
+/* Evenementen springen in onder hun maand, met een lijn ervoor: zo is duidelijk bij welke maand ze horen */
+.events-v2 .events-period-cards{margin:0 0 14px 7px!important;padding:0 0 0 18px!important;border-left:2px solid var(--v2-line)!important}
+.events-v2 .events-period-cards .events-evt-card:first-child{border-top:0!important;padding-top:4px!important}
+.events-v2 .events-period-details[data-period-current="true"] .events-period-cards{border-left-color:var(--v2-gulf)!important}
+.events-v2 .events-period-details[open]>.events-period-summary .events-period-title{color:var(--v2-ink)!important}
+.events-v2 .events-period-details:not([open])>.events-period-summary .events-period-title{color:var(--v2-ink)!important;opacity:.92}
