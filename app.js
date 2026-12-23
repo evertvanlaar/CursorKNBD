@@ -4211,13 +4211,10 @@ function busLowFreqNoticeText() {
     });
 }
 
-function busRenderSkeleton(container) {
+/** count: aantal grijze laadbalken; het blok "volgende bus" krijgt er één (anders verspringt de pagina, CLS). */
+function busRenderSkeleton(container, count = 3) {
     if (!container) return;
-    container.innerHTML = `
-        <div class="bus-skeleton" aria-hidden="true"></div>
-        <div class="bus-skeleton" aria-hidden="true"></div>
-        <div class="bus-skeleton" aria-hidden="true"></div>
-    `;
+    container.innerHTML = '<div class="bus-skeleton" aria-hidden="true"></div>'.repeat(count);
 }
 
 function busRenderError(container, retryBtn) {
@@ -5852,7 +5849,7 @@ async function initBusSchedule() {
         // (offline-voorraad, 3.1.154). Lukt dat niet, dan hieronder de eigen kopie (localStorage) of de foutmelding.
 
         if (isCombinedBusPage) {
-            if (nextContainer) busRenderSkeleton(nextContainer);
+            if (nextContainer) busRenderSkeleton(nextContainer, 1);
             if (fullContainer) busRenderSkeleton(fullContainer);
         } else {
             busRenderSkeleton(container);

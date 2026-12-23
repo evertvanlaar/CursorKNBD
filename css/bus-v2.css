@@ -177,3 +177,8 @@ html[lang="el"] .v2.bus-page-poc .bus-container--full .bus-timeline__item--next:
 .v2.bus-page-poc .bus-trust-dialog__done{margin-top:12px!important}
 .v2.bus-page-poc .bus-footnote-contact{color:var(--v2-slate)!important;white-space:nowrap}
 .v2.bus-page-poc .bus-trust-dialog p{font-size:14.5px!important;line-height:1.5!important}
+/* Stap 8j: ruimte vasthouden tot de dienstregeling binnen is, zodat niets verspringt (CLS). */
+.v2.bus-page-poc .bus-schedule-badge[hidden]{display:block!important;visibility:hidden;height:18px}
+.v2.bus-page-poc .bus-next-inline:has(.bus-skeleton){min-height:134px}
+.v2.bus-page-poc #bus-next-container .bus-skeleton{height:107px}
+.v2.bus-page-poc #bus-full-container:has(.bus-skeleton){min-height:255px}
