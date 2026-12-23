@@ -6987,7 +6987,7 @@ function weatherIconHtml(code) {
     if (c > 60) {
         return '<i class="fa-solid fa-cloud-rain" aria-hidden="true" style="color:#0ea5e9"></i>';
     }
-    if (c > 3) {
+    if (c >= 3) {
         return '<i class="fa-solid fa-cloud" aria-hidden="true" style="color:#64748b"></i>';
     }
     if (c > 0) {

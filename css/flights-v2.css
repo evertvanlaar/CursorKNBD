@@ -1,0 +1,85 @@
+/* Stap 8i: Vluchten (flights.html / flights-el.html, main.flights-v2), licht en donker. Vervangt css/flights.css.
+   Opbouw uit flights-page.js: keuze Alles / Aankomst / Vertrek, per dag kaarten (mobiel) of één tabel (vanaf 768px),
+   daarna uitleg, laatste controle en verwijzingen naar bus en nuttige nummers. */
+
+body.v2.page-flights{background:var(--v2-bg)!important;background-image:none!important;color:var(--v2-ink)}
+.flights-v2{max-width:1000px;margin:0 auto;padding:24px 16px calc(var(--bottom-nav-h,64px) + 24px);box-sizing:border-box}
+
+/* ---------- Kop ---------- */
+.fl-title{margin:0;font-family:var(--v2-head);font-weight:600;font-size:30px;line-height:1.15;letter-spacing:0;color:var(--v2-ink);text-align:left}
+.fl-lead{margin:8px 0 0;max-width:62ch;font-size:15px;line-height:1.5;color:var(--v2-slate);text-align:left}
+
+/* Vliegveld: één rij met kaart-icoon en link */
+.fl-airport{display:flex;align-items:flex-start;gap:14px;margin:18px 0 0;padding:14px 0;border-top:1px solid var(--v2-line);border-bottom:1px solid var(--v2-line);color:var(--v2-ink)!important;text-decoration:none!important}
+.fl-airport__icon{display:flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:var(--v2-stone);color:var(--v2-olive);font-size:18px}
+.fl-airport__text{display:flex;flex-direction:column;gap:3px;min-width:0}
+.fl-airport__title{font-size:16px;font-weight:600;color:var(--v2-ink)}
+.fl-airport__desc{font-size:14px;line-height:1.45;color:var(--v2-slate)}
+.fl-airport__link{font-size:14px;font-weight:600;color:var(--v2-gulf)}
+.fl-airport:focus-visible{outline:2px solid var(--v2-olive);outline-offset:2px;border-radius:var(--v2-r-ctl)}
+@media (hover:hover){.fl-airport:hover .fl-airport__link{text-decoration:underline}}
+
+.fl-status{margin:24px 0 0;color:var(--v2-slate);font-size:15px}
+.fl-offseason{display:flex;gap:10px;align-items:flex-start;margin:18px 0 0;padding:12px 14px;border-radius:var(--v2-r-ctl);background:var(--v2-gulf-soft);color:var(--v2-ink);font-size:14px;line-height:1.5}
+.fl-offseason i{color:var(--v2-gulf);margin-top:3px}
+
+/* ---------- Alles / Aankomst / Vertrek ---------- */
+.flights-v2 .flights-direction-wrap{margin:18px 0 0}
+.fl-seg{display:flex;padding:3px;border-radius:calc(var(--v2-r-ctl) + 3px);background:var(--v2-stone);gap:2px;max-width:420px}
+.fl-seg__btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 10px;border:0;border-radius:var(--v2-r-ctl);background:transparent;color:var(--v2-slate);font:600 15px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.fl-seg__btn i{font-size:13px}
+.fl-seg__btn[aria-selected="true"]{background:var(--v2-surface);color:var(--v2-ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.fl-seg__btn[aria-selected="true"] i{color:var(--v2-olive)}
+.fl-seg__btn:focus-visible{outline:2px solid var(--v2-olive);outline-offset:2px}
+@media (max-width:360px){.fl-seg__btn{font-size:14px;padding:0 6px}.fl-seg__btn i{display:none}}
+
+/* ---------- Mobiel: per dag kaarten ---------- */
+.flights-v2 .flights-stack{display:block;margin:8px 0 0}
+.flights-v2 .flights-day-group{margin:0}
+.flights-v2 .flights-day-heading{margin:22px 0 4px;font-family:var(--v2-head);font-weight:600;font-size:19px;line-height:1.3;color:var(--v2-ink);text-align:left}
+.fl-card{padding:12px 0 14px;border-bottom:1px solid var(--v2-line)}
+.fl-card__route{margin:0;font-size:16px;font-weight:600;line-height:1.35;color:var(--v2-ink)}
+.flights-v2 .flights-route-iata{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:999px;background:var(--v2-stone);color:var(--v2-slate);font-size:12px;font-weight:700;vertical-align:1px}
+.flights-v2 .flights-note{color:var(--v2-slate);font-weight:500;font-size:14px}
+.fl-legs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 0}
+.fl-legs--solo{grid-template-columns:1fr}
+.fl-leg__title{display:flex;align-items:center;gap:6px;margin:0 0 4px;font-size:13px;font-weight:600;color:var(--v2-slate)}
+.fl-leg__title i{color:var(--v2-olive);font-size:12px}
+.fl-leg__rows{list-style:none;margin:0;padding:0}
+.fl-leg__row{display:flex;align-items:baseline;gap:8px;padding:2px 0;font-size:14px;line-height:1.35;color:var(--v2-slate)}
+.fl-leg__time{flex:0 0 44px;font-size:16px;font-weight:700;color:var(--v2-ink);font-variant-numeric:tabular-nums}
+.fl-leg__row--empty .fl-leg__time::before{content:'–';color:var(--v2-slate);font-weight:500}
+.fl-leg__row--empty .fl-leg__what{font-style:italic}
+.fl-card__season{margin:8px 0 0;font-size:13px;color:var(--v2-slate)}
+
+/* ---------- Breed: één tabel ---------- */
+.flights-v2 .flights-table-scroll{display:none;margin:20px 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.flights-v2 .flights-schedule-table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.4;color:var(--v2-ink)}
+.flights-v2 .flights-schedule-table caption{caption-side:top;padding:0 0 8px;text-align:left;font-size:14px;color:var(--v2-slate)}
+.flights-v2 .flights-schedule-table thead th{padding:10px 10px;text-align:left;vertical-align:bottom;background:none;border-bottom:2px solid var(--v2-line);color:var(--v2-slate);font-size:13px;font-weight:600;text-transform:none;letter-spacing:0;white-space:nowrap}
+.flights-v2 .flights-th-stack{display:flex;flex-direction:column;gap:2px}
+.flights-v2 .flights-th-stack-icon{color:var(--v2-olive);font-size:13px;min-height:14px}
+.flights-v2 .flights-th-ktel-line{font-size:11px;color:var(--v2-slate)}
+.flights-v2 .flights-schedule-table tbody th,.flights-v2 .flights-schedule-table tbody td{padding:11px 10px;border-bottom:1px solid var(--v2-line);vertical-align:top;background:none;color:var(--v2-ink);text-align:left}
+.flights-v2 .flights-col-day{font-weight:600}
+.flights-v2 .flights-schedule-table td.flights-time,.flights-v2 .flights-col-bus .flights-time{font-weight:700;font-variant-numeric:tabular-nums}
+.flights-v2 .flights-col-bus{color:var(--v2-slate)}
+.flights-v2 .flights-bus-empty{color:var(--v2-slate);font-size:13px;font-style:italic}
+.flights-v2 .flights-col-season{color:var(--v2-slate);white-space:nowrap}
+@media (hover:hover){.flights-v2 .flights-schedule-table tbody tr:hover>*{background:var(--v2-stone)}}
+
+/* ---------- Na de lijst ---------- */
+.flights-v2 .flights-afterword{margin:28px 0 0;padding:0;background:none;border:0}
+.flights-v2 .flights-schedule-disclaimer,.flights-v2 .flights-reviewed{margin:0 0 6px;font-size:14px;line-height:1.5;color:var(--v2-slate)}
+.flights-v2 .flights-reviewed time{color:var(--v2-ink);font-weight:600}
+.flights-v2 .flights-crosslink-bottom{margin:10px 0 0;font-size:14px;color:var(--v2-slate)}
+.flights-v2 .flights-crosslink-bottom a{color:var(--v2-gulf);font-weight:600;text-decoration:none}
+.flights-v2 .flights-crosslink-bottom a i{color:var(--v2-olive);margin-right:4px}
+@media (hover:hover){.flights-v2 .flights-crosslink-bottom a:hover{text-decoration:underline}}
+
+@media (min-width:768px){
+  .flights-v2{padding:40px 24px 48px}
+  .fl-title{font-size:36px}
+  .flights-v2 .flights-stack{display:none}
+  .flights-v2 .flights-table-scroll{display:block}
+}

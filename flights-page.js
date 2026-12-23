@@ -21,7 +21,6 @@
 
   var S = isEl
     ? {
-        hint: '<strong>2026</strong> · Εβδομαδιαία δρομολόγια ανά εποχή.',
         dirAria: 'Εστίαση στο ταξίδι',
         dirAll: 'Όλα',
         dirArriving: 'Άφιξη',
@@ -64,9 +63,16 @@
         crosslinkNumbersNote: ' — έκτακτη ανάγκη & τοπικές υπηρεσίες',
         asideAria: 'Σχετικά με αυτό το πρόγραμμα',
         stackAria: 'Πτήσεις ανά ημέρα',
+        legArr: 'Άφιξη',
+        legDep: 'Αναχώρηση',
+        lands: 'Προσγείωση',
+        takesOff: 'Απογείωση',
+        busVolos: 'Λεωφορείο ΚΤΕΛ προς Βόλο',
+        busAirport: 'Λεωφορείο ΚΤΕΛ προς αεροδρόμιο',
+        noBus: 'Χωρίς λεωφορείο ΚΤΕΛ',
+        offSeason: function (y) { return 'Αυτό είναι το πρόγραμμα του καλοκαιριού ' + y + '. Το πρόγραμμα του ' + (y + 1) + ' θα προστεθεί μόλις το δημοσιεύσουν οι αεροπορικές.'; },
       }
     : {
-        hint: '<strong>2026</strong> · Weekly routes by season.',
         dirAria: 'Journey focus',
         dirAll: 'All',
         dirArriving: 'Arriving',
@@ -104,6 +110,14 @@
         crosslinkNumbersNote: ' — emergency & local services',
         asideAria: 'About this schedule',
         stackAria: 'Flights by weekday',
+        legArr: 'Arriving',
+        legDep: 'Departing',
+        lands: 'Flight lands',
+        takesOff: 'Flight departs',
+        busVolos: 'KTEL bus to Volos',
+        busAirport: 'KTEL bus to the airport',
+        noBus: 'No KTEL bus',
+        offSeason: function (y) { return 'This is the summer ' + y + ' timetable. The ' + (y + 1) + ' timetable will be added once the airlines publish it.'; },
       };
 
   var BUS_PAGE = isEl ? 'bus-el.html' : 'bus.html';
@@ -130,27 +144,6 @@
     return html;
   }
 
-  function trackLabels(compact) {
-    if (!compact || !isEl) {
-      return {
-        arrives: S.arrives,
-        departs: S.departs,
-        busToVolos: S.busLabelToVolos,
-        busToAirport: S.busLabelToAirport,
-        noShuttle: S.noShuttleBus,
-        trackDeparting: S.trackDeparting,
-      };
-    }
-    return {
-      arrives: S.arrives,
-      departs: S.departsCompact,
-      busToVolos: S.busLabelToVolosCompact,
-      busToAirport: S.busLabelToAirportCompact,
-      noShuttle: S.noShuttleBusCompact,
-      trackDeparting: S.trackDepartingCompact,
-    };
-  }
-
   function readStoredDirection() {
     try {
       var v = localStorage.getItem(LS_DIR);
@@ -172,104 +165,23 @@
     return map;
   }
 
-  function renderTimelineStep(ev, isLast) {
-    var timeHtml = ev.empty
-      ? ''
-      : '<span class="flights-timeline-time">' + esc(ev.time) + '</span>';
-    var actionHtml = ev.empty
-      ? '<span class="flights-timeline-action flights-timeline-action--empty"><i class="fa-solid ' + esc(ev.icon) + '" aria-hidden="true"></i><span class="flights-timeline-action-text">' + esc(ev.emptyText || S.noShuttleBus) + '</span></span>'
-      : '<span class="flights-timeline-action"><i class="fa-solid ' + esc(ev.icon) + '" aria-hidden="true"></i><span class="flights-timeline-action-text">' + esc(ev.label) + '</span></span>';
-    return (
-      '<li class="flights-timeline-step' + (isLast ? ' flights-timeline-step--last' : '') + (ev.empty ? ' flights-timeline-step--empty' : '') + '">' +
-      '<span class="flights-timeline-time-col">' + timeHtml + '</span>' +
-      '<span class="flights-timeline-rail" aria-hidden="true"><span class="flights-timeline-dot"></span></span>' +
-      actionHtml +
-      '</li>'
-    );
+  /** Stap 8i: kaart per vlucht met aankomst en vertrek als twee korte rijtjes tijden. */
+  function legRow(time, text, empty) {
+    return '<li class="fl-leg__row' + (empty ? ' fl-leg__row--empty' : '') + '"><span class="fl-leg__time">' + (empty ? '' : esc(time)) + '</span><span class="fl-leg__what">' + esc(text) + '</span></li>';
   }
-
-  function renderTimelineTrack(title, events, hideTitle) {
-    if (!events.length) return '';
-    var steps = events.map(function (ev, i) {
-      return renderTimelineStep(ev, i === events.length - 1);
-    }).join('');
-    var titleHtml = hideTitle
-      ? ''
-      : '<p class="flights-timeline-track-title">' + esc(title) + '</p>';
-    return (
-      '<div class="flights-timeline-track' + (hideTitle ? ' flights-timeline-track--solo' : '') + '">' +
-      titleHtml +
-      '<ol class="flights-timeline">' + steps + '</ol>' +
-      '</div>'
-    );
-  }
-
-  function buildArrivingTrack(f, compact) {
-    var L = trackLabels(compact);
-    var sh = f.shuttle;
-    var events = [
-      { time: f.arrives, icon: 'fa-plane-arrival', label: L.arrives },
-    ];
-    if (sh) {
-      events.push({ time: sh.airportToVolos, icon: 'fa-bus', label: L.busToVolos });
-    } else {
-      events.push({ empty: true, icon: 'fa-bus', label: L.busToVolos, emptyText: L.noShuttle });
-    }
-    return events;
-  }
-
-  function buildDepartingTrack(f, compact) {
-    var L = trackLabels(compact);
-    var sh = f.shuttle;
-    var events = [];
-    if (sh) {
-      events.push({ time: sh.volosToAirport, icon: 'fa-bus', label: L.busToAirport });
-    } else {
-      events.push({ empty: true, icon: 'fa-bus', label: L.busToAirport, emptyText: L.noShuttle });
-    }
-    events.push({ time: f.departs, icon: 'fa-plane-departure', label: L.departs });
-    return events;
-  }
-
-  function renderJourney(f) {
+  function renderCard(f) {
     var note = pick(f, 'note');
-    var noteHtml = note ? ' <span class="flights-note">(' + esc(note) + ')</span>' : '';
-    var trackHtml = '';
-
-    if (direction === 'arriving') {
-      trackHtml =
-        '<div class="flights-timeline-solo">' +
-        renderTimelineTrack(S.trackArriving, buildArrivingTrack(f, false), true) +
-        '</div>';
-    } else if (direction === 'departing') {
-      trackHtml =
-        '<div class="flights-timeline-solo">' +
-        renderTimelineTrack(S.trackDeparting, buildDepartingTrack(f, false), true) +
-        '</div>';
-    }
-
+    var sh = f.shuttle;
+    var arr = '<div class="fl-leg"><p class="fl-leg__title"><i class="fa-solid fa-plane-arrival" aria-hidden="true"></i>' + esc(S.legArr) + '</p><ul class="fl-leg__rows">' +
+      legRow(f.arrives, S.lands) + (sh ? legRow(sh.airportToVolos, S.busVolos) : legRow('', S.noBus, true)) + '</ul></div>';
+    var dep = '<div class="fl-leg"><p class="fl-leg__title"><i class="fa-solid fa-plane-departure" aria-hidden="true"></i>' + esc(S.legDep) + '</p><ul class="fl-leg__rows">' +
+      (sh ? legRow(sh.volosToAirport, S.busAirport) : legRow('', S.noBus, true)) + legRow(f.departs, S.takesOff) + '</ul></div>';
+    var legs = direction === 'arriving' ? arr : direction === 'departing' ? dep : arr + dep;
     return (
-      '<article class="flights-card flights-card--timeline flights-card--journey">' +
-      '<p class="flights-card-route">' + formatRouteHtml(f) + noteHtml + '</p>' +
-      trackHtml +
-      '<p class="flights-card-season-line"><span>' + esc(S.season) + '</span> ' + esc(pick(f, 'season')) + '</p>' +
-      '</article>'
-    );
-  }
-
-  function renderCardAll(f) {
-    var note = pick(f, 'note');
-    var noteHtml = note ? ' <span class="flights-note">(' + esc(note) + ')</span>' : '';
-    var compactEl = isEl;
-    var L = trackLabels(compactEl);
-    return (
-      '<article class="flights-card flights-card--timeline">' +
-      '<p class="flights-card-route">' + formatRouteHtml(f) + noteHtml + '</p>' +
-      '<div class="flights-timeline-pair">' +
-      renderTimelineTrack(S.trackArriving, buildArrivingTrack(f, compactEl)) +
-      renderTimelineTrack(L.trackDeparting, buildDepartingTrack(f, compactEl)) +
-      '</div>' +
-      '<p class="flights-card-season-line"><span>' + esc(S.season) + '</span> ' + esc(pick(f, 'season')) + '</p>' +
+      '<article class="fl-card">' +
+      '<p class="fl-card__route">' + formatRouteHtml(f) + (note ? ' <span class="flights-note">(' + esc(note) + ')</span>' : '') + '</p>' +
+      '<div class="fl-legs' + (direction === 'all' ? '' : ' fl-legs--solo') + '">' + legs + '</div>' +
+      '<p class="fl-card__season">' + esc(S.season) + ': ' + esc(pick(f, 'season')) + '</p>' +
       '</article>'
     );
   }
@@ -281,7 +193,7 @@
       if (!byDay[d]) continue;
       html += '<section class="flights-day-group"><h2 class="flights-day-heading">' + esc(WEEKDAYS[d]) + '</h2>';
       byDay[d].forEach(function (f) {
-        html += direction === 'all' ? renderCardAll(f) : renderJourney(f);
+        html += renderCard(f);
       });
       html += '</section>';
     }
@@ -398,11 +310,11 @@
   function renderDirectionSwitch() {
     return (
       '<div class="flights-direction-wrap">' +
-      '<div class="view-toggle view-toggle--segment flights-direction-toggle" role="tablist" aria-label="' + esc(S.dirAria) + '">' +
-      '<button type="button" class="view-toggle-btn" role="tab" data-dir="all" aria-selected="' + (direction === 'all' ? 'true' : 'false') + '">' + esc(S.dirAll) + '</button>' +
-      '<button type="button" class="view-toggle-btn" role="tab" data-dir="arriving" aria-selected="' + (direction === 'arriving' ? 'true' : 'false') + '">' +
+      '<div class="fl-seg flights-direction-toggle" role="tablist" aria-label="' + esc(S.dirAria) + '">' +
+      '<button type="button" class="fl-seg__btn" role="tab" data-dir="all" aria-selected="' + (direction === 'all' ? 'true' : 'false') + '">' + esc(S.dirAll) + '</button>' +
+      '<button type="button" class="fl-seg__btn" role="tab" data-dir="arriving" aria-selected="' + (direction === 'arriving' ? 'true' : 'false') + '">' +
       '<i class="fa-solid fa-plane-arrival" aria-hidden="true"></i> ' + esc(S.dirArriving) + '</button>' +
-      '<button type="button" class="view-toggle-btn" role="tab" data-dir="departing" aria-selected="' + (direction === 'departing' ? 'true' : 'false') + '">' +
+      '<button type="button" class="fl-seg__btn" role="tab" data-dir="departing" aria-selected="' + (direction === 'departing' ? 'true' : 'false') + '">' +
       '<i class="fa-solid fa-plane-departure" aria-hidden="true"></i> ' + esc(S.dirDeparting) + '</button>' +
       '</div></div>'
     );
@@ -444,10 +356,17 @@
     });
   }
 
+  function offSeasonNote(data) {
+    var y = Number(data.year) || 0;
+    var now = new Date();
+    var past = y && (y < now.getFullYear() || (y === now.getFullYear() && now.getMonth() >= 10));
+    return past ? '<p class="fl-offseason" role="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>' + esc(S.offSeason(y)) + '</span></p>' : '';
+  }
+
   function paint(data) {
     if (!data || !data.flights) return;
     root.innerHTML =
-      '<p class="flights-schedule-hint" role="note"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i> <span class="flights-schedule-hint-text">' + S.hint + '</span></p>' +
+      offSeasonNote(data) +
       renderDirectionSwitch() +
       renderStack(data.flights) +
       renderTable(data.flights) +
@@ -467,6 +386,6 @@
       paint(data);
     })
     .catch(function () {
-      root.innerHTML = '<p class="sheet-data-placeholder sheet-data-placeholder--error">' + esc(S.loadErr) + '</p>';
+      root.innerHTML = '<p class="fl-status">' + esc(S.loadErr) + '</p>';
     });
 })();

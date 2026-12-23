@@ -18,7 +18,7 @@ const CHECK = process.argv.includes('--check');
 const VERSION = fs.readFileSync(path.join(ROOT, 'asset-version.txt'), 'utf8').trim();
 
 /** Pagina's die al helemaal (ook inhoud) op licht én donker zijn ingericht. */
-const DARK_READY = new Set(['index', 'bus', 'wishlist', 'info', 'events', 'gallery']);
+const DARK_READY = new Set(['index', 'bus', 'wishlist', 'info', 'events', 'gallery', 'flights']);
 /** Welk menu-item hoort bij welke pagina. */
 const CURRENT = { bus: 'bus', events: 'events', flights: 'flights', info: 'guide', gallery: 'photos', wishlist: 'fav' };
 const SKIP = new Set(['offline.html']);

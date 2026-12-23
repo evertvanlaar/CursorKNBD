@@ -57,7 +57,9 @@ html[data-theme="dark"] .v2 .more-sheet-close{color:var(--v2-ink)!important;back
 .v2-weather__head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .v2-weather__head h2{margin:0;font-family:var(--v2-head);font-weight:600;font-size:20px;text-align:left}
 .v2-weather__close{width:40px;height:40px;border:0;border-radius:50%;background:var(--v2-stone);color:var(--v2-ink);font-size:18px;cursor:pointer}
-.v2-weather__now{display:flex;align-items:baseline;gap:12px;margin:14px 0 4px}
+.v2-weather__now{display:flex;align-items:center;gap:14px;margin:14px 0 4px}
+.v2-weather__icon{display:flex;align-items:center;justify-content:center;flex:0 0 52px;width:52px;height:52px;font-size:40px;line-height:1}
+html[data-theme="dark"] .v2-weather__icon .fa-cloud{color:#a9b6bb!important}
 .v2-weather__temp{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums}
 .v2-weather__desc{font-size:16px;color:var(--v2-slate)}
 .v2-weather dl{display:grid;grid-template-columns:auto 1fr;gap:0;margin:10px 0 0}

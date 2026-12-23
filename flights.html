@@ -20,13 +20,14 @@
     <meta name="theme-color" content="#4a6c4a">
     <link rel="manifest" href="/manifest.json">
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script>try{var p=localStorage.getItem('kalanera_theme')||'dark';document.documentElement.setAttribute('data-theme',p==='dark'||(p==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light')}catch(e){}</script>
     <link id="main-stylesheet" rel="stylesheet" href="style.css?v=3.1.169">
     <link rel="stylesheet" href="css/v2.css?v=3.1.169">
-    <link rel="stylesheet" href="css/flights.css?v=3.1.169">
+    <link rel="stylesheet" href="css/flights-v2.css?v=3.1.169">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
-<body class="v2">
+<body class="page-flights v2 v2-dark">
 
 <div id="offline-indicator" class="offline-banner" style="display: none;">
     <i class="fa fa-plane"></i> You are currently browsing offline. Data is loaded from cache.
@@ -64,22 +65,17 @@
     </nav>
 </header>
 
-<main class="sheet-data-page flights-page" id="top">
-    <header class="flights-page-head">
-        <div class="flights-page-head-main">
-            <h1 class="flights-page-title"><i class="fa-solid fa-plane-departure" aria-hidden="true"></i> Flights</h1>
-            <p class="flights-iata-badge"><abbr title="IATA: Nea Anchialos National Airport">VOL</abbr></p>
-        </div>
-        <p class="flights-page-kicker">Volos <span class="flights-kicker-sep" aria-hidden="true">·</span> Nea Anchíalos</p>
-        <p class="flights-page-lead flights-page-lead--desktop">Local times (Greece). Handy for planning — confirm times, tickets, and last-minute changes with your airline or tour operator.</p>
-        <p class="flights-page-lead flights-page-lead--mobile">Local times (Greece) · confirm with airline or tour operator.</p>
-        <div class="flights-airport-locate">
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=Nea+Anchialos+National+Airport+Greece" target="_blank" rel="noopener noreferrer" class="flights-maps-link"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Passenger terminal — Google Maps</a>
-            <p class="flights-airport-blurb">The airport is about 30 km from Volos, near Almyros, beside the Athens–Thessaloniki national highway. From the highway, take the <strong>Almyros</strong> exit to reach the passenger terminal.</p>
-        </div>
+<main class="flights-v2" id="top">
+    <header class="fl-head">
+        <h1 class="fl-title">Flights</h1>
+        <p class="fl-lead">Charter flights at Volos airport (VOL), with the KTEL airport bus. Local Greek times. Confirm times and changes with your airline or tour operator.</p>
     </header>
+    <a class="fl-airport" href="https://www.google.com/maps/search/?api=1&amp;query=Nea+Anchialos+National+Airport+Greece" target="_blank" rel="noopener noreferrer">
+        <span class="fl-airport__icon" aria-hidden="true"><i class="fa-solid fa-map-location-dot"></i></span>
+        <span class="fl-airport__text"><span class="fl-airport__title">Volos airport (Nea Anchialos)</span><span class="fl-airport__desc">About 30 km from Volos, near Almyros, beside the Athens–Thessaloniki highway. Take the Almyros exit.</span><span class="fl-airport__link">Open in Google Maps</span></span>
+    </a>
     <div id="flights-root" aria-live="polite">
-        <div class="sheet-data-placeholder">Loading flights…</div>
+        <p class="fl-status">Loading flights…</p>
     </div>
 </main>
 

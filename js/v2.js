@@ -90,7 +90,7 @@
             const time = w ? new Intl.DateTimeFormat(EL ? 'el-GR' : 'en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Athens' }).format(new Date(w.at)) : '';
             dlg.innerHTML = `<div class="v2-weather__inner">
             <div class="v2-weather__head"><h2>${T.weatherTitle}</h2><button type="button" class="v2-weather__close" aria-label="${T.close}">✕</button></div>
-            ${w ? `<div class="v2-weather__now"><span class="v2-weather__temp">${fmt(w.temp)}</span><span class="v2-weather__desc">${wmoText(w.code)}</span></div>
+            ${w ? `<div class="v2-weather__now">${typeof weatherIconHtml === 'function' ? `<span class="v2-weather__icon">${weatherIconHtml(w.code)}</span>` : ''}<span class="v2-weather__temp">${fmt(w.temp)}</span><span class="v2-weather__desc">${wmoText(w.code)}</span></div>
             <dl>
               <dt>${T.today}</dt><dd>${fmt(w.min)} – ${fmt(w.max)}</dd>
               <dt>${T.windLong}</dt><dd>${beaufort(w.wind)} ${T.bft} ${compass(w.dir)} (${Math.round(w.wind)} km/h)</dd>
