@@ -197,3 +197,13 @@ html[data-theme="dark"] .v2 .v2-footer__group a:hover,html[data-theme="dark"] .v
 .v2-theme__seg button{font-weight:500}
 .v2-theme__seg button[aria-pressed="true"]{font-weight:600}
 html[data-theme="dark"] .v2-theme__seg button[aria-pressed="true"]{background:#2b4048;box-shadow:none}
+/* Meer-menu: themakeuze in licht met een duidelijke balk (gekozen knop wit erop), net als bus en flights. */
+.v2-theme{background:rgba(148,163,184,.08);border-color:rgba(15,23,42,.08)}
+.v2-theme__seg{background:var(--v2-stone)}
+html[data-theme="dark"] .v2-theme{background:var(--v2-stone);border-color:var(--v2-line)}
+html[data-theme="dark"] .v2-theme__seg{background:var(--v2-bg)}
+/* Meer-menu: bijteksten (Local & emergency, Facebook, e-mail, copyright) leesbaar in licht en donker. */
+.v2 .more-sheet small,.v2 .more-sheet .copyright-text,.v2 .more-sheet .more-install-aware{color:var(--v2-slate)!important}
+.v2 .more-sheet .more-link--add-business small{color:rgba(255,255,255,.92)!important}
+/* Meer-menu: 'For businesses' in een kader zoals de andere blokken, kopje niet meer tegen de rand. */
+.v2 .more-section.more-section--cta{margin-top:12px;padding:12px;border:1px solid rgba(15,23,42,.08);background:rgba(148,163,184,.08)}

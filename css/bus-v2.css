@@ -190,3 +190,21 @@ html[lang="el"] .v2.bus-page-poc .bus-container--full .bus-timeline__item--next:
 .v2.bus-page-poc .bus-container--full .bus-timeline__item{margin-left:7px!important;padding-left:18px!important;border-left:2px solid var(--v2-line)!important}
 .v2.bus-page-poc .bus-container--full .bus-timeline__item--band-now{border-left-color:var(--v2-gulf)!important}
 .v2.bus-page-poc .bus-container--full .bus-timeline__item--next{box-shadow:none!important;padding-left:18px!important;grid-template-columns:64px minmax(0,1fr)!important}
+/* Reiskeuze als duidelijk blok: veld met label (bestemming & dag) en busicoon, Now en kaart erbij in hetzelfde kader. */
+.v2.bus-page-poc .bus-filter-bar{padding:10px!important;border-radius:var(--v2-r-photo)!important;background:var(--v2-stone)!important;border:1px solid var(--v2-line)!important}
+.v2.bus-page-poc .bus-filter-bar__main{position:relative;height:56px!important;padding:0 14px 0 44px!important;border:1.5px solid color-mix(in srgb,var(--v2-ink) 22%,transparent)!important}
+.v2.bus-page-poc .bus-filter-bar__main::before{content:"\f207";position:absolute;left:15px;top:50%;transform:translateY(-50%);font:900 16px/1 "Font Awesome 6 Free";color:var(--v2-olive)}
+.v2.bus-page-poc .bus-filter-bar__summary{display:flex;flex-direction:column;align-items:flex-start;gap:1px;line-height:1.2}
+.v2.bus-page-poc .bus-filter-bar__summary::before{content:"Destination & day";font-size:12px;font-weight:500;color:var(--v2-slate)}
+html[lang="el"] .v2.bus-page-poc .bus-filter-bar__summary::before{content:"Προορισμός & ημέρα"}
+.v2.bus-page-poc .bus-filter-today,.v2.bus-page-poc .bus-map-open{height:56px!important}
+.v2.bus-page-poc .bus-filter-bar__chev{color:var(--v2-ink)!important}
+/* Smalle telefoons: zonder busicoon en met iets minder ruimte, zodat bestemming en dag volledig passen. */
+@media (max-width:380px){
+  .v2.bus-page-poc .bus-filter-bar{padding:8px!important;gap:6px}
+  .v2.bus-page-poc .bus-filter-bar__actions{gap:6px}
+  .v2.bus-page-poc .bus-filter-bar__main{padding:0 10px 0 12px!important;gap:6px}
+  .v2.bus-page-poc .bus-filter-bar__main::before{display:none}
+  .v2.bus-page-poc .bus-filter-today{padding:0 10px!important}
+  .v2.bus-page-poc .bus-map-open{padding:0 12px!important}
+}
