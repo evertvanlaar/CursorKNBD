@@ -83,3 +83,32 @@ body.v2.page-flights{background:var(--v2-bg)!important;background-image:none!imp
   .flights-v2 .flights-stack{display:none}
   .flights-v2 .flights-table-scroll{display:block}
 }
+
+/* ---------- Ronde 2: inklapbare dagen, ingesprongen vluchten, vaste kolommen ---------- */
+.fl-day{border-bottom:1px solid var(--v2-line)}
+.fl-day__head{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 0;cursor:pointer;list-style:none}
+.fl-day__head::-webkit-details-marker{display:none}
+.fl-day__name{margin:0;flex:0 0 auto;font-family:var(--v2-head);font-weight:600;font-size:19px;line-height:1.3;color:var(--v2-ink)}
+.fl-day__meta{flex:1;min-width:0;text-align:right;font-size:14px;color:var(--v2-slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl-day__codes{margin-left:6px;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--v2-slate);opacity:.85}
+.fl-day__chev{flex:0 0 auto;font-size:13px;color:var(--v2-slate);transition:transform .2s ease}
+.fl-day[open] .fl-day__chev{transform:rotate(180deg)}
+.fl-day__head:focus-visible{outline:2px solid var(--v2-olive);outline-offset:2px;border-radius:var(--v2-r-ctl)}
+.fl-day__list{margin:0 0 14px 7px;padding:0 0 0 18px;border-left:2px solid var(--v2-gulf)}
+.fl-day__list .fl-card{padding:10px 0 12px}
+.fl-day__list .fl-card:last-child{border-bottom:0}
+.flights-v2 .flights-stack{margin:10px 0 0;border-top:1px solid var(--v2-line)}
+.flights-v2 .fl-airport{margin-top:24px}
+@media (prefers-reduced-motion:reduce){.fl-day__chev{transition:none}}
+@media (max-width:767px){.v2 .v2-scene--flights{max-width:340px}}
+
+/* Desktop: kolommen behouden hun plek bij Alles / Aankomst / Vertrek */
+.flights-v2 .flights-schedule-table{width:auto;table-layout:fixed}
+.flights-v2 .flights-th-day{width:64px}
+.flights-v2 .flights-th-route{width:330px}
+.flights-v2 .flights-th-time,.flights-v2 .flights-th-bus{width:104px}
+.flights-v2 .flights-th-season{width:170px}
+.flights-v2 .flights-schedule-table--mode-all{width:950px}
+.flights-v2 .flights-schedule-table--mode-arriving,.flights-v2 .flights-schedule-table--mode-departing{width:742px}
+.flights-v2 .flights-th-route{width:300px}
+.flights-v2 .flights-schedule-table th,.flights-v2 .flights-schedule-table td{box-sizing:border-box}

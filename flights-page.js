@@ -63,6 +63,7 @@
         crosslinkNumbersNote: ' — έκτακτη ανάγκη & τοπικές υπηρεσίες',
         asideAria: 'Σχετικά με αυτό το πρόγραμμα',
         stackAria: 'Πτήσεις ανά ημέρα',
+        countLabel: function (n) { return n === 1 ? '1 πτήση' : n + ' πτήσεις'; },
         legArr: 'Άφιξη',
         legDep: 'Αναχώρηση',
         lands: 'Προσγείωση',
@@ -110,6 +111,7 @@
         crosslinkNumbersNote: ' — emergency & local services',
         asideAria: 'About this schedule',
         stackAria: 'Flights by weekday',
+        countLabel: function (n) { return n === 1 ? '1 flight' : n + ' flights'; },
         legArr: 'Arriving',
         legDep: 'Departing',
         lands: 'Flight lands',
@@ -186,16 +188,41 @@
     );
   }
 
+  /** Open bij binnenkomst: de eerstvolgende dag met vluchten (vandaag of later in de week). */
+  var openDays = null;
+  function defaultOpenDays(byDay) {
+    var today = new Date().getDay() || 7;
+    var o = {};
+    for (var i = 0; i < 7; i++) { var d = ((today - 1 + i) % 7) + 1; if (byDay[d]) { o[d] = true; break; } }
+    return o;
+  }
+  function watchDayToggles() {
+    if (!root || root.dataset.dayWatch) return;
+    root.dataset.dayWatch = '1';
+    root.addEventListener('toggle', function (e) {
+      var el = e.target;
+      if (!el || !el.classList || !el.classList.contains('fl-day')) return;
+      if (!openDays) openDays = {};
+      openDays[el.getAttribute('data-day')] = el.open;
+    }, true);
+  }
+
   function renderStack(flights) {
+    watchDayToggles();
     var byDay = groupByWeekday(flights);
     var html = '<div class="flights-stack" aria-label="' + esc(S.stackAria) + '">';
     for (var d = 1; d <= 7; d++) {
       if (!byDay[d]) continue;
-      html += '<section class="flights-day-group"><h2 class="flights-day-heading">' + esc(WEEKDAYS[d]) + '</h2>';
+      if (openDays === null) openDays = defaultOpenDays(byDay);
+      var routes = byDay[d].map(function (f) { return f.iata; }).join(' · ');
+      html += '<details class="fl-day" data-day="' + d + '"' + (openDays[d] ? ' open' : '') + '>' +
+        '<summary class="fl-day__head"><h2 class="fl-day__name">' + esc(WEEKDAYS[d]) + '</h2>' +
+        '<span class="fl-day__meta">' + esc(S.countLabel(byDay[d].length)) + ' <span class="fl-day__codes">' + esc(routes) + '</span></span>' +
+        '<i class="fa-solid fa-chevron-down fl-day__chev" aria-hidden="true"></i></summary><div class="fl-day__list">';
       byDay[d].forEach(function (f) {
         html += renderCard(f);
       });
-      html += '</section>';
+      html += '</div></details>';
     }
     html += '</div>';
     return html;

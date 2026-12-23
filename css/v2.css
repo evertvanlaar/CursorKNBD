@@ -164,3 +164,26 @@ html[data-theme="dark"] .v2 .v2-footer__group a:hover,html[data-theme="dark"] .v
 }
 /* Vergrote foto (galerij en bedrijfspagina): bijna zwarte achtergrond, zodat alleen de foto opvalt */
 .biz-detail-photo-lightbox::backdrop{background:rgba(6,12,15,.94)!important}
+/* Stap 8j: lijntekeningen onder de kop van Bus, Evenementen en Vluchten (inline SVG, ~2 KB). Eén keer beweging bij openen. */
+.v2 .v2-scene{margin:14px 0 18px;max-width:560px;line-height:0;color:var(--v2-olive)}
+.v2 .v2-scene svg{display:block;width:100%;height:auto;overflow:visible}
+.v2 .v2-scene path,.v2 .v2-scene circle{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.v2 .v2-scene .sc-line path,.v2 .v2-scene .sc-line circle{stroke:var(--v2-olive);stroke-width:1.6}
+.v2 .v2-scene .sc-fill{fill:var(--v2-stone)!important}
+.v2 .v2-scene .sc-ridge{stroke:var(--v2-slate);stroke-width:1.2;opacity:.45}
+.v2 .v2-scene .sc-sea{stroke:var(--v2-gulf);stroke-width:1.4;opacity:.8}
+.v2 .v2-scene .sc-road{stroke:var(--v2-line);stroke-width:1.6}
+.v2 .v2-scene .sc-dash{stroke-dasharray:10 12;opacity:.7}
+.v2 .v2-scene .sc-stripe{stroke:var(--v2-gulf)!important}
+.v2 .v2-scene .sc-wheel{fill:var(--v2-bg)!important}
+.v2 .v2-scene .sc-wire{stroke:var(--v2-slate);stroke-width:1;opacity:.6}
+.v2 .v2-scene .sc-light{fill:#e8b64c;stroke:none;animation:v2-sc-light .5s ease-out both}
+.v2 .v2-scene .sc-trail{stroke:var(--v2-slate);stroke-width:1.2;stroke-dasharray:2 7;opacity:.6}
+.v2 .v2-scene .sc-move{animation:v2-sc-bus 1.8s cubic-bezier(.2,.7,.2,1) .2s both}
+.v2 .v2-scene .sc-move--plane{animation-name:v2-sc-plane}
+.v2.bus-page-poc .v2-scene{margin:4px 0 16px}
+@keyframes v2-sc-bus{from{transform:translateX(-90px)}to{transform:none}}
+@keyframes v2-sc-plane{from{transform:translate(-120px,34px)}to{transform:none}}
+@keyframes v2-sc-light{from{opacity:.12}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.v2 .v2-scene .sc-move,.v2 .v2-scene .sc-light{animation:none}}
+@media (max-width:767px){.v2 .v2-scene{margin:10px 0 14px}}
