@@ -114,3 +114,9 @@ body.v2.page-flights{background:var(--v2-bg)!important;background-image:none!imp
 .flights-v2 .flights-schedule-table th,.flights-v2 .flights-schedule-table td{box-sizing:border-box}
 /* Ruimte vasthouden tijdens het laden, zodat de luchthavenregel eronder niet verspringt (CLS). */
 .flights-v2 #flights-root:has(> .fl-status--loading:only-child){min-height:620px}
+/* Keuzeknoppen gelijk aan de buspagina: gekozen knop duidelijk lichter (ook donker), niet-gekozen rustiger. */
+.fl-seg__btn{font-weight:500}
+.fl-seg__btn i{opacity:.75}
+.fl-seg__btn[aria-selected="true"]{font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.fl-seg__btn[aria-selected="true"] i{opacity:1}
+html[data-theme="dark"] .fl-seg__btn[aria-selected="true"]{background:#2b4048;box-shadow:none}
