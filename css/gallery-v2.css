@@ -1,0 +1,38 @@
+/* Stap 8h: Foto's (gallery.html / gallery-el.html, body.v2.page-gallery), licht en donker.
+   Raster en vergroting komen uit app.js (initPhotoGalleryLightbox); dit bestand legt de nieuwe opmaak eroverheen.
+   Foto's staan meteen zichtbaar (geen invliegen), zodat de eerste foto snel in beeld is. */
+
+body.v2.page-gallery{background:var(--v2-bg)!important;background-image:none!important;color:var(--v2-ink)}
+.gallery-v2{max-width:920px;margin:0 auto;padding:24px 16px calc(var(--bottom-nav-h,64px) + 24px);box-sizing:border-box}
+
+/* ---------- Kop ---------- */
+.gal-head{margin:0 0 18px}
+.gal-title{margin:0;font-family:var(--v2-head);font-weight:600;font-size:30px;line-height:1.15;letter-spacing:0;color:var(--v2-ink);text-align:left}
+.gal-lead{margin:8px 0 0;max-width:60ch;font-size:15px;line-height:1.5;color:var(--v2-slate);text-align:left}
+.gal-credit{margin:8px 0 0;max-width:60ch;font-size:14px;line-height:1.5;color:var(--v2-slate);text-align:left}
+.gal-credit a{color:var(--v2-gulf);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- Raster ---------- */
+.gallery-v2 .photo-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important;margin:0!important;grid-auto-flow:dense}
+.gallery-v2 .photo-gallery-item{opacity:1!important;transform:none!important;border-radius:var(--v2-r-photo)!important;background:var(--v2-stone)!important;box-shadow:none!important;aspect-ratio:1/1;transition:none!important}
+.gallery-v2 .photo-gallery-item--hero{grid-column:1/-1;aspect-ratio:16/10}
+.gallery-v2 .photo-gallery-item--spotlight{grid-column:span 2;aspect-ratio:16/9}
+.gallery-v2 .photo-gallery-item img{transition:none!important;transform:none!important}
+.gallery-v2 .photo-gallery-item::after{display:none!important}
+.gallery-v2 .photo-gallery-item:focus-visible{outline:3px solid var(--v2-olive)!important;outline-offset:2px}
+@media (hover:hover) and (pointer:fine){
+  .gallery-v2 .photo-gallery-item:hover img{opacity:.88}
+}
+.gallery-v2 .photo-gallery-item:active img{opacity:.8}
+
+@media (min-width:640px){
+  .gallery-v2 .photo-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px!important}
+  .gallery-v2 .photo-gallery-item--hero{aspect-ratio:2/1}
+}
+@media (min-width:768px){
+  .gallery-v2{padding:40px 24px 48px}
+  .gal-title{font-size:36px}
+}
+@media (min-width:992px){
+  .gallery-v2 .photo-gallery-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}

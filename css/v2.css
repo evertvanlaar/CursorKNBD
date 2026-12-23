@@ -160,3 +160,5 @@ html[data-theme="dark"] .v2 .v2-footer__group a:hover,html[data-theme="dark"] .v
   .v2-cards .v2-biz .wishlist-btn{top:8px;right:8px!important;left:auto!important;background:rgba(255,255,255,.9)!important;color:#4f5b62!important}
   .v2-cards .v2-biz__body{padding-right:0}
 }
+/* Vergrote foto (galerij en bedrijfspagina): bijna zwarte achtergrond, zodat alleen de foto opvalt */
+.biz-detail-photo-lightbox::backdrop{background:rgba(6,12,15,.94)!important}

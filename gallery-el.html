@@ -20,15 +20,17 @@
     <meta name="theme-color" content="#4a6c4a">
     <link rel="manifest" href="/manifest.json">
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script>try{var p=localStorage.getItem('kalanera_theme')||'dark';document.documentElement.setAttribute('data-theme',p==='dark'||(p==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light')}catch(e){}</script>
     <link id="main-stylesheet" rel="stylesheet" href="style.css?v=3.1.169">
     <link rel="stylesheet" href="css/v2.css?v=3.1.169">
+    <link rel="stylesheet" href="css/gallery-v2.css?v=3.1.169">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"ImageGallery","@id":"https://kalanera.gr/gallery-el.html#gallery","name":"Φωτογραφίες | Οδηγός Καλών Νερών","url":"https://kalanera.gr/gallery-el.html","description":"Φωτογραφίες από τα Καλά Νερά και την περιοχή του Πηλίου — παραλίες, δρόμοι, θάλασσα και ορεινές απόψεις.","inLanguage":"el","isPartOf":{"@id":"https://kalanera.gr/index-el.html#website"},"about":{"@type":"Place","name":"Καλά Νερά","address":{"@type":"PostalAddress","addressLocality":"Καλά Νερά","addressRegion":"Πήλιο","addressCountry":"GR"}},"author":{"@type":"Organization","name":"Kala Nera InPhoto","sameAs":"https://www.facebook.com/kalanera.info"},"image":"https://kalanera.gr/photogallery/full/11131613118518988748.webp"}
     </script>
 </head>
-<body class="v2">
+<body class="page-gallery v2 v2-dark">
 
 <div id="offline-indicator" class="offline-banner" style="display: none;">
     <i class="fa fa-plane"></i> Αυτή τη στιγμή περιηγείστε εκτός σύνδεσης. Τα δεδομένα φορτώνονται από την προσωρινή μνήμη.
@@ -66,29 +68,24 @@
     </nav>
 </header>
 
-<main class="sheet-data-page flights-page photo-gallery-page" id="top">
-    <header class="flights-page-head">
-        <div class="flights-page-head-main">
-            <h1 class="flights-page-title"><i class="fa-solid fa-images" aria-hidden="true"></i> Φωτογραφίες</h1>
-            <p class="flights-iata-badge"><abbr title="Καλά Νερά &amp; Πήλιο">KN</abbr></p>
-        </div>
-        <p class="flights-page-kicker">Καλά Νερά <span class="flights-kicker-sep" aria-hidden="true">·</span> Πήλιο</p>
-        <p class="flights-page-lead flights-page-lead--desktop">Μια ματιά στο χωριό και την περιοχή — πατήστε μια φωτογραφία για μεγέθυνση, μετά σύρετε ή χρησιμοποιήστε τα βέλη.</p>
-        <p class="flights-page-lead flights-page-lead--mobile">Πατήστε για μεγέθυνση · σύρετε ή τα βέλη.</p>
-        <p class="photo-gallery-credit">Φωτογραφίες: <a href="https://www.facebook.com/kalanera.info" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f" aria-hidden="true"></i>Kala Nera InPhoto</a>. Ένα μεγάλο ευχαριστώ στους επισκέπτες των Καλών Νερών των οποίων οι φωτογραφίες εμφανίζονται σε αυτή τη συλλογή.</p>
+<main class="photo-gallery-page gallery-v2" id="top">
+    <header class="gal-head">
+        <h1 class="gal-title">Φωτογραφίες</h1>
+        <p class="gal-lead">Τα Καλά Νερά και η γύρω περιοχή, μέσα από τον φακό των επισκεπτών. Πατήστε μια φωτογραφία για μεγέθυνση και σύρετε για τις επόμενες.</p>
+        <p class="gal-credit">Φωτογραφίες από τη σελίδα <a href="https://www.facebook.com/kalanera.info" target="_blank" rel="noopener noreferrer">Kala Nera InPhoto</a> στο Facebook. Ευχαριστούμε όλους όσοι έστειλαν φωτογραφία.</p>
     </header>
     <div class="photo-gallery-grid" id="photo-gallery-grid" aria-label="Φωτογραφίες από τα Καλά Νερά και την περιοχή">
         <button type="button" class="photo-gallery-item photo-gallery-item--hero" data-gallery-index="0" aria-label="Προβολή φωτογραφίας 1 από 35">
-            <img src="photogallery/thumbs/11131613118518988748.webp" data-full-src="photogallery/full/11131613118518988748.webp" alt="Καλά Νερά και περιοχή, φωτογραφία 1" loading="eager" decoding="async" width="500" height="261">
+            <img src="photogallery/thumbs/20260806_165253.webp" srcset="photogallery/thumbs/20260806_165253.webp 560w, pix/gallery-hero-1100.webp 1100w, photogallery/full/20260806_165253.webp 1600w" sizes="(min-width:900px) 860px, 100vw" fetchpriority="high" data-full-src="photogallery/full/20260806_165253.webp" alt="Καλά Νερά και περιοχή, φωτογραφία 1" loading="eager" decoding="async" width="560" height="348">
         </button>
         <button type="button" class="photo-gallery-item" data-gallery-index="1" aria-label="Προβολή φωτογραφίας 2 από 35">
-            <img src="photogallery/thumbs/AddText_08-06-05.25.05.webp" data-full-src="photogallery/full/AddText_08-06-05.25.05.webp" alt="Καλά Νερά και περιοχή, φωτογραφία 2" loading="eager" decoding="async" width="560" height="421">
+            <img src="photogallery/thumbs/11131613118518988748.webp" data-full-src="photogallery/full/11131613118518988748.webp" alt="Καλά Νερά και περιοχή, φωτογραφία 2" loading="eager" decoding="async" width="500" height="261">
         </button>
         <button type="button" class="photo-gallery-item" data-gallery-index="2" aria-label="Προβολή φωτογραφίας 3 από 35">
-            <img src="photogallery/thumbs/AISelect_20260701_091508_Facebook.webp" data-full-src="photogallery/full/AISelect_20260701_091508_Facebook.webp" alt="Καλά Νερά και περιοχή, φωτογραφία 3" loading="eager" decoding="async" width="560" height="365">
+            <img src="photogallery/thumbs/AddText_08-06-05.25.05.webp" data-full-src="photogallery/full/AddText_08-06-05.25.05.webp" alt="Καλά Νερά και περιοχή, φωτογραφία 3" loading="eager" decoding="async" width="560" height="421">
         </button>
         <button type="button" class="photo-gallery-item" data-gallery-index="3" aria-label="Προβολή φωτογραφίας 4 από 35">
-            <img src="photogallery/thumbs/20260806_165253.webp" data-full-src="photogallery/full/20260806_165253.webp" alt="Καλά Νερά και περιοχή, φωτογραφία 4" loading="eager" decoding="async" width="560" height="348">
+            <img src="photogallery/thumbs/AISelect_20260701_091508_Facebook.webp" data-full-src="photogallery/full/AISelect_20260701_091508_Facebook.webp" alt="Καλά Νερά και περιοχή, φωτογραφία 4" loading="eager" decoding="async" width="560" height="365">
         </button>
         <button type="button" class="photo-gallery-item photo-gallery-item--spotlight" data-gallery-index="4" aria-label="Προβολή φωτογραφίας 5 από 35">
             <img src="photogallery/thumbs/20260708_082748.webp" data-full-src="photogallery/full/20260708_082748.webp" alt="Καλά Νερά και περιοχή, φωτογραφία 5" loading="lazy" decoding="async" width="560" height="420">
