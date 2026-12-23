@@ -81,3 +81,9 @@ body.v2.page-events{background:var(--v2-bg)!important;background-image:none!impo
 .events-v2 .events-period-details[data-period-current="true"] .events-period-cards{border-left-color:var(--v2-gulf)!important}
 .events-v2 .events-period-details[open]>.events-period-summary .events-period-title{color:var(--v2-ink)!important}
 .events-v2 .events-period-details:not([open])>.events-period-summary .events-period-title{color:var(--v2-ink)!important;opacity:.92}
+/* Keuzeknoppen gelijk aan bus en flights: gekozen knop duidelijk lichter (ook donker), niet-gekozen rustiger. */
+.ev-seg__btn{font-weight:500}
+.ev-seg__btn[aria-selected="true"]{font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+html[data-theme="dark"] .ev-seg__btn[aria-selected="true"]{background:#2b4048;box-shadow:none}
+/* De oude style.css-regel maakte de balk achter de keuzeknoppen doorzichtig: balk terug, zoals op bus en flights. */
+.events-v2 .ev-seg.events-sort-toggle{display:inline-flex!important;align-items:stretch!important;gap:2px!important;width:auto!important;max-width:100%!important;padding:3px!important;border-radius:calc(var(--v2-r-ctl) + 3px)!important;background:var(--v2-stone)!important}
