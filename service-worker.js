@@ -1,6 +1,6 @@
 // service-worker.js
-const VERSION = '3.1.169'; // Dit sturen we naar de Sheet
-const CACHE_NAME = 'kalanera-cache-v3.1.169'; // Per versie: app.js/style.css?v=…, manifest, iconen
+const VERSION = '3.2.0'; // Dit sturen we naar de Sheet
+const CACHE_NAME = 'kalanera-cache-v3.2.0'; // Per versie: app.js/style.css?v=…, manifest, iconen
 
 // Vaste namen (niet per versie): blijven na een deploy staan, zodat de app offline blijft werken.
 // Network-first houdt ze online actueel. Bij een wijziging van de cache-opbouw: -v1 ophogen.
