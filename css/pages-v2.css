@@ -4,6 +4,84 @@
      (het formulier heeft eigen, donkere tekstkleuren, dus ook in donkere modus een licht vlak).
    - Installeren (body.page-install-landing): logo, titel, Play-knop of QR-codes, zonder kaart-in-kaart.
    Welke installatiekaart zichtbaar is, regelt style.css met body.install-platform-*; dat blijft ongemoeid. */
+/* Uit style.css (3.2.11, stap 6): regels die alleen op deze pagina('s) kunnen voorkomen. Volgorde zoals in style.css. */
+body.page-install-landing.install-platform-desktop .install-landing{max-width:560px}
+.install-landing-card--desktop{padding:24px 20px}
+.install-landing-card--desktop .install-landing-lead{margin-bottom:16px}
+.install-landing-qr-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px;text-align:center;align-items:stretch}
+.install-landing-qr-tile{display:flex;flex-direction:column;align-items:center;padding:14px 10px;border-radius:var(--kn-radius-md);background:rgba(248,250,252,.85);border:1px solid rgba(74,108,74,.18)}
+.install-landing-qr-tile__meta{min-height:4.6em;margin:0 0 10px;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;width:100%;box-sizing:border-box}
+.install-landing-qr-tile__title{margin:0 0 4px;font-size:.92rem;color:var(--text)}
+.install-landing-qr-tile__hint{margin:0;font-size:.78rem;line-height:1.35;color:var(--muted)}
+.install-landing-qr-frame{width:160px;height:160px;max-width:100%;margin:0 auto;padding:12px;box-sizing:border-box;background:var(--kn-white);border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,.1);display:flex;align-items:center;justify-content:center}
+.install-landing-qr-frame img{display:block;width:100%;height:100%;object-fit:contain;border:none;box-shadow:none;background:transparent}
+@media (max-width:420px){
+.install-landing-qr-grid{grid-template-columns:1fr;gap:12px}
+}
+.install-landing-help--advanced{margin-top:16px}
+.install-landing-play-store{margin:0 0 4px}
+.install-landing-play-trust{margin:10px 0 0;font-size:.82rem;color:var(--muted);line-height:1.4}
+body.page-install-landing .install-landing{
+  padding-bottom:calc(var(--bottom-nav-h, 64px) + env(safe-area-inset-bottom, 0px) + 24px);
+}
+@media (min-width: 992px){
+body.page-install-landing .install-landing{padding-bottom:48px}
+}
+.install-landing{max-width:520px;margin:0 auto;padding:24px 20px 48px}
+.install-landing-card{background:var(--kn-white);border-radius:var(--kn-radius-lg);padding:28px 22px;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.08);border:1px solid rgba(74,108,74,.2)}
+.install-landing-logo{width:72px;height:72px;border-radius:var(--kn-radius-lg);margin:0 auto 16px;display:block}
+.install-landing-card h1{font-size:1.45rem;margin:0 0 8px;color:var(--text)}
+.install-landing-lead{margin:0 0 20px;color:var(--muted);font-size:.95rem;line-height:1.45}
+.install-landing-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:320px;margin:0 auto;padding:14px 20px;border:none;border-radius:var(--kn-radius-md);background:var(--primary-olive);color:var(--kn-white);font-size:1.05rem;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(74,108,74,.35)}
+.install-landing-btn-primary:active{transform:scale(.98)}
+.install-landing-btn-primary.install-landing-btn--waiting{opacity:.65;cursor:wait}
+.install-landing-hint{margin:14px 0 0;font-size:.85rem;color:var(--muted);line-height:1.4}
+.install-landing-steps{margin:18px 0 0;padding-left:1.25rem;text-align:left;font-size:.92rem;line-height:1.5;color:var(--text)}
+.install-landing-steps li{margin-bottom:8px}
+.install-landing-steps li:last-child{margin-bottom:0}
+.install-landing-steps--ios i.fa-share-square{color:#007aff}
+.install-landing-help{margin:14px auto 0;max-width:320px;text-align:left}
+.install-landing-help > summary{cursor:pointer;list-style:none;font-weight:800;color:var(--primary-olive);user-select:none}
+.install-landing-help > summary::-webkit-details-marker{display:none}
+.install-landing-help > summary::after{content:'▾';float:right;opacity:.9}
+.install-landing-help[open] > summary::after{content:'▴'}
+.install-landing-help[open]{padding-top:8px}
+.install-landing-help .install-landing-steps{margin:12px 0 0}
+.install-landing-help .install-landing-hint{margin:10px 0 0}
+body.page-install-landing.install-platform-desktop .install-landing-card[data-install-ui="desktop"]{display:block !important}
+body.wotai-nightmode .install-landing-card{background:#1e2a1e;border-color:rgba(141,179,141,.25)}
+.form-container{background:var(--kn-white) !important;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid rgba(45, 90, 39, 0.15) !important;border-radius:20px !important;padding:15px 15px 40px 15px !important;overflow:visible !important;max-width:700px;margin:20px auto;box-shadow:0 8px 24px rgba(15,23,42,0.06)}
+.form-container iframe{min-height:850px !important;width:100% !important;margin-bottom:20px !important;color-scheme:light}
+.legal-page{max-width:42rem;margin:0 auto;padding:28px 20px calc(var(--bottom-nav-h, 64px) + 48px);box-sizing:border-box;line-height:1.65;color:var(--text-main,#333)}
+@media (min-width:992px){
+.legal-page{padding-bottom:48px}
+}
+.legal-page h1{font-size:clamp(1.35rem,4vw,1.75rem);margin:0 0 .75rem;line-height:1.25;letter-spacing:-0.02em}
+.legal-page .legal-meta{font-size:.875rem;color:var(--kn-ink-600);margin:0 0 2rem;line-height:1.5}
+.legal-page h2{font-size:1.05rem;margin:2rem 0 .65rem;color:var(--primary-olive,var(--kn-green-700))}
+.legal-page h3{font-size:.95rem;margin:1.25rem 0 .5rem;color:var(--text,var(--kn-ink-800))}
+.legal-page p,.legal-page li{font-size:.9375rem;margin:.55rem 0}
+.legal-page ul{padding-left:1.25rem;margin:.5rem 0 .75rem}
+.legal-page code{font-size:.85em;background:rgba(0,0,0,.06);padding:.1em .35em;border-radius:4px}
+.legal-page .legal-note{font-size:.875rem;color:var(--kn-ink-600);margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--border,var(--kn-line));line-height:1.55}
+.t-form-page .t-form-embed{margin:0 auto;max-width:min(100% - 1.25rem,38rem);box-sizing:border-box}
+.t-form-page .t-form-embed-inner.form-container,
+.t-form-page .form-container{
+  margin:0 auto;padding:.25rem 0 1.25rem;max-width:100%;
+  background:transparent;border:none;border-radius:0;box-shadow:none
+}
+.t-form-page .t-form-embed-inner.form-container iframe,
+.t-form-page .form-container iframe{
+  display:block;min-height:760px!important;width:100%!important;margin:0!important;
+  border:1px solid rgba(15,23,42,.08);border-radius:10px;background:var(--kn-white)
+}
+@supports (zoom:1){
+.t-form-page .t-form-embed-inner.form-container iframe{zoom:.94}
+}
+@media (min-width:768px){
+.t-form-page .t-form-embed{max-width:min(100% - 2rem,40rem)}
+}
+/* einde uit style.css */
 
 body.v2.page-text,body.v2.page-tform,body.v2.page-install-landing{background:var(--v2-bg)!important;background-image:none!important;color:var(--v2-ink)}
 

@@ -1,6 +1,12 @@
 /* Stap 8i: Vluchten (flights.html / flights-el.html, main.flights-v2), licht en donker. Vervangt css/flights.css.
    Opbouw uit flights-page.js: keuze Alles / Aankomst / Vertrek, per dag kaarten (mobiel) of één tabel (vanaf 768px),
    daarna uitleg, laatste controle en verwijzingen naar bus en nuttige nummers. */
+/* Uit style.css (3.2.11, stap 6): regels die alleen op deze pagina('s) kunnen voorkomen. Volgorde zoals in style.css. */
+.flights-page .flights-stack{display:none}
+@media (max-width:767px){
+.flights-page .flights-stack{display:block;margin:0 auto .25rem;max-width:min(100% - 1.25rem,21.5rem);padding:0 .125rem}
+}
+/* einde uit style.css */
 
 body.v2.page-flights{background:var(--v2-bg)!important;background-image:none!important;color:var(--v2-ink)}
 .flights-v2{max-width:1000px;margin:0 auto;padding:24px 16px calc(var(--bottom-nav-h,64px) + 24px);box-sizing:border-box}

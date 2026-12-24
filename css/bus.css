@@ -1,4 +1,25 @@
-/* version 3.2.10 — stijl alleen voor de buspagina's (bus.html, bus-el.html). Hier wijzigen: deze regels staan sinds 3.1.158 niet meer in style.css (gesplitst met CursorKNBD-intern/tools/css/split-css.mjs). */
+/* version 3.2.11 — stijl alleen voor de buspagina's (bus.html, bus-el.html). Hier wijzigen: deze regels staan sinds 3.1.158 niet meer in style.css (gesplitst met CursorKNBD-intern/tools/css/split-css.mjs). */
+/* Uit style.css (3.2.11, stap 6): regels die alleen op deze pagina('s) kunnen voorkomen. Volgorde zoals in style.css. */
+.sheet-data-page{max-width:42rem;margin:0 auto;padding:24px 20px calc(var(--bottom-nav-h,64px)+40px);box-sizing:border-box}
+.sheet-data-page.flights-page{padding-top:clamp(32px,3.5vw,48px)}
+@media (min-width:768px){
+.sheet-data-page.flights-page{max-width:min(100% - 2.5rem,56rem);padding-left:24px;padding-right:24px}
+}
+@media (min-width:1100px){
+.sheet-data-page.flights-page{max-width:min(100% - 3rem,62rem)}
+}
+.sheet-data-page h1{font-size:clamp(1.35rem,4vw,1.65rem);margin:0 0 .5rem;color:var(--primary-olive,var(--kn-green-700))}
+.flights-page .flights-page-title{flex:1 1 auto;min-width:0;font-size:clamp(1.25rem,3.8vw,1.55rem);margin:0;color:var(--primary-olive,var(--kn-green-700));letter-spacing:-.02em;text-align:left;margin-inline-start:max(4px, env(safe-area-inset-left, 0px))}
+.flights-page-kicker{margin:.28rem 0 0;font-size:.8125rem;font-weight:700;color:var(--text-main,var(--kn-ink-700));letter-spacing:.02em;margin-inline-start:max(4px, env(safe-area-inset-left, 0px))}
+.flights-kicker-sep{opacity:.45;padding:0 .15rem}
+.flights-page-lead{margin:.55rem 0 0;font-size:.8125rem;line-height:1.45;color:var(--muted,var(--kn-ink-500));max-width:36em;margin-inline-start:max(4px, env(safe-area-inset-left, 0px))}
+.flights-page-lead--mobile{display:none}
+@media (max-width:767px){
+.flights-page .flights-page-lead--desktop{display:none}
+.flights-page .flights-page-lead--mobile{display:block}
+}
+.flights-card{border:1px solid var(--border,var(--kn-line));border-radius:10px;padding:.4rem .55rem .45rem;margin:0 0 .35rem;background:var(--kn-white);box-shadow:0 1px 8px rgba(0,0,0,.04)}
+/* einde uit style.css */
 
 .bus-day-input-label{
   flex:0 0 auto;

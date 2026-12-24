@@ -1,5 +1,21 @@
 /* Stap 8e: Favorieten (wishlist.html / wishlist-el.html, body.v2.page-wishlist), licht en donker.
    De kaarten zelf staan in css/v2.css (body.v2-cards), gelijk aan de homepage. */
+/* Uit style.css (3.2.11, stap 6): regels die alleen op deze pagina('s) kunnen voorkomen. Volgorde zoals in style.css. */
+.page-wishlist .wishlist-toolbar{
+  margin:0 8px 1rem;
+  padding:0 0 11px;
+  max-width:min(100% - 1.25rem,21.5rem);
+  margin-inline:auto
+}
+.page-wishlist .wishlist-toolbar[hidden]{display:none!important}
+@media screen and (min-width:768px){
+.page-wishlist .wishlist-toolbar{max-width:none;margin-inline:0 0 1rem}
+.page-wishlist .hub-category-grid{max-width:900px;margin-inline:auto}
+}
+@media screen and (min-width:992px){
+.page-wishlist .hub-category-grid{max-width:1100px}
+}
+/* einde uit style.css */
 
 body.v2.page-wishlist{background:var(--v2-bg)!important;background-image:none!important;color:var(--v2-ink)}
 .wishlist-v2{max-width:1120px;margin:0 auto;padding:24px 16px calc(var(--bottom-nav-h,64px) + 24px);box-sizing:border-box}

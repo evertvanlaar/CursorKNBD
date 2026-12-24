@@ -1,4 +1,150 @@
 /* Stap 8b: homepage (index.html / index-el.html, body.home-v2). Gedeelde delen staan in css/v2.css. */
+/* Uit style.css (3.2.11, stap 6): regels die alleen op deze pagina('s) kunnen voorkomen. Volgorde zoals in style.css. */
+.main-container{width:100%;max-width:1140px;margin:40px auto;padding:0 20px;box-sizing:border-box}
+@media (max-width:767px){
+body[data-bus-view="full"] .main-container{margin-top:20px;padding-left:10px;padding-right:10px}
+}
+.hero-section{width:100%;min-height:400px;min-height:max(560px,65vh);background-image:linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.1)), url('villageoverview.jpg');background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0}
+.hero-section--hub{align-items:flex-end;padding-bottom:0;min-height:max(480px,62vh)}
+.hero-hub-search-container{max-width:none;margin:0 !important}
+.hero-hub-search-input{background:rgba(255,255,255,.94)!important;border:1px solid rgba(255,255,255,.35)!important;box-shadow:0 8px 28px rgba(0,0,0,.18)!important;color:var(--kn-ink-800)!important;padding:11px 15px 11px 42px!important;font-size:var(--kn-text-base)!important}
+.hero-hub-search-input::placeholder{color:var(--kn-ink-500)}
+.hero-section--hub .webcam-float-wrapper--hub:not(.is-open){transform:scale(.92);transform-origin:bottom right}
+.page-home-hub .webcam-float-wrapper--hub .webcam-hub-trigger{display:none}
+.page-home-hub .webcam-float-wrapper--hub .webcam-hub-close{display:none}
+.page-home-hub .webcam-float-wrapper--hub .webcam-hub-panel{display:block;width:100%;height:100%}
+.main-container--hub{padding-top:0}
+.page-home-hub .hub-filter-bar, .page-wishlist .hub-filter-bar{
+  margin:0 12px 0;padding:0 0 11px;
+  background:transparent;border:none;box-shadow:none;
+  border-bottom:1px solid rgba(15,23,42,.08)
+}
+.page-home-hub .hub-filter-row, .page-wishlist .hub-filter-row{display:flex;flex-direction:column;gap:0;min-width:0}
+.page-home-hub .hub-filter-meta, .page-wishlist .hub-filter-meta{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  margin:0 0 4px;padding:0 2px
+}
+.page-home-hub .hub-filter-label, .page-wishlist .hub-filter-label{
+  font-size:var(--kn-text-sm);font-weight:800;color:var(--kn-ink-600);line-height:1.2
+}
+.page-home-hub .hub-filter-util, .page-wishlist .hub-filter-util{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px}
+.page-home-hub .hub-filter-link, .page-wishlist .hub-filter-link{
+  -webkit-appearance:none;appearance:none;
+  flex:0 0 auto;margin:0;padding:0;border:0;background:transparent;
+  font-size:var(--kn-text-xs);font-weight:700;line-height:1.2;color:var(--kn-ink-500);cursor:pointer;white-space:nowrap;
+  text-decoration:underline;text-decoration-color:rgba(100,116,139,.35);text-underline-offset:3px;
+  -webkit-tap-highlight-color:transparent;transition:color .15s ease,text-decoration-color .15s ease
+}
+.page-home-hub .hub-filter-link, .page-wishlist .hub-filter-link:hover,.page-home-hub .hub-filter-link, .page-wishlist .hub-filter-link:focus-visible{color:var(--kn-green-900);text-decoration-color:rgba(45,90,39,.45)}
+.page-home-hub .hub-filter-link{color:var(--kn-ink-600)}
+.page-home-hub .hub-filter-scroll{flex:1 1 100%;width:100%;min-width:0;overflow:hidden;margin:0;padding:0}
+.page-home-hub .hub-filter-scroll .location-quick{
+  display:flex;flex-wrap:nowrap;align-items:flex-end;gap:0;
+  padding:0 0 2px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  scroll-snap-type:x proximity;scrollbar-width:none;
+  border-bottom:1px solid rgba(15,23,42,.06)
+}
+.page-home-hub .hub-filter-scroll .location-quick::-webkit-scrollbar{display:none}
+.page-home-hub .hub-filter-scroll .loc-btn{
+  flex:0 0 auto;scroll-snap-align:start;
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:0;height:auto;margin:0;padding:8px 12px 10px;
+  border:none!important;border-radius:0!important;
+  border-bottom:2px solid transparent!important;
+  background:transparent!important;box-shadow:none!important;
+  font-size:var(--kn-text-sm);font-weight:700;line-height:1.2;color:var(--kn-ink-500)!important;
+  cursor:pointer;white-space:nowrap;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  transition:color .15s ease,border-color .15s ease,opacity .15s ease
+}
+.page-home-hub .hub-filter-scroll .loc-btn i{display:none}
+.page-home-hub .hub-filter-scroll .loc-btn.active{
+  color:var(--kn-green-900)!important;border-bottom-color:var(--kn-green-900)!important;
+  background:transparent!important;box-shadow:none!important
+}
+.page-home-hub .hub-filter-scroll .loc-btn.loc-btn--off{
+  opacity:.38;color:var(--kn-ink-400)!important;border-bottom-style:dashed!important;
+  border-bottom-color:rgba(148,163,184,.35)!important;background:transparent!important
+}
+@media (hover:hover) and (pointer:fine){
+.page-home-hub .hub-filter-scroll .loc-btn:hover:not(.active){color:var(--kn-ink-700)!important}
+}
+@media screen and (max-width:767px){
+.page-home-hub .hero-section--hub{min-height:max(380px,46vh)}
+.page-home-hub .hero-section--hub .webcam-float-wrapper--hub{
+    position:absolute;top:max(10px, env(safe-area-inset-top, 0px));left:12px;right:auto;bottom:auto;width:auto;height:auto;border:none;background:transparent;box-shadow:none;transform:none;overflow:visible
+  }
+.page-home-hub .webcam-float-wrapper--hub .webcam-hub-trigger{
+    display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:2px solid rgba(255,255,255,.92);background:rgba(15,23,42,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--kn-white);cursor:pointer;padding:0;position:relative;-webkit-tap-highlight-color:transparent
+  }
+.page-home-hub .webcam-float-wrapper--hub .webcam-hub-trigger i{font-size:1rem}
+.page-home-hub .webcam-live-dot{position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:#ef4444;border:2px solid rgba(255,255,255,.92);animation:pulse-live 1.5s infinite}
+.page-home-hub .webcam-float-wrapper--hub:not(.is-open) .webcam-hub-panel{display:none!important}
+.page-home-hub .webcam-float-wrapper--hub.is-open .webcam-hub-trigger{display:none}
+.page-home-hub .webcam-float-wrapper--hub.is-open{
+    width:min(152px,44vw);border-radius:10px;border:2px solid rgba(255,255,255,.92);box-shadow:0 6px 20px rgba(0,0,0,.4);background:#000;overflow:hidden
+  }
+.page-home-hub .webcam-float-wrapper--hub.is-open .webcam-hub-panel{display:block;position:relative;width:100%;height:86px}
+.page-home-hub .webcam-float-wrapper--hub.is-open .webcam-hub-close{
+    display:flex;align-items:center;justify-content:center;position:absolute;top:4px;right:4px;z-index:102;width:24px;height:24px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:var(--kn-white);cursor:pointer;padding:0;font-size:var(--kn-text-xs)
+  }
+.page-home-hub .webcam-float-wrapper--hub.is-open .webcam-live-badge{top:4px;left:4px;font-size:var(--kn-text-xs);padding:1px 4px}
+.page-home-hub .webcam-float-wrapper--hub.is-open .webcam-live-badge::before{width:4px;height:4px}
+.page-home-hub .webcam-float-wrapper--hub.is-open.is-zoomed{
+    width:92vw;height:calc(92vw * .5625);top:auto;bottom:max(16px, env(safe-area-inset-bottom, 0px));left:4vw;border-radius:14px
+  }
+.page-home-hub .webcam-float-wrapper--hub.is-open.is-zoomed .webcam-hub-panel{height:100%}
+.page-home-hub .hub-filter-bar, .page-wishlist .hub-filter-bar{margin:0 10px 0;padding-bottom:10px}
+.page-home-hub .hub-filter-scroll .loc-btn{font-size:12.5px;padding:7px 10px 9px}
+.page-home-hub .hub-filter-link, .page-wishlist .hub-filter-link{font-size:var(--kn-text-xs)}
+}
+@media screen and (min-width:768px){
+.hero-section--hub{min-height:max(520px,72vh)}
+.hero-hub-search-container{max-width:520px;margin-inline:auto!important}
+.page-home-hub .hero-section--hub .webcam-float-wrapper--hub{width:130px;height:75px;border-radius:10px;border:2px solid rgba(255,255,255,.9);box-shadow:0 4px 12px rgba(0,0,0,.4);background:#000;overflow:hidden;cursor:pointer}
+.page-home-hub .hero-section--hub .webcam-float-wrapper--hub.is-zoomed{width:500px;height:281px}
+.page-home-hub .hub-filter-bar, .page-wishlist .hub-filter-bar{max-width:900px;margin-left:auto;margin-right:auto}
+}
+.search-container{position:relative;margin-bottom:35px !important;max-width:500px;margin-inline:auto}
+.search-icon{position:absolute;left:18px;top:50% !important;transform:translateY(-50%) !important;color:var(--kn-green-900) !important;font-size:var(--kn-text-md) !important;z-index:10 !important;pointer-events:none;display:block !important}
+.directory-location-row{box-sizing:border-box}
+.directory-location-row:not(.directory-location-row--scroll) .location-quick{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;
+}
+@media screen and (max-width:640px){
+.main-container{margin:24px auto;padding:0 16px}
+}
+.ios-banner{position:sticky;top:0;z-index:1001;background:var(--kn-white);border-bottom:1px solid #d1d1d6;padding:15px;font-size:var(--kn-text-base);color:#1c1c1e;text-align:left;box-shadow:0 4px 10px rgba(0,0,0,0.1)}
+.ios-banner i.fa-share-square{color:#007aff;font-size:1.2rem;margin:0 3px}
+.webcam-float-wrapper{position:absolute;bottom:15px;left:15px;width:130px;height:75px;border-radius:10px;border:2px solid rgba(255, 255, 255, 0.9);box-shadow:0 4px 12px rgba(0, 0, 0, 0.4);overflow:hidden;cursor:pointer;z-index:999999;transition:all 0.5s cubic-bezier(0.19, 1, 0.22, 1);background-color:#000}
+.webcam-live-badge{position:absolute;top:6px;left:6px;background:rgba(255, 0, 0, 0.85);color:var(--kn-white);font-size:var(--kn-text-xs);font-weight:800;padding:2px 6px;border-radius:4px;letter-spacing:0.5px;z-index:101;display:flex;align-items:center;gap:4px}
+.webcam-live-badge::before{content:'';width:5px;height:5px;background-color:var(--kn-white);border-radius:50%;display:inline-block;animation:pulse-live 1.5s infinite}
+.webcam-img{width:100%;height:100%;object-fit:cover;display:block}
+.webcam-float-wrapper:hover{transform:scale(1.05);border-color:var(--kn-white)}
+.webcam-float-wrapper.is-zoomed{width:92vw;height:calc(92vw * 0.5625);left:4vw;bottom:20px;border-radius:15px;box-shadow:0 20px 40px rgba(0, 0, 0, 0.6);border-color:var(--kn-white);z-index:999999}
+@supports (height:100dvh){
+.hero-section{min-height:max(560px,65dvh)}
+}
+@supports (height:1lvh){
+.hero-section{min-height:max(560px,65lvh)}
+}
+@media screen and (max-width: 991px){
+.hero-section{min-height:max(300px,50vh)}
+}
+@media all and (display-mode: standalone), (display-mode: fullscreen){
+.hero-section{min-height:max(260px,44vh)}
+}
+@media (min-width: 768px){
+.webcam-float-wrapper:hover:not(.is-zoomed){transform:translateY(-5px);box-shadow:0 8px 16px rgba(0, 0, 0, 0.4)}
+}
+@media (min-width: 1024px){
+.webcam-float-wrapper.is-zoomed{width:500px;height:281px;left:20px}
+}
+.hero-section{background-image:linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.1)), url('pix/hero/villageoverview-1600.webp')}
+@media (min-width:768px) and (min-resolution:1.5dppx), (min-width:1600px){
+.hero-section{background-image:linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.1)), url('pix/hero/villageoverview-2048.webp')}
+}
+/* einde uit style.css */
 
 body.home-v2{background:var(--v2-bg)!important;color:var(--v2-ink)}
 body.home-v2 .main-container--hub{background:transparent;padding-left:0!important;padding-right:0!important;max-width:none!important}
@@ -9,7 +155,8 @@ body.home-v2 .main-container--hub{background:transparent;padding-left:0!importan
   position:relative;height:240px;min-height:0!important;padding:0!important;margin:0!important;display:block!important;
   background-size:cover!important;background-position:center 60%!important;border-radius:0!important;
   background-image:linear-gradient(to top,rgba(10,20,24,.55),rgba(10,20,24,0) 55%),url('../pix/hero/villageoverview-1600.webp')!important}
-@media (min-width:768px) and (min-resolution:1.5dppx),(min-width:1600px){
+/* 2048 ook voor liggende telefoons van 481-767 px als breedte x pixeldichtheid boven 1600 komt (3.2.11); zelfde keuze als de preloads */
+@media (min-width:768px) and (min-resolution:1.5dppx),(min-width:1600px),(min-width:534px) and (max-width:767px) and (min-resolution:2.51dppx),(min-width:640px) and (max-width:767px) and (min-resolution:2.01dppx){
   .home-v2 .hero-section.v2-hero{background-image:linear-gradient(to top,rgba(10,20,24,.55),rgba(10,20,24,0) 55%),url('../pix/hero/villageoverview-2048.webp')!important}
 }
 /* Telefoons tot 480 px breed (3.2.10): de foto in de maat die het scherm nodig heeft (in beeld hooguit 480 px breed, maal de pixeldichtheid).
@@ -87,6 +234,23 @@ html[data-theme="dark"] .home-v2 .hub-filter-scroll .loc-btn.active:not(.loc-btn
 .home-v2 #business-list{margin:6px 16px 0!important;padding:0!important}
 .home-v2 #business-list .business-grid,.home-v2 #business-list > div{display:block;gap:0;padding:0;margin:0;background:transparent;box-shadow:none;border:0}
 .home-v2 .status-msg{color:var(--v2-slate)}
+
+/* ---------- Net toegevoegd (3.2.11): strook met bedrijven waarvan HighlightUntil nog niet voorbij is ---------- */
+.home-v2 .just-added{margin:14px 16px 4px;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.home-v2 .just-added__head{margin:0 0 10px}
+.home-v2 .just-added__title{margin:0;font-family:var(--v2-head);font-weight:600;font-size:17px;line-height:1.2;letter-spacing:0;text-transform:none;color:var(--v2-ink)}
+.home-v2 .just-added__rail{gap:12px;padding:0 0 10px;scrollbar-width:none}
+.home-v2 .just-added__rail::-webkit-scrollbar{display:none}
+.home-v2 .just-added-card{width:136px;color:var(--v2-ink)}
+.home-v2 .just-added-card__media{width:136px;height:102px;border:0;border-radius:var(--v2-r-photo);background:var(--v2-stone);box-shadow:none}
+.home-v2 .just-added-card__name{margin-top:7px;font-family:var(--v2-head);font-size:15px;font-weight:600;letter-spacing:0;color:var(--v2-ink)}
+.home-v2 .just-added .biz-new-badge{top:7px;left:7px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--v2-gulf);background:var(--v2-gulf-soft);box-shadow:none} /* zelfde label als in de lijst (v2.css) */
+.home-v2 .just-added-card:focus-visible{outline:2px solid var(--v2-olive);outline-offset:3px;border-radius:var(--v2-r-photo)}
+@media (min-width:768px){
+  .home-v2 .just-added{box-sizing:border-box;max-width:1120px;margin:18px auto 10px;padding:0 24px}
+  .home-v2 .just-added-card,.home-v2 .just-added-card__media{width:176px}
+  .home-v2 .just-added-card__media{height:132px}
+}
 
 /* ---------- Breed scherm ---------- */
 @media (min-width:768px){

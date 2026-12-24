@@ -1,6 +1,17 @@
 /* Stap 8h: Foto's (gallery.html / gallery-el.html, body.v2.page-gallery), licht en donker.
    Raster en vergroting komen uit app.js (initPhotoGalleryLightbox); dit bestand legt de nieuwe opmaak eroverheen.
    Foto's staan meteen zichtbaar (geen invliegen), zodat de eerste foto snel in beeld is. */
+/* Uit style.css (3.2.11, stap 6): regels die alleen op deze pagina('s) kunnen voorkomen. Volgorde zoals in style.css. */
+.photo-gallery-item--hero{
+  grid-column:1 / -1;aspect-ratio:16/9;border-radius:var(--kn-radius-lg)
+}
+.photo-gallery-item--spotlight{
+  grid-column:span 2;aspect-ratio:16/9;border-radius:15px
+}
+@media (min-width:992px){
+.photo-gallery-item--spotlight{aspect-ratio:2/1}
+}
+/* einde uit style.css */
 
 body.v2.page-gallery{background:var(--v2-bg)!important;background-image:none!important;color:var(--v2-ink)}
 .gallery-v2{max-width:920px;margin:0 auto;padding:24px 16px calc(var(--bottom-nav-h,64px) + 24px);box-sizing:border-box}
