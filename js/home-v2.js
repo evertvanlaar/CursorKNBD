@@ -104,9 +104,16 @@
     // Schuifbalken (categorieën, gebieden): zachte rand rechts zolang er nog meer staat
     function watchOverflow(el) {
         if (!el) return;
+        // Hooguit één meting per beeldverversing: bij het vullen van de lijst komen er veel wijzigingen tegelijk binnen
+        let queued = false;
         const upd = () => {
-            el.classList.toggle('is-overflow', el.scrollWidth > el.clientWidth + 2);
-            el.classList.toggle('is-end', el.scrollLeft + el.clientWidth >= el.scrollWidth - 2);
+            if (queued) return;
+            queued = true;
+            requestAnimationFrame(() => {
+                queued = false;
+                el.classList.toggle('is-overflow', el.scrollWidth > el.clientWidth + 2);
+                el.classList.toggle('is-end', el.scrollLeft + el.clientWidth >= el.scrollWidth - 2);
+            });
         };
         el.addEventListener('scroll', upd, { passive: true });
         new ResizeObserver(upd).observe(el);
