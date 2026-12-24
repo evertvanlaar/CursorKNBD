@@ -513,11 +513,9 @@ let activeLocations = new Set();
 /** Home hub (?cat=): null = no category filter (after user clears); default Eat on first load */
 let activeCategory = null;
 const HUB_DEFAULT_CATEGORY = 'Eat';
-let hubCategoryScrollPending = false;
 /** Category to restore when hub search is cleared (undefined = not searching). */
 let hubCategoryBeforeSearch;
 let deferredPrompt; // Global variabele voor PWA
-let listMode = (localStorage.getItem('kalanera_list_mode') || 'categories'); // 'categories' | 'az'
 
 /** Webhook: platte array óf `{ rows|data|items: [...] }` (cache-/Respond-node verschillen). */
 function normalizeBusinessWebhookPayload(parsed) {
@@ -784,7 +782,7 @@ function rewriteDomPixImagesToSameOrigin(root = document) {
 }
 
 // --- STAP 2: VERSIE-BEHEER (SLECHTS OP 1 PLEK AANPASSEN) ---
-const APP_VERSION = '3.2.11'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
+const APP_VERSION = '3.2.12'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
 let CURRENT_APP_VERSION = APP_VERSION; 
 
 if ('serviceWorker' in navigator) {
@@ -1753,10 +1751,6 @@ function showInstallGuidance(scenario) {
     setInstallBannerAwarenessVisible(!INSTALL_GUIDANCE_NO_AWARENESS.has(scenario));
 }
 
-function useMagazineCardLayout() {
-    return (isHomeHubPage() && activeCategory) || isWishlistPage();
-}
-
 function resolveCategoryParam(raw) {
     if (!raw || !String(raw).trim()) return null;
     const norm = String(raw).trim().toLowerCase();
@@ -1871,8 +1865,6 @@ function renderHubIdlePrompt() {
     const container = document.getElementById('business-list');
     if (!container) return;
     container.innerHTML = '';
-    const existing = document.querySelector('.alpha-index');
-    if (existing) existing.remove();
 }
 
 function renderHubDirectoryLoadError() {
@@ -1968,7 +1960,7 @@ function scrollToBusinessList() {
 }
 
 function expandActiveCategorySection() {
-    if (!activeCategory || listMode === 'az') return;
+    if (!activeCategory) return;
     const el = document.getElementById(`section-${categorySectionSlug(activeCategory)}`);
     if (el && el.tagName === 'DETAILS') el.open = true;
 }
@@ -2266,62 +2258,34 @@ function renderBusinesses(data) {
     } catch (e) { wishlist = []; }
 
     const renderCardInto = (grid, biz, categoryForColor) => {
-
-// --- NIEUW: DE NAAM LOGICA ---
-            const displayName = (currentLang === 'el' && biz.Name_EL) ? biz.Name_EL : biz.Name;
-            // -----------------------------
-
-            const rawUrl = biz.Website || '';
-            const cleanUrl = rawUrl.startsWith('http') ? rawUrl : 'https://' + rawUrl;
-            const catColor = getColor(categoryForColor || biz.Category || 'Other');
-            const safeBizName = String(biz.Name || '').replace(/'/g, "\\'"); // Veilig voor JS strings
-            
-            const locForSearch = String(biz.Location || 'Kala Nera').trim();
-            const reviewUrl = `https://www.google.com/search?q=${encodeURIComponent(biz.Name + ' ' + locForSearch + ' reviews')}`;
-            const mapsUrl = biz.GoogleMapsLink || `https://www.google.com/maps/search/${encodeURIComponent(biz.Name + ' ' + locForSearch)}`;
-            
-            // Email HTML
-            const emailHtml = (biz.Email && biz.Email.trim() !== "" && biz.Email !== "-") 
-            ? `<a href="mailto:${biz.Email}" class="btn-icon mail-btn" title="E-mail" onclick="gtag('event', 'click_email', {'biz_name': '${safeBizName}'})"><i class="fa fa-envelope"></i></a>` 
+        const displayName = (currentLang === 'el' && biz.Name_EL) ? biz.Name_EL : biz.Name;
+        const safeBizName = String(biz.Name || '').replace(/'/g, "\\'"); // Veilig voor JS strings
+        const locForSearch = String(biz.Location || 'Kala Nera').trim();
+        const mapsUrl = biz.GoogleMapsLink || `https://www.google.com/maps/search/${encodeURIComponent(biz.Name + ' ' + locForSearch)}`;
+        const isFavorite = wishlist.includes(biz.Name);
+        const finalImageUrl = absolutePhotoUrl(biz.PhotoURL);
+        // Unieke ID voor deep-linking en AI-vindbaarheid
+        const bizId = biz.Name.toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/(^-|-$)/g, '');
+        const locDisplaySafe = escapeHtml(t(biz.Location) || t('Kala Nera'));
+        const detailHref = `business/${bizId}${currentLang === 'el' ? '-el' : ''}.html`;
+        const highlighted = businessIsHighlighted(biz);
+        const newBadgeHtml = highlighted
+            ? `<span class="biz-new-badge">${currentLang === 'el' ? 'Νέο' : 'New'}</span>`
             : '';
+        const highlightClass = highlighted ? ' is-highlighted' : '';
 
-            const isFavorite = wishlist.includes(biz.Name);
-            const finalImageUrl = absolutePhotoUrl(biz.PhotoURL);
-
-            // 1. Website knop met tracking
-            const webHtml = biz.Website && biz.Website.trim() !== "" 
-                ? `<a href="${cleanUrl}" target="_blank" class="btn-icon web-btn" onclick="gtag('event', 'exit_to_website', {'biz_name': '${safeBizName}'})"><i class="fa fa-globe"></i></a>` 
-                : '';
-                
-            // 2. Unieke ID voor deep-linking en AI-vindbaarheid
-            const bizId = biz.Name.toLowerCase()
-                .replace(/[^a-z0-9]+/g, '-')
-                .replace(/(^-|-$)/g, '');
-
-            const locDisplay = t(biz.Location) || t('Kala Nera');
-            const locDisplaySafe = escapeHtml(locDisplay);
-            const detailHref = `business/${bizId}${currentLang === 'el' ? '-el' : ''}.html`;
-            const shareHtml = renderShareButton(businessSharePayload(biz), 'home_card');
-            const phoneHtml = (biz.Phone && biz.Phone.trim() !== "" && biz.Phone !== "-")
-                ? `<a href="tel:${biz.Phone}" class="btn-icon phone-btn" title="${escapeHtml(biz.Phone)}" onclick="gtag('event', 'click_phone', {'biz_name': '${safeBizName}'})"><i class="fa fa-phone"></i></a>`
-                : '';
-            const highlighted = businessIsHighlighted(biz);
-            const newBadgeHtml = highlighted
-                ? `<span class="biz-new-badge">${currentLang === 'el' ? 'Νέο' : 'New'}</span>`
-                : '';
-            const highlightClass = highlighted ? ' is-highlighted' : '';
-
-            // Stap 8b (proefontwerp homepage): rij met foto, naam, soort en plaats, twee knoppen met tekst.
-            if (document.body.classList.contains('v2-cards')) {
-                const catLabel = escapeHtml(t(biz.Category || categoryForColor || 'Other'));
-                const callLabel = currentLang === 'el' ? 'Κλήση' : 'Call';
-                const routeLabel = currentLang === 'el' ? 'Διαδρομή' : 'Route';
-                const callBtn = (biz.Phone && biz.Phone.trim() !== '' && biz.Phone !== '-')
-                    ? `<a href="tel:${biz.Phone}" class="v2-btn v2-btn--primary" onclick="gtag('event', 'click_phone', {'biz_name': '${safeBizName}'})"><i class="fa fa-phone" aria-hidden="true"></i>${callLabel}</a>`
-                    : '';
-                grid.innerHTML += `
+        // Rij met foto, naam, soort en plaats, twee knoppen met tekst (v2-kaartje; de oude magazine- en fotokaart zijn in 3.2.12 verwijderd).
+        const catLabel = escapeHtml(t(biz.Category || categoryForColor || 'Other'));
+        const callLabel = currentLang === 'el' ? 'Κλήση' : 'Call';
+        const routeLabel = currentLang === 'el' ? 'Διαδρομή' : 'Route';
+        const callBtn = (biz.Phone && biz.Phone.trim() !== '' && biz.Phone !== '-')
+            ? `<a href="tel:${biz.Phone}" class="v2-btn v2-btn--primary" onclick="gtag('event', 'click_phone', {'biz_name': '${safeBizName}'})"><i class="fa fa-phone" aria-hidden="true"></i>${callLabel}</a>`
+            : '';
+        grid.innerHTML += `
     <article class="v2-biz${highlightClass}" id="${bizId}">
-        <a class="v2-biz__photo magazine-link" href="${detailHref}" tabindex="-1" aria-hidden="true" onclick="gtag('event', 'click_image', {'biz_name': '${safeBizName}'})">
+        <a class="v2-biz__photo" href="${detailHref}" tabindex="-1" aria-hidden="true" onclick="gtag('event', 'click_image', {'biz_name': '${safeBizName}'})">
             <img ${cardImgAttrs(finalImageUrl, '', '(max-width: 767px) 120px, 33vw', 'magazine')} loading="lazy" decoding="async">
         </a>
         <div class="v2-biz__body">
@@ -2337,71 +2301,6 @@ function renderBusinesses(data) {
             <i class="${isFavorite ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
         </button>
     </article>`;
-                return;
-            }
-
-            if (useMagazineCardLayout()) {
-                grid.innerHTML += `
-    <div class="biz-card-mini biz-card-mini--magazine${highlightClass}" id="${bizId}">
-        <div class="magazine-preview">
-            <a class="magazine-link" href="${detailHref}" onclick="gtag('event', 'click_image', {'biz_name': '${safeBizName}'})">
-                <img ${cardImgAttrs(finalImageUrl, escapeHtml(displayName), CARD_IMG_SIZES, 'magazine')} loading="lazy" decoding="async">
-            </a>
-            ${newBadgeHtml}
-            ${shareHtml}
-            <button class="wishlist-btn ${isFavorite ? 'active' : ''}" onclick="toggleWishlist('${safeBizName}', this)" aria-label="Toggle favorite">
-                <i class="${isFavorite ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
-            </button>
-        </div>
-        <div class="magazine-body">
-            <h3 class="magazine-title"><a href="${detailHref}">${escapeHtml(displayName)}</a></h3>
-            <div class="magazine-actions">
-                ${phoneHtml}
-                ${webHtml}
-                ${emailHtml}
-                <a href="${reviewUrl}" target="_blank" rel="noopener" class="btn-icon review-btn" onclick="gtag('event', 'click_reviews', {'biz_name': '${safeBizName}'})"><i class="fa fa-star"></i></a>
-                <a href="${mapsUrl}" target="_blank" rel="noopener" class="btn-icon nav-btn-action" onclick="gtag('event', 'open_maps', {'biz_name': '${safeBizName}'})"><i class="fa fa-location-dot"></i></a>
-            </div>
-            <p class="magazine-location" title="${locDisplaySafe}"><i class="fa fa-map-marker-alt" aria-hidden="true"></i> ${locDisplaySafe}</p>
-        </div>
-    </div>`;
-                return;
-            }
-
-  // 3. De Grid HTML
-grid.innerHTML += `
-    <div class="biz-card-mini is-media${highlightClass}" id="${bizId}" style="border-left: 4px solid ${catColor}">
-        <div class="mini-preview">
-            <a class="media-link" href="business/${bizId}${currentLang === 'el' ? '-el' : ''}.html" onclick="gtag('event', 'click_image', {'biz_name': '${safeBizName}'})">
-                <img ${cardImgAttrs(finalImageUrl, displayName)} loading="lazy" decoding="async">
-            </a>
-            ${newBadgeHtml}
-            <div class="media-overlay">
-                <div class="media-title">${displayName}</div>
-                <div class="mini-actions mini-actions-media">
-                ${(biz.Phone && biz.Phone.trim() !== "" && biz.Phone !== "-")
-                    ? `<a href="tel:${biz.Phone}" class="btn-icon phone-btn is-media-icon" title="${escapeHtml(biz.Phone)}" onclick="gtag('event', 'click_phone', {'biz_name': '${safeBizName}'})"><i class="fa fa-phone"></i></a>`
-                    : ''
-                }
-                <div class="action-right">
-                    ${webHtml}
-                    ${emailHtml}
-                    <a href="${reviewUrl}" target="_blank" rel="noopener" class="btn-icon review-btn" onclick="gtag('event', 'click_reviews', {'biz_name': '${safeBizName}'})">
-                        <i class="fa fa-star"></i>
-                    </a>
-                    <a href="${mapsUrl}" target="_blank" rel="noopener" class="btn-icon nav-btn-action" onclick="gtag('event', 'open_maps', {'biz_name': '${safeBizName}'})">
-                        <i class="fa fa-location-dot"></i>
-                    </a>
-                </div>
-                </div>
-            </div>
-            ${shareHtml}
-            <button class="wishlist-btn ${isFavorite ? 'active' : ''}" onclick="toggleWishlist('${safeBizName}', this)" aria-label="Toggle favorite">
-                <i class="${isFavorite ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
-            </button>
-        </div>
-        <p class="media-location-caption" title="${locDisplaySafe}"><span class="media-location-inner"><i class="fa fa-map-marker-alt" aria-hidden="true"></i><span class="media-location-txt">${locDisplaySafe}</span></span></p>
-    </div>`;
     };
 
     if (isWishlistPage()) {
@@ -2411,39 +2310,25 @@ grid.innerHTML += `
         sorted.forEach((biz) => renderCardInto(grid, biz, biz.Category || 'Other'));
         container.appendChild(grid);
         syncWishlistToolbar(data.length);
-        setTimeout(() => {
-            document.querySelectorAll('.biz-card-mini').forEach((card, index) => {
-                setTimeout(() => { card.classList.add('show'); }, index * 30);
-            });
-        }, 50);
         scheduleSmartCropForListing(container);
         return;
     }
 
-    if (isHomeHubPage() && activeCategory && listMode !== 'az') {
+    if (isHomeHubPage() && activeCategory) {
         const grid = document.createElement('div');
         grid.className = 'business-grid hub-category-grid';
         const sorted = [...data].sort(compareBusinessDisplayNames);
         sorted.forEach((biz) => renderCardInto(grid, biz, activeCategory));
         container.appendChild(grid);
-        if (hubCategoryScrollPending && activeCategory) {
-            hubCategoryScrollPending = false;
-            requestAnimationFrame(() => scrollToBusinessList());
-        }
-                        const syncDiv = document.createElement('div');
+        const syncDiv = document.createElement('div');
         syncDiv.className = 'sync-info';
         syncDiv.innerHTML = `<small style="display:block; text-align:center; margin-top:20px; color:var(--kn-ink-600); font-size:12px;">${syncInfoText()}</small>`;
         container.appendChild(syncDiv);
-        setTimeout(() => {
-            document.querySelectorAll('.biz-card-mini').forEach((card, index) => {
-                setTimeout(() => { card.classList.add('show'); }, index * 30);
-            });
-        }, 50);
         scheduleSmartCropForListing(container);
         return;
     }
-    // Mode A: grouped by category (default)
-    if (listMode !== 'az') {
+    // Gegroepeerd per categorie (zonder actieve categorie)
+    {
         const grouped = data.reduce((acc, biz) => {
             const cat = biz.Category || 'Other';
             if (!acc[cat]) acc[cat] = [];
@@ -2490,152 +2375,17 @@ grid.innerHTML += `
             container.appendChild(details);
         });
         expandActiveCategorySection();
-    } else {
-        // Mode B: global A–Z list (best for alpha index)
-        const grid = document.createElement('div');
-        grid.className = 'business-grid';
-
-        const sorted = [...data].sort(compareBusinessDisplayNames);
-
-        sorted.forEach(biz => renderCardInto(grid, biz, biz.Category || 'Other'));
-        container.appendChild(grid);
     }
 
-    if (hubCategoryScrollPending && activeCategory) {
-        hubCategoryScrollPending = false;
-        requestAnimationFrame(() => scrollToBusinessList());
-    }
-
-    // Fast-scroll A–Z index (mobile): build after list is in DOM
-    buildAlphaIndex();
-
-    // NIEUW: Vertaal "Last sync"
-            const syncDiv = document.createElement('div');
+    const syncDiv = document.createElement('div');
     syncDiv.className = 'sync-info';
     syncDiv.innerHTML = `<small style="display:block; text-align:center; margin-top:20px; color:var(--kn-ink-600); font-size:12px;">${syncInfoText()}</small>`;
     container.appendChild(syncDiv);
-
- 
-    // Animatie
-    setTimeout(() => {
-        document.querySelectorAll('.biz-card-mini').forEach((card, index) => {
-            setTimeout(() => { card.classList.add('show'); }, index * 30);
-        });
-    }, 50);
 
     scheduleSmartCropForListing(container);
 
     // Schema.org update voor SEO
      // updateSchemaOrg(data); // sitemap.xml wordt nu via n8n ingevuld
-}
-
-function buildAlphaIndex() {
-    // Remove existing
-    const existing = document.querySelector('.alpha-index');
-    if (existing) {
-        try { existing._observer && existing._observer.disconnect(); } catch (e) {}
-        existing.remove();
-    }
-    const existingToast = document.querySelector('.alpha-toast');
-    if (existingToast) existingToast.remove();
-
-    // Only on the directory page (not wishlist/forms) and only in A–Z mode
-    if (listMode !== 'az') return;
-    if (!document.getElementById('business-list')) return;
-
-    const cards = Array.from(document.querySelectorAll('#business-list .biz-card-mini'));
-    if (cards.length < 15) return; // avoid clutter on short lists
-
-    // Map first letter -> first card element
-    const letterToEl = new Map();
-    for (const el of cards) {
-        const titleEl = el.querySelector('.media-title') || el.querySelector('.biz-name');
-        const name = (titleEl && titleEl.textContent ? titleEl.textContent : '').trim();
-        if (!name) continue;
-        const ch = name[0].toUpperCase();
-        const letter = ch.match(/[A-Z]/) ? ch : '#';
-        if (!letterToEl.has(letter)) letterToEl.set(letter, el);
-    }
-
-    const letters = ['#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')];
-
-    const index = document.createElement('div');
-    index.className = 'alpha-index';
-    index.setAttribute('aria-label', 'Alphabetical quick scroll');
-    index.innerHTML = letters.map(l => {
-        const enabled = letterToEl.has(l);
-        return `<button type="button" class="alpha-letter ${enabled ? '' : 'is-disabled'}" data-letter="${l}" ${enabled ? '' : 'disabled'}>${l}</button>`;
-    }).join('');
-
-    const toast = document.createElement('div');
-    toast.className = 'alpha-toast';
-    toast.setAttribute('aria-hidden', 'true');
-    toast.style.display = 'none';
-    document.body.appendChild(toast);
-    document.body.appendChild(index);
-
-    // Only show index once the directory list is in view (below hero)
-    const anchor = document.getElementById('business-list');
-    if (anchor && 'IntersectionObserver' in window) {
-        const obs = new IntersectionObserver((entries) => {
-            const entry = entries[0];
-            // show when list is entering viewport; hide when above it (hero region)
-            if (entry && entry.isIntersecting) {
-                index.classList.add('is-visible');
-            } else {
-                index.classList.remove('is-visible');
-            }
-        }, {
-            root: null,
-            threshold: 0.01,
-            // account for sticky header + toolbar height so it doesn't appear too early
-            rootMargin: '-140px 0px -40% 0px'
-        });
-        obs.observe(anchor);
-        // store on element for cleanup on rerender
-        index._observer = obs;
-    } else {
-        // fallback: always visible
-        index.classList.add('is-visible');
-    }
-
-    let toastTimer = null;
-    const showToast = (letter) => {
-        toast.textContent = letter;
-        toast.style.display = 'grid';
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 500);
-    };
-
-    const scrollToLetter = (letter) => {
-        const target = letterToEl.get(letter);
-        if (!target) return;
-        showToast(letter);
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    };
-
-    index.addEventListener('click', (e) => {
-        const btn = e.target.closest('.alpha-letter');
-        if (!btn || btn.disabled) return;
-        scrollToLetter(btn.getAttribute('data-letter'));
-    });
-
-    // Swipe support (touch / pointer)
-    const handlePoint = (clientY) => {
-        const rect = index.getBoundingClientRect();
-        const y = Math.min(Math.max(clientY - rect.top, 0), rect.height - 1);
-        const itemH = rect.height / letters.length;
-        const idx = Math.floor(y / itemH);
-        const letter = letters[Math.min(Math.max(idx, 0), letters.length - 1)];
-        if (letterToEl.has(letter)) scrollToLetter(letter);
-        else showToast(letter);
-    };
-
-    let tracking = false;
-    index.addEventListener('pointerdown', (e) => { tracking = true; index.setPointerCapture(e.pointerId); handlePoint(e.clientY); });
-    index.addEventListener('pointermove', (e) => { if (tracking) handlePoint(e.clientY); });
-    index.addEventListener('pointerup', () => { tracking = false; });
-    index.addEventListener('pointercancel', () => { tracking = false; });
 }
 
 function initHubWebcam() {
@@ -2688,23 +2438,6 @@ function initHubWebcam() {
     syncLayout();
 }
 
-function setListMode(mode) {
-    listMode = mode === 'az' ? 'az' : 'categories';
-    localStorage.setItem('kalanera_list_mode', listMode);
-
-    const btnCat = document.getElementById('view-mode-categories');
-    const btnAz = document.getElementById('view-mode-az');
-    if (btnCat && btnAz) {
-        btnCat.setAttribute('aria-selected', listMode === 'categories' ? 'true' : 'false');
-        btnAz.setAttribute('aria-selected', listMode === 'az' ? 'true' : 'false');
-    }
-
-    applyFilters();
-}
-
-
-// --- HULPFUNCTIES (Zorg dat deze eronder staan!) ---
-
 function getIcon(cat) {
     if (typeof iconMap === 'undefined') return '<i class="fa fa-tag"></i>';
     const key = Object.keys(iconMap).find(k => (cat || "").toLowerCase().includes(k.toLowerCase()));
@@ -2743,25 +2476,6 @@ function getCurrentPageSharePayload() {
         || document.querySelector('meta[name="description"]')?.content
         || '';
     return { title, text: String(text).trim(), url };
-}
-
-function businessSharePayload(biz) {
-    const displayName = (currentLang === 'el' && biz.Name_EL) ? biz.Name_EL : biz.Name;
-    const bizId = String(biz.Name || '').toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/(^-|-$)/g, '');
-    const detailPath = `business/${bizId}${currentLang === 'el' ? '-el' : ''}.html`;
-    const summary = (currentLang === 'el' && biz.Summary_el_imp) ? biz.Summary_el_imp : biz.Summary_en_imp;
-    return {
-        title: displayName,
-        text: String(summary || '').trim(),
-        url: absolutePageUrl(detailPath),
-    };
-}
-
-function renderShareButton(payload, source = 'home_card') {
-    const label = currentLang === 'el' ? 'Κοινοποίηση' : 'Share';
-    return `<button type="button" class="share-btn" data-share-title="${escapeHtml(payload.title)}" data-share-text="${escapeHtml(payload.text)}" data-share-url="${escapeHtml(payload.url)}" data-share-source="${escapeHtml(source)}" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i></button>`;
 }
 
 function showShareToast(message) {
@@ -2982,11 +2696,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (isHomeHubPage()) {
-        listMode = 'categories';
         const urlCat = readCategoryFromUrl();
         activeCategory = urlCat || HUB_DEFAULT_CATEGORY;
         // Proefontwerp (8b): filters staan direct onder het Vandaag-blok, dus niet wegscrollen bij laden of taalwissel
-        if (urlCat && !document.body.classList.contains('home-v2')) hubCategoryScrollPending = true;
         generateHeroCategoryTiles();
         syncHeroCategoryTilesUI();
         syncHubFilterBar();
@@ -3011,18 +2723,6 @@ document.addEventListener('DOMContentLoaded', () => {
             syncLangSwitchLinks();
             applyFilters();
         });
-    }
-
-    // 2a. View mode toggle (Categories / A-Z)
-    const btnCat = document.getElementById('view-mode-categories');
-    const btnAz = document.getElementById('view-mode-az');
-    if (btnCat && btnAz) {
-        // Initialize UI from stored mode
-        btnCat.setAttribute('aria-selected', listMode === 'categories' ? 'true' : 'false');
-        btnAz.setAttribute('aria-selected', listMode === 'az' ? 'true' : 'false');
-
-        btnCat.addEventListener('click', () => setListMode('categories'));
-        btnAz.addEventListener('click', () => setListMode('az'));
     }
 
     // 3. Mobiel menu
@@ -3587,7 +3287,7 @@ const SMART_CROP_ENABLED = true;
 const SMART_CROP_DEBUG_SLUGS = new Set(['pasta-la-vista', 'sikia-taverna']);
 const SMART_CROP_SCRIPT_URL = 'https://cdn.jsdelivr.net/npm/smartcrop@2.0.5/smartcrop.min.js';
 const SMART_CROP_IMG_SELECTOR =
-    '.biz-detail-card__image, .biz-card-mini--magazine .magazine-link img, .biz-card-mini.is-media .mini-preview img, .v2-biz__photo img';
+    '.biz-detail-card__image, .v2-biz__photo img';
 let smartCropLoadPromise = null;
 const SMART_CROP_MAX_CONCURRENT = 4;
 let smartCropActive = 0;
@@ -3600,8 +3300,6 @@ function shouldSkipSmartCrop(img) {
 
 function isSmartCropDebugTarget(img) {
     if (!SMART_CROP_DEBUG_SLUGS.size) return false;
-    const card = img.closest('.biz-card-mini[id]');
-    if (card && SMART_CROP_DEBUG_SLUGS.has(card.id)) return true;
     const path = (location.pathname || '').toLowerCase();
     for (const slug of SMART_CROP_DEBUG_SLUGS) {
         if (path.includes(`/business/${slug}`)) return true;
@@ -3634,30 +3332,8 @@ function loadSmartCropLibrary() {
     return smartCropLoadPromise;
 }
 
-function isMagazinePreviewImage(img) {
-    return !!img.closest('.magazine-preview');
-}
-
-/** Match CSS heights when layout is not ready yet (e.g. right after innerHTML). */
-function getMagazinePreviewCssHeight() {
-    if (typeof window === 'undefined' || !window.matchMedia) return 168;
-    if (window.matchMedia('(min-width:992px)').matches) return 210;
-    if (window.matchMedia('(min-width:768px)').matches) return 190;
-    if (window.matchMedia('(max-width:767px)').matches) return 118;
-    return 168;
-}
-
 function getSmartCropFrameSize(img) {
-    const magazine = img.closest('.magazine-preview');
-    if (magazine) {
-        const rect = magazine.getBoundingClientRect();
-        const w = Math.max(1, Math.round(rect.width || img.clientWidth || 360));
-        let h = Math.round(rect.height);
-        if (h < 40) h = getMagazinePreviewCssHeight();
-        return { width: w, height: Math.max(1, h) };
-    }
     const frame =
-        img.closest('.mini-preview') ||
         img.closest('.biz-detail-card__image-btn') ||
         img.parentElement;
     const rect = frame && frame.getBoundingClientRect ? frame.getBoundingClientRect() : null;
@@ -3689,23 +3365,6 @@ function buildPortraitLowerBoosts(nw, nh, frame) {
     ];
 }
 
-function getPortraitBoostThresholdY(frame, img) {
-    const aspect = getSmartCropFrameAspect(frame);
-    if (isMagazinePreviewImage(img) && aspect >= 2) return 58;
-    return SMART_CROP_PORTRAIT_LOW_FOCUS_Y;
-}
-
-/** Wide magazine strips need a lower focal point than business detail (same photo). */
-function refineMagazinePortraitFocus(img, frame, px, py, nw, nh) {
-    if (!isMagazinePreviewImage(img) || !isPortraitImage(nw, nh)) {
-        return { px, py };
-    }
-    const aspect = getSmartCropFrameAspect(frame);
-    if (aspect < 1.85) return { px, py };
-    const minPy = aspect >= 2.6 ? 56 : aspect >= 2 ? 52 : py;
-    return { px, py: Math.max(py, minPy) };
-}
-
 function cropCenterPercent(crop, nw, nh) {
     return {
         px: Math.min(100, Math.max(0, ((crop.x + crop.width / 2) / nw) * 100)),
@@ -3720,7 +3379,7 @@ function runSmartCropAnalysis(analysisImg, frame, domImg) {
     const nw = analysisImg.naturalWidth;
     const nh = analysisImg.naturalHeight;
     const baseOpts = { width: frame.width, height: frame.height };
-    const boostThreshold = getPortraitBoostThresholdY(frame, domImg);
+    const boostThreshold = SMART_CROP_PORTRAIT_LOW_FOCUS_Y;
     return smartcrop.crop(analysisImg, baseOpts).then((result) => {
         let crop = result && result.topCrop;
         if (!crop || !crop.width || !crop.height) return { crop: null, boosted: false };
@@ -3835,7 +3494,7 @@ function applySmartCropObjectPosition(img) {
         return Promise.resolve();
     }
     // Vooraf vastgelegd zwaartepunt (data/photo-focus.json)? Dan geen smartcrop nodig.
-    const focusKind = img.closest('.magazine-preview, .v2-biz__photo') ? 'magazine' // v2-kaartje (3.2.0+) gebruikt hetzelfde focuspunt
+    const focusKind = img.closest('.v2-biz__photo') ? 'magazine' // v2-kaartje gebruikt het focuspunt van het oude magazinekaartje
         : img.classList.contains('biz-detail-card__image') ? 'detail' : '';
     return loadPhotoFocus().then(() => {
         const pos = focusKind ? precomputedPhotoFocus(img.getAttribute('src'), focusKind) : null;
@@ -3865,7 +3524,6 @@ function runtimeSmartCropObjectPosition(img) {
             return runSmartCropAnalysis(analysisImg, frame, img).then(({ crop, boosted }) => {
                 if (!crop || !crop.width || !crop.height) return;
                 let { px, py } = cropCenterPercent(crop, nw, nh);
-                ({ px, py } = refineMagazinePortraitFocus(img, frame, px, py, nw, nh));
                 const pos = `${px.toFixed(1)}% ${py.toFixed(1)}%`;
                 img.style.objectPosition = pos;
                 img.dataset.smartcropApplied = '1';
