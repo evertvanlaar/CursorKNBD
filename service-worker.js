@@ -1,6 +1,6 @@
 // service-worker.js
-const VERSION = '3.2.9'; // Dit sturen we naar de Sheet
-const CACHE_NAME = 'kalanera-cache-v3.2.9'; // Per versie: app.js/style.css?v=…, manifest, iconen
+const VERSION = '3.2.10'; // Dit sturen we naar de Sheet
+const CACHE_NAME = 'kalanera-cache-v3.2.10'; // Per versie: app.js/style.css?v=…, manifest, iconen
 
 // Vaste namen (niet per versie): blijven na een deploy staan, zodat de app offline blijft werken.
 // Network-first houdt ze online actueel. Bij een wijziging van de cache-opbouw: -v1 ophogen.
@@ -170,7 +170,7 @@ function cacheThenRefresh(event, o) {
 function pixFallback(pathname, isImage) {
   // Hoofdfoto homepage (stap 8a-3): offline de andere bewaarde maat, nooit nophoto als achtergrond.
   if (pathname.startsWith('/pix/hero/')) {
-    return matchFirst([PIX_CACHE], ['/pix/hero/villageoverview-1600.webp', '/pix/hero/villageoverview-2048.webp']);
+    return matchFirst([PIX_CACHE], ['/pix/hero/villageoverview-1320.webp', '/pix/hero/villageoverview-1440.webp', '/pix/hero/villageoverview-960.webp', '/pix/hero/villageoverview-1600.webp', '/pix/hero/villageoverview-2048.webp']);
   }
   const m = pathname.match(/^\/pix\/(?:w\d+\/)?([^/]+)\.(jpe?g|png|webp|avif)$/i);
   const keys = m

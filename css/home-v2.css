@@ -12,6 +12,17 @@ body.home-v2 .main-container--hub{background:transparent;padding-left:0!importan
 @media (min-width:768px) and (min-resolution:1.5dppx),(min-width:1600px){
   .home-v2 .hero-section.v2-hero{background-image:linear-gradient(to top,rgba(10,20,24,.55),rgba(10,20,24,0) 55%),url('../pix/hero/villageoverview-2048.webp')!important}
 }
+/* Telefoons tot 480 px breed (3.2.10): de foto in de maat die het scherm nodig heeft (in beeld hooguit 480 px breed, maal de pixeldichtheid).
+   Zelfde keuze als de preload-regels in index.html en index-el.html; buiten deze gevallen blijft het 1600/2048 hierboven. */
+@media (max-width:480px) and (max-resolution:2dppx){
+  .home-v2 .hero-section.v2-hero{background-image:linear-gradient(to top,rgba(10,20,24,.55),rgba(10,20,24,0) 55%),url('../pix/hero/villageoverview-960.webp')!important}
+}
+@media (max-width:480px) and (min-resolution:2.01dppx) and (max-resolution:2.75dppx){
+  .home-v2 .hero-section.v2-hero{background-image:linear-gradient(to top,rgba(10,20,24,.55),rgba(10,20,24,0) 55%),url('../pix/hero/villageoverview-1320.webp')!important}
+}
+@media (max-width:480px) and (min-resolution:2.76dppx) and (max-resolution:3dppx){
+  .home-v2 .hero-section.v2-hero{background-image:linear-gradient(to top,rgba(10,20,24,.55),rgba(10,20,24,0) 55%),url('../pix/hero/villageoverview-1440.webp')!important}
+}
 .home-v2 .v2-hero__caption{position:absolute;left:16px;right:16px;bottom:14px;color:#fff}
 .home-v2 .v2-hero__title{margin:0;font-family:var(--v2-head);font-weight:600;font-size:25px;line-height:1.15;text-align:left;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
 .home-v2 .v2-hero__sub{margin:4px 0 0;font-size:14px;line-height:1.35;color:rgba(255,255,255,.92);text-shadow:0 1px 6px rgba(0,0,0,.4)}
