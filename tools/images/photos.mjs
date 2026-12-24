@@ -125,7 +125,7 @@ for (const r of targetRows) {
 const servedJson = JSON.stringify({ ...payload, rows: rows.map((r) => (targetRows.includes(r) ? { ...r, Status: 'Active' } : r)) });
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
-  '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml',
+  '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif', '.svg': 'image/svg+xml',
   '.woff2': 'font/woff2' };
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
@@ -152,6 +152,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function newPage(browser, vp) {
   const page = await browser.newPage();
+  // Zonder service worker: die herlaadt de pagina bij een nieuwe versie, en dan valt de meting weg (Chrome 159+)
+  await page.setBypassServiceWorker(true);
   await page.setViewport(vp);
   await page.evaluateOnNewDocument(() => { window.__KALANERA_FOCUS_OFF = true; });
   await page.setRequestInterception(true);
@@ -196,12 +198,13 @@ try {
   for (const [idx, vp] of VIEWPORTS.entries()) {
     const page = await newPage(browser, vp);
     await page.goto(`${BASE}/index.html`, { waitUntil: 'networkidle0' });
-    const cats = await page.evaluate(() => [...document.querySelectorAll('.hero-section button, .hero-section a')]
+    const cats = await page.evaluate(() => [...document.querySelectorAll('#hero-category-tiles button')]
       .filter((b) => b.offsetParent && b.querySelector('i') && b.textContent.trim().length < 12).map((b) => b.textContent.trim()));
     for (const cat of cats) {
-      await page.evaluate((cat) => [...document.querySelectorAll('.hero-section button, .hero-section a')].find((b) => b.textContent.trim() === cat)?.click(), cat);
+      await page.evaluate((cat) => [...document.querySelectorAll('#hero-category-tiles button')].find((b) => b.textContent.trim() === cat)?.click(), cat);
       await sleep(600);
-      (await harvest(page, '.biz-card-mini--magazine .magazine-link img')).forEach((r) => put(r.file, 'magazine', idx, r.pos));
+      // kaartjes van het nieuwe ontwerp (3.2.0+); categorieknoppen staan in #hero-category-tiles
+      (await harvest(page, '.v2-biz__photo img')).forEach((r) => put(r.file, 'magazine', idx, r.pos));
     }
     await page.close();
     const queue = [...pages.keys()];

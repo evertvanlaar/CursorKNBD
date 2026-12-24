@@ -1,4 +1,4 @@
-/* version 3.2.7 — stijl alleen voor de buspagina's (bus.html, bus-el.html). Hier wijzigen: deze regels staan sinds 3.1.158 niet meer in style.css (gesplitst met CursorKNBD-intern/tools/css/split-css.mjs). */
+/* version 3.2.8 — stijl alleen voor de buspagina's (bus.html, bus-el.html). Hier wijzigen: deze regels staan sinds 3.1.158 niet meer in style.css (gesplitst met CursorKNBD-intern/tools/css/split-css.mjs). */
 
 .bus-day-input-label{
   flex:0 0 auto;

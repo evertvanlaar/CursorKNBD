@@ -860,7 +860,7 @@ function rewriteDomPixImagesToSameOrigin(root = document) {
 }
 
 // --- STAP 2: VERSIE-BEHEER (SLECHTS OP 1 PLEK AANPASSEN) ---
-const APP_VERSION = '3.2.7'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
+const APP_VERSION = '3.2.8'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
 let CURRENT_APP_VERSION = APP_VERSION; 
 
 if ('serviceWorker' in navigator) {
@@ -5950,7 +5950,7 @@ const SMART_CROP_ENABLED = true;
 const SMART_CROP_DEBUG_SLUGS = new Set(['pasta-la-vista', 'sikia-taverna']);
 const SMART_CROP_SCRIPT_URL = 'https://cdn.jsdelivr.net/npm/smartcrop@2.0.5/smartcrop.min.js';
 const SMART_CROP_IMG_SELECTOR =
-    '.biz-detail-card__image, .biz-card-mini--magazine .magazine-link img, .biz-card-mini.is-media .mini-preview img';
+    '.biz-detail-card__image, .biz-card-mini--magazine .magazine-link img, .biz-card-mini.is-media .mini-preview img, .v2-biz__photo img';
 let smartCropLoadPromise = null;
 const SMART_CROP_MAX_CONCURRENT = 4;
 let smartCropActive = 0;
@@ -6198,7 +6198,7 @@ function applySmartCropObjectPosition(img) {
         return Promise.resolve();
     }
     // Vooraf vastgelegd zwaartepunt (data/photo-focus.json)? Dan geen smartcrop nodig.
-    const focusKind = img.closest('.magazine-preview') ? 'magazine'
+    const focusKind = img.closest('.magazine-preview, .v2-biz__photo') ? 'magazine' // v2-kaartje (3.2.0+) gebruikt hetzelfde focuspunt
         : img.classList.contains('biz-detail-card__image') ? 'detail' : '';
     return loadPhotoFocus().then(() => {
         const pos = focusKind ? precomputedPhotoFocus(img.getAttribute('src'), focusKind) : null;
