@@ -1,6 +1,6 @@
 // service-worker.js
-const VERSION = '3.2.6'; // Dit sturen we naar de Sheet
-const CACHE_NAME = 'kalanera-cache-v3.2.6'; // Per versie: app.js/style.css?v=…, manifest, iconen
+const VERSION = '3.2.7'; // Dit sturen we naar de Sheet
+const CACHE_NAME = 'kalanera-cache-v3.2.7'; // Per versie: app.js/style.css?v=…, manifest, iconen
 
 // Vaste namen (niet per versie): blijven na een deploy staan, zodat de app offline blijft werken.
 // Network-first houdt ze online actueel. Bij een wijziging van de cache-opbouw: -v1 ophogen.
@@ -164,7 +164,7 @@ function cacheThenRefresh(event, o) {
 
 /**
  * Foto offline niet in deze maat bewaard? Dan een andere maat van dezelfde foto: kaart-varianten
- * (w960/w480 .webp) of het origineel; anders de placeholder. Geldt voor /pix/naam.jpg én /pix/w960/naam.webp:
+ * (w960/w1600/w480, .avif en .webp) of het origineel; anders de placeholder. Geldt voor /pix/naam.jpg én /pix/w960/naam.webp:
  * welke maat de browser kiest (srcset) hangt af van scherm en pixeldichtheid.
  */
 function pixFallback(pathname, isImage) {
@@ -172,9 +172,9 @@ function pixFallback(pathname, isImage) {
   if (pathname.startsWith('/pix/hero/')) {
     return matchFirst([PIX_CACHE], ['/pix/hero/villageoverview-1600.webp', '/pix/hero/villageoverview-2048.webp']);
   }
-  const m = pathname.match(/^\/pix\/(?:w\d+\/)?([^/]+)\.(jpe?g|png|webp)$/i);
+  const m = pathname.match(/^\/pix\/(?:w\d+\/)?([^/]+)\.(jpe?g|png|webp|avif)$/i);
   const keys = m
-    ? [`/pix/w960/${m[1]}.webp`, `/pix/w480/${m[1]}.webp`, `/pix/${m[1]}.jpg`, `/pix/${m[1]}.jpeg`, `/pix/${m[1]}.png`, `/pix/${m[1]}.webp`]
+    ? [`/pix/w960/${m[1]}.avif`, `/pix/w960/${m[1]}.webp`, `/pix/w1600/${m[1]}.avif`, `/pix/w1600/${m[1]}.webp`, `/pix/w480/${m[1]}.avif`, `/pix/w480/${m[1]}.webp`, `/pix/${m[1]}.jpg`, `/pix/${m[1]}.jpeg`, `/pix/${m[1]}.png`, `/pix/${m[1]}.webp`]
     : [];
   if (isImage) keys.push('/pix/nophoto.jpg');
   return matchFirst([PIX_CACHE], keys);

@@ -1,0 +1,9 @@
+# Regeleindes: tekstbestanden staan als LF in de repo en op schijf.
+# Zo geeft git op Windows (core.autocrlf=true) niet meer bij elke commit honderden waarschuwingen.
+* text=auto eol=lf
+
+# Deze vier staan als CRLF in de repo (geschreven door n8n): ongemoeid laten
+data/bus-schedule.summer.json -text
+data/bus-schedule.winter.json -text
+data/flights-2026.json -text
+data/pelion-cultural-events.json -text

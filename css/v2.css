@@ -39,7 +39,7 @@ html[data-theme="dark"] .v2 .bottom-nav a[aria-current="page"],html[data-theme="
 html[data-theme="dark"] .v2 .more-sheet{background:var(--v2-surface)!important;color:var(--v2-ink)!important}
 html[data-theme="dark"] .v2 .more-section{background:var(--v2-stone)!important;border-color:var(--v2-line)!important}
 html[data-theme="dark"] .v2 .more-links a,html[data-theme="dark"] .v2 .more-links button,html[data-theme="dark"] .v2 .more-card{background:var(--v2-surface)!important;color:var(--v2-ink)!important;border-color:var(--v2-line)!important}
-html[data-theme="dark"] .v2 .more-sheet-title,html[data-theme="dark"] .v2 .more-section h3,html[data-theme="dark"] .v2 .more-link-aside-meta,html[data-theme="dark"] .v2 .more-about p,html[data-theme="dark"] .v2 .more-meta{color:var(--v2-slate)!important}
+html[data-theme="dark"] .v2 .more-sheet-title,html[data-theme="dark"] .v2 .more-section h3,html[data-theme="dark"] .v2 .more-link-aside-meta,html[data-theme="dark"] .v2 .more-about p{color:var(--v2-slate)!important}
 html[data-theme="dark"] .v2 .more-sheet-close{color:var(--v2-ink)!important;background:transparent!important}
 @media (max-width:991px){html[data-theme="dark"] .v2 .nav-links{background:var(--v2-surface)!important}}
 

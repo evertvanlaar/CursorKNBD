@@ -35,7 +35,6 @@ body.home-v2 .main-container--hub{background:transparent;padding-left:0!importan
 .home-v2 .v2-today__value{font-size:18px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;color:var(--v2-ink);white-space:nowrap}
 .home-v2 .v2-today__meta{font-size:13px;font-weight:600;color:var(--v2-gulf);white-space:nowrap;text-align:right;overflow:hidden;text-overflow:ellipsis}
 .home-v2 .v2-today__row--bus .v2-today__meta::after{content:" ›"}
-.home-v2 .v2-today__empty{color:var(--v2-slate);font-size:14px;font-weight:400}
 
 /* ---------- Zoeken en filters ---------- */
 .home-v2 .v2-tools{margin:20px 16px 0}
@@ -75,8 +74,7 @@ html[data-theme="dark"] .home-v2 .hub-filter-scroll .loc-btn.active:not(.loc-btn
 
 /* ---------- Bedrijven: rijen (mobiel), raster (breed) ---------- */
 .home-v2 #business-list{margin:6px 16px 0!important;padding:0!important}
-.home-v2 #business-list .business-grid,.home-v2 #business-list .biz-grid,.home-v2 #business-list > div{display:block;gap:0;padding:0;margin:0;background:transparent;box-shadow:none;border:0}
-.home-v2 .category-section-title,.home-v2 .category-header{font-family:var(--v2-head)!important;color:var(--v2-ink)!important}
+.home-v2 #business-list .business-grid,.home-v2 #business-list > div{display:block;gap:0;padding:0;margin:0;background:transparent;box-shadow:none;border:0}
 .home-v2 .status-msg{color:var(--v2-slate)}
 
 /* ---------- Breed scherm ---------- */

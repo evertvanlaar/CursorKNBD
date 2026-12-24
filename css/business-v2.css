@@ -78,3 +78,6 @@ img.biz-detail-card__image[style*="--focus-m"]{object-position:var(--focus-m)}
 
 /* ---------- Voet ---------- */
 .biz-detail-page .site-footer{margin-top:32px}
+
+/* Hoofdfoto in <picture> (AVIF): picture zelf telt niet mee in de opmaak */
+.biz-v2__photo > picture{display:contents}

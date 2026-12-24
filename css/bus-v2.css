@@ -17,7 +17,7 @@ body.v2.bus-page-poc{background:var(--v2-bg)!important;color:var(--v2-ink)}
 .v2.bus-page-poc .bus-schedule-badge[hidden]{display:none!important}
 .v2.bus-page-poc .bus-schedule-badge::before{background:var(--v2-olive)!important}
 .v2.bus-page-poc .flights-page-lead{margin:6px 0 0!important;font-size:14px!important;line-height:1.5!important;color:var(--v2-slate)!important;max-width:60ch;text-align:left!important}
-.v2.bus-page-poc .flights-page-head .page-share-btn,.v2.bus-page-poc .flights-page-head [class*="share"]{background:transparent!important;border:1px solid var(--v2-line)!important;color:var(--v2-ink)!important;box-shadow:none!important}
+.v2.bus-page-poc .flights-page-head [class*="share"]{background:transparent!important;border:1px solid var(--v2-line)!important;color:var(--v2-ink)!important;box-shadow:none!important}
 
 /* ---------- Kaart zonder kader: alles staat direct op de pagina ---------- */
 .v2.bus-page-poc .bus-timetable-card{margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
@@ -87,15 +87,12 @@ html[data-theme="dark"] .v2.bus-page-poc .bus-timeline-jumpbar__btn.is-active,ht
 .v2.bus-page-poc .bus-container--full .bus-timeline__item--next{position:relative;background:none!important;box-shadow:inset 3px 0 0 var(--v2-gulf)!important;padding-left:12px!important;grid-template-columns:52px minmax(0,1fr)!important}
 .v2.bus-page-poc .bus-container--full .bus-timeline__item--next .bus-timeline__time{color:var(--v2-gulf)!important}
 /* geweest */
-.v2.bus-page-poc .bus-timeline__item--past,.v2.bus-page-poc .bus-timeline__item.is-past{opacity:.55}
 
 .v2.bus-page-poc .bus-empty,.v2.bus-page-poc .bus-error{padding:18px!important;border-radius:14px!important;border:1px solid var(--v2-line)!important;background:var(--v2-surface)!important;color:var(--v2-ink)!important;font-size:15px!important;box-shadow:none!important}
 .v2.bus-page-poc .bus-retry{border-radius:var(--v2-r-ctl)!important;background:var(--v2-olive)!important;color:var(--v2-on-olive)!important;border:0!important}
 
 /* ---------- Bijgewerkt-regel ---------- */
 .v2.bus-page-poc #bus-last-updated,.v2.bus-page-poc .bus-last-updated{display:block;margin:14px 0 0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;font-size:13px!important;font-weight:400!important;color:var(--v2-slate)!important;text-align:left!important}
-.v2.bus-page-poc .bus-last-updated-wrap,.v2.bus-page-poc .bus-last-updated-row{background:none!important;border:0!important;margin:0!important;padding:0!important}
-.v2.bus-page-poc .bus-last-updated-wrap::before,.v2.bus-page-poc .bus-last-updated-wrap::after,.v2.bus-page-poc .bus-last-updated-row::before,.v2.bus-page-poc .bus-last-updated-row::after{display:none!important}
 
 /* ---------- KTEL-gegevens ---------- */
 .v2.bus-page-poc .bus-page-footnote{margin:28px 0 0!important;padding:16px 0 0!important;border:0!important;border-top:1px solid var(--v2-line)!important;background:none!important;box-shadow:none!important}
@@ -146,7 +143,6 @@ html[data-theme="dark"] .v2.bus-page-poc .bus-timeline-jumpbar__btn.is-active,ht
 .v2.bus-page-poc .flights-page-title{font-size:clamp(22px,6.6vw,28px)!important}
 @media (min-width:768px){.v2.bus-page-poc .flights-page-title{font-size:34px!important}}
 .v2.bus-page-poc .flights-page-head .flights-page-lead{display:none!important}
-.v2.bus-page-poc .bus-footnote-check{color:var(--v2-slate)!important}
 .v2.bus-page-poc .bus-container--full .bus-timeline__item--next{padding-left:0!important;box-shadow:none!important;grid-template-columns:64px minmax(0,1fr)!important}
 .v2.bus-page-poc .bus-container--full .bus-timeline__item--next::before{content:"";display:block!important;position:absolute;left:-12px;top:10px;bottom:10px;width:3px;border-radius:2px;background:var(--v2-gulf)}
 .v2.bus-page-poc .bus-timeband-menu__sheet{background:var(--v2-surface)!important;border:1px solid var(--v2-line)!important;border-radius:18px!important;padding:8px!important;box-shadow:none!important}

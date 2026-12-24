@@ -7,6 +7,29 @@
 
 import { v2Nav, v2Footer, v2LangLabel } from './v2-chrome.mjs';
 import { CONSENT_COMMENT, CONSENT_GA_SCRIPT } from './consent-ga.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const SITE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const PHOTO_WIDTHS = [480, 960, 1600];
+/**
+ * Hoofdfoto in de maat die het scherm nodig heeft (pix/w480, w960, w1600; gemaakt door tools/images/photos.mjs):
+ * AVIF via <picture>, anders WebP (srcset), anders het origineel (src). Alleen als alle drie de maten bestaan.
+ * sizes: de foto vult het vak met object-fit: cover; bij een liggende foto bepaalt de hoogte van het vak de
+ * benodigde breedte (mobiel vak 412×297 → ±1,3× de schermbreedte, desktop vak 531×398 → ±710 px).
+ */
+function photoSources(imgSrc) {
+  const m = String(imgSrc).match(/^\.\.\/pix\/([^/]+)\.(jpe?g|png)$/i);
+  if (!m) return null;
+  const has = (ext) => PHOTO_WIDTHS.every((w) => fs.existsSync(path.join(SITE_ROOT, 'pix', `w${w}`, `${m[1]}.${ext}`)));
+  const set = (ext) => PHOTO_WIDTHS.map((w) => `../pix/w${w}/${m[1]}.${ext} ${w}w`).join(', ');
+  const sizes = '(max-width: 767px) 130vw, (max-width: 1023px) 110vw, 710px';
+  return {
+    avif: has('avif') ? `<source type="image/avif" srcset="${set('avif')}" sizes="${sizes}">` : '',
+    webp: has('webp') ? ` srcset="${set('webp')}" sizes="${sizes}"` : '',
+  };
+}
 
 let SITE_ORIGIN = 'https://kalanera.gr';
 
@@ -337,6 +360,9 @@ export function renderBusinessPages(row, { origin, appVersion, focus = null, pre
     const regEntries = parseRegEntries(licenseNo);
 
     const imgSrc = businessPixSrc(biz.PhotoURL);
+    const photoPic = photoSources(imgSrc);
+    const photoPicOpen = photoPic && photoPic.avif ? `<picture>${photoPic.avif}` : '';
+    const photoPicClose = photoPicOpen ? '</picture>' : '';
     const imgSrcAbsolute = absoluteAssetUrl(biz.PhotoURL);
     const focusStyle = focus && focus.length === 3 ? ` style="--focus-m:${focus[0]};--focus-t:${focus[1]};--focus-d:${focus[2]}"` : '';
     const imgAlt = isGreek ? `${name} στα ${loc}` : `${name} in ${loc}`;
@@ -458,7 +484,7 @@ ${preview ? '  <meta name="robots" content="noindex, nofollow">\n' : ''}  ${CONS
   <main class="biz-v2" id="top">
     <article class="biz-v2__wrap">
       <div class="biz-v2__media">
-        <button type="button" class="biz-detail-card__image-btn biz-v2__photo" aria-label="${escapeHtml(lblViewPhoto)}"><img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(imgAlt)}" class="biz-detail-card__image" width="800" height="500" loading="eager" fetchpriority="high" onerror="this.onerror=null;this.src='../pix/nophoto.jpg'"${focusStyle}></button>
+        <button type="button" class="biz-detail-card__image-btn biz-v2__photo" aria-label="${escapeHtml(lblViewPhoto)}">${photoPicOpen}<img src="${escapeHtml(imgSrc)}"${photoPic ? photoPic.webp : ''} alt="${escapeHtml(imgAlt)}" class="biz-detail-card__image" width="800" height="500" loading="eager" fetchpriority="high" onerror="this.onerror=null;if(this.parentNode.tagName==='PICTURE')this.parentNode.querySelectorAll('source').forEach(function(s){s.remove()});this.removeAttribute('srcset');this.src='../pix/nophoto.jpg'"${focusStyle}>${photoPicClose}</button>
         <button type="button" class="wishlist-btn biz-v2__save" data-biz-name="${escapeHtml(biz.Name)}" onclick="toggleWishlist('${gtagBiz}', this)" aria-label="${escapeHtml(lblSave)}" title="${escapeHtml(lblSave)}"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
       </div>
       <div class="biz-v2__body">

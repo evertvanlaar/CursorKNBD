@@ -860,7 +860,7 @@ function rewriteDomPixImagesToSameOrigin(root = document) {
 }
 
 // --- STAP 2: VERSIE-BEHEER (SLECHTS OP 1 PLEK AANPASSEN) ---
-const APP_VERSION = '3.2.6'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
+const APP_VERSION = '3.2.7'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
 let CURRENT_APP_VERSION = APP_VERSION; 
 
 if ('serviceWorker' in navigator) {
@@ -6311,7 +6311,11 @@ function ensurePhotoFallback(img) {
         'error',
         () => {
             const fallback = bizDetailPhotoFallbackSrc();
-            if (!(img.currentSrc || img.src || '').includes('nophoto')) img.src = fallback;
+            if ((img.currentSrc || img.src || '').includes('nophoto')) return;
+            // Met srcset of <picture> negeert de browser een nieuwe src: eerst die bronnen weghalen
+            if (img.parentElement && img.parentElement.tagName === 'PICTURE') img.parentElement.querySelectorAll('source').forEach((s) => s.remove());
+            img.removeAttribute('srcset');
+            img.src = fallback;
         },
         { once: true }
     );
@@ -6371,7 +6375,8 @@ function initBizDetailPhotoLightbox() {
     closeBtn.setAttribute('aria-label', labelClose);
 
     const open = () => {
-        const src = thumb.currentSrc || thumb.getAttribute('src') || '';
+        // Origineel (src), niet de kleinere srcset-maat die het vak gebruikt: in het venster moet de foto scherp zijn
+        const src = thumb.getAttribute('src') || thumb.currentSrc || '';
         if (!src) return;
         fullImg.src = src;
         fullImg.alt = thumb.alt || '';

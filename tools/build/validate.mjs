@@ -24,6 +24,10 @@ export function photoFile(url) {
 
 export const photoSha = (file) => crypto.createHash('sha1').update(fs.readFileSync(file)).digest('hex').slice(0, 12);
 export const variantName = (file) => file.replace(/\.(jpe?g|png)$/i, '.webp');
+/** WebP-maten per foto: 480/960 voor kaartjes en bedrijfspagina, 1600 voor de bedrijfspagina op scherpe telefoons. */
+export const VARIANT_WIDTHS = [480, 960, 1600];
+/** Zelfde maten als AVIF (±30 % kleiner dan WebP bij gelijke scherpte); browsers zonder AVIF nemen de WebP. */
+export const avifName = (file) => file.replace(/\.(jpe?g|png)$/i, '.avif');
 
 /** Wat er nog aan een foto moet gebeuren; [] = klaar. */
 export function photoTodo(root, file, focusPhotos) {
@@ -32,7 +36,8 @@ export function photoTodo(root, file, focusPhotos) {
   const todo = [];
   const entry = focusPhotos[file];
   if (!entry || entry.sha !== photoSha(abs) || !entry.detail || !entry.magazine) todo.push('focuspunt');
-  for (const w of [480, 960]) if (!fs.existsSync(path.join(root, 'pix', `w${w}`, variantName(file)))) todo.push(`w${w}`);
+  for (const w of VARIANT_WIDTHS) if (!fs.existsSync(path.join(root, 'pix', `w${w}`, variantName(file)))) todo.push(`w${w}`);
+  for (const w of VARIANT_WIDTHS) if (!fs.existsSync(path.join(root, 'pix', `w${w}`, avifName(file)))) todo.push(`w${w} avif`);
   if (fs.statSync(abs).size > MAX_PHOTO_BYTES) todo.push('verkleinen');
   return todo;
 }

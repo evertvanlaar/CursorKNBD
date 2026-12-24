@@ -6,7 +6,9 @@
  *   1. verkleinen   max. 1600 px lange zijde, EXIF-rotatie toegepast, metadata (o.a. GPS) eruit,
  *                   JPEG mozjpeg 78 / PNG palet 80; alleen als het ≥ 10 % scheelt en de foto ≥ 150 KB is.
  *                   Bestandsnaam blijft gelijk, dus PhotoURL in de Sheet blijft kloppen.
- *   2. varianten    pix/w480/<naam>.webp en pix/w960/<naam>.webp (srcset van de kaartjes in app.js)
+ *   2. varianten    pix/w480/<naam>.webp en pix/w960/<naam>.webp (srcset van de kaartjes in app.js),
+ *                   pix/w1600/<naam>.webp (bedrijfspagina op telefoons met hoge pixeldichtheid; volle maat),
+ *                   en dezelfde drie maten als .avif (bedrijfspagina, <picture>; ±30 % kleiner)
  *   3. focuspunt    in data/photo-focus.json. De echte site draait in headless Chrome; app.js rekent
  *                   met smartcrop zoals altijd, en dit script leest per schermbreedte de object-position
  *                   af (kaartje op de homepage én bedrijfspagina). De regels staan dus alleen in app.js.
@@ -27,7 +29,7 @@ import http from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { renderBusinessPages } from '../build/business-page.mjs';
-import { photoFile, photoSha, photoTodo, variantName } from '../build/validate.mjs';
+import { photoFile, photoSha, photoTodo, variantName, avifName, VARIANT_WIDTHS } from '../build/validate.mjs';
 
 const require = createRequire(import.meta.url);
 const sharp = require('sharp');
@@ -93,13 +95,21 @@ for (const f of targets) {
       console.log(`  ✓ verkleind pix/${f}: ${kb(input.length)} → ${kb(out.data.length)} (${meta.width}x${meta.height} → ${out.info.width}x${out.info.height})`);
     }
   }
-  for (const w of [480, 960]) {
+  for (const w of VARIANT_WIDTHS) {
     const out = path.join(PIX, `w${w}`, variantName(f));
     if (!isNewVersion && fs.existsSync(out)) continue;
-    const buf = await sharp(fs.readFileSync(abs)).rotate().resize({ width: w, withoutEnlargement: true }).webp({ quality: 72, effort: 5 }).toBuffer();
+    const buf = await sharp(fs.readFileSync(abs)).rotate().resize({ width: w, withoutEnlargement: true }).webp({ quality: w >= 1600 ? 76 : 72, effort: 5 }).toBuffer();
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, buf);
     console.log(`  ✓ variant pix/w${w}/${variantName(f)} (${kb(buf.length)})`);
+  }
+  for (const w of VARIANT_WIDTHS) {
+    const out = path.join(PIX, `w${w}`, avifName(f));
+    if (!isNewVersion && fs.existsSync(out)) continue;
+    const buf = await sharp(fs.readFileSync(abs)).rotate().resize({ width: w, withoutEnlargement: true }).avif({ quality: 50, effort: 4 }).toBuffer();
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    fs.writeFileSync(out, buf);
+    console.log(`  ✓ variant pix/w${w}/${avifName(f)} (${kb(buf.length)})`);
   }
 }
 

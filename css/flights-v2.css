@@ -36,7 +36,6 @@ body.v2.page-flights{background:var(--v2-bg)!important;background-image:none!imp
 /* ---------- Mobiel: per dag kaarten ---------- */
 .flights-v2 .flights-stack{display:block;margin:8px 0 0}
 .flights-v2 .flights-day-group{margin:0}
-.flights-v2 .flights-day-heading{margin:22px 0 4px;font-family:var(--v2-head);font-weight:600;font-size:19px;line-height:1.3;color:var(--v2-ink);text-align:left}
 .fl-card{padding:12px 0 14px;border-bottom:1px solid var(--v2-line)}
 .fl-card__route{margin:0;font-size:16px;font-weight:600;line-height:1.35;color:var(--v2-ink)}
 .flights-v2 .flights-route-iata{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:999px;background:var(--v2-stone);color:var(--v2-slate);font-size:12px;font-weight:700;vertical-align:1px}
