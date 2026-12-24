@@ -231,8 +231,9 @@ body.home-v2 .main-container--hub{background:transparent;padding-left:0!importan
 html[data-theme="dark"] .home-v2 .hub-filter-scroll .loc-btn.active:not(.loc-btn--off),html[data-theme="dark"] .home-v2 .hub-filter-scroll .hub-filter-reset--areas[aria-pressed="true"]{background:#2b4048!important}
 
 /* ---------- Bedrijven: rijen (mobiel), raster (breed) ---------- */
-.home-v2 #business-list{margin:6px 16px 0!important;padding:0!important}
-.home-v2 #business-list .business-grid,.home-v2 #business-list > div{display:block;gap:0;padding:0;margin:0;background:transparent;box-shadow:none;border:0}
+/* width en padding met !important: de oude telefoonregels in style.css (#business-list, .business-grid{padding:0 6px|0 20px; width:100%} !important) gaven de kaartjes 6-20 px extra inspringing en een lijst breder dan het scherm (3.2.13). */
+.home-v2 #business-list{margin:6px 16px 0!important;padding:0!important;width:auto!important}
+.home-v2 #business-list .business-grid,.home-v2 #business-list > div{display:block;gap:0;padding:0!important;margin:0;background:transparent;box-shadow:none;border:0}
 .home-v2 .status-msg{color:var(--v2-slate)}
 
 /* ---------- Net toegevoegd (3.2.11): strook met bedrijven waarvan HighlightUntil nog niet voorbij is ---------- */
