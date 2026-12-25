@@ -453,8 +453,6 @@ const translations = {
         'Vizitsa': 'Βυζίτσα',
         'Afissos': 'Άφησσος',
         // Voeg hier de rest van je categorieën en locaties toe
-        'pwa_msg': 'Εγκαταστήστε την εφαρμογή για καλύτερη εμπειρία.',
-        'pwa_btn': 'Εγκατάσταση',
         // Bus
         'bus_last_updated': 'Τελευταία ενημέρωση',
         'bus_today_none': 'Δεν υπάρχουν άλλα δρομολόγια σήμερα.',
@@ -782,7 +780,7 @@ function rewriteDomPixImagesToSameOrigin(root = document) {
 }
 
 // --- STAP 2: VERSIE-BEHEER (SLECHTS OP 1 PLEK AANPASSEN) ---
-const APP_VERSION = '3.2.13'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
+const APP_VERSION = '3.2.14'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
 let CURRENT_APP_VERSION = APP_VERSION; 
 
 if ('serviceWorker' in navigator) {
@@ -4274,17 +4272,10 @@ function renderMoreSheetContent(options) {
     `;
 }
 
-function getFooterAboutText() {
-    const footer = document.querySelector('footer.site-footer');
-    if (!footer) return '';
-    const col = footer.querySelector('.footer-container .footer-lead') || footer.querySelector('.footer-container .footer-column p');
-    return col && col.textContent ? col.textContent.trim() : '';
-}
-
 function getFooterCopyrightText() {
     const footer = document.querySelector('footer.site-footer');
     if (!footer) return '';
-    const p = footer.querySelector('.footer-legal') || footer.querySelector('.footer-bottom p');
+    const p = footer.querySelector('.footer-legal');
     return p && p.textContent ? p.textContent.trim() : '';
 }
 
@@ -5027,72 +5018,6 @@ window.addEventListener('appinstalled', () => {
     document.head.appendChild(script);
 })();
 
-// 1. DIRECT UITVOEREN (Tegen het flitsen van wit licht bij laden)
-(function() {
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'dark') {
-        document.body.classList.add('wotai-nightmode');
-    }
-})();
-
-
-// MELDING ONDERAAN SCHERM 
-/**
- * PWA Toast Loader
- * Toont een uitnodiging om de app te installeren zonder de kern-logica te breken.
- */
-// --- Ã‰Ã‰N SCHONE EN WERKENDE TOAST FUNCTIE ---
-function showInstallToast() {
-    // Install is now integrated in the More menu
-    return;
-
-    // 1. Alleen tonen als we NIET in de app zelf zitten
-    const isPWA = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-    if (isPWA) return;
-
-    // 2. Voorkom dubbele toasts
-    if (document.querySelector('.install-toast')) return;
-
-    console.log("Toast wordt aangemaakt...");
-
-    const toast = document.createElement('div');
-    toast.className = 'install-toast';
-    
-    // --- VERTALING LOGICA ---
-    const message = (currentLang === 'el') 
-        ? translations.el.pwa_msg 
-        : 'Install the Mobile APP for the best experience.';
-    
-    const buttonText = (currentLang === 'el') 
-        ? translations.el.pwa_btn 
-        : 'Install';
-    // ------------------------
-
-    toast.innerHTML = `
-        <i class="fas fa-mobile-alt"></i>
-        <p class="toast-text">${message}</p>
-        <a href="#" onclick="if(typeof triggerManualInstall === 'function'){ triggerManualInstall(event); } return false;" class="toast-link">${buttonText}</a>
-    `;
-
-    document.body.appendChild(toast);
-
-    // 3. Toon de toast (animatie via CSS class 'show')
-    setTimeout(() => toast.classList.add('show'), 100);
-
-    // 4. Verwijder automatisch na 10 seconden
-    setTimeout(() => {
-        if (toast && document.body.contains(toast)) {
-            toast.classList.add('fade-out');
-            setTimeout(() => toast.remove(), 500);
-        }
-    }, 10000);
-}
-
-// 5. Start de toast pas 4 seconden na het laden van de pagina
-// Dit zorgt dat je data eerst rustig kan laden
-window.addEventListener('load', () => {
-    setTimeout(showInstallToast, 4000);
-});
 
 
 

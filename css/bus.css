@@ -1,4 +1,4 @@
-/* version 3.2.13 — stijl alleen voor de buspagina's (bus.html, bus-el.html). Hier wijzigen: deze regels staan sinds 3.1.158 niet meer in style.css (gesplitst met CursorKNBD-intern/tools/css/split-css.mjs). */
+/* version 3.2.14 — stijl alleen voor de buspagina's (bus.html, bus-el.html). Hier wijzigen: deze regels staan sinds 3.1.158 niet meer in style.css (gesplitst met CursorKNBD-intern/tools/css/split-css.mjs). */
 /* Uit style.css (3.2.11, stap 6): regels die alleen op deze pagina('s) kunnen voorkomen. Volgorde zoals in style.css. */
 .sheet-data-page{max-width:42rem;margin:0 auto;padding:24px 20px calc(var(--bottom-nav-h,64px)+40px);box-sizing:border-box}
 .sheet-data-page.flights-page{padding-top:clamp(32px,3.5vw,48px)}

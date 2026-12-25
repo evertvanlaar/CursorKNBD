@@ -49,7 +49,6 @@ body.page-install-landing .install-landing{padding-bottom:48px}
 .install-landing-help .install-landing-steps{margin:12px 0 0}
 .install-landing-help .install-landing-hint{margin:10px 0 0}
 body.page-install-landing.install-platform-desktop .install-landing-card[data-install-ui="desktop"]{display:block !important}
-body.wotai-nightmode .install-landing-card{background:#1e2a1e;border-color:rgba(141,179,141,.25)}
 .form-container{background:var(--kn-white) !important;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid rgba(45, 90, 39, 0.15) !important;border-radius:20px !important;padding:15px 15px 40px 15px !important;overflow:visible !important;max-width:700px;margin:20px auto;box-shadow:0 8px 24px rgba(15,23,42,0.06)}
 .form-container iframe{min-height:850px !important;width:100% !important;margin-bottom:20px !important;color-scheme:light}
 .legal-page{max-width:42rem;margin:0 auto;padding:28px 20px calc(var(--bottom-nav-h, 64px) + 48px);box-sizing:border-box;line-height:1.65;color:var(--text-main,#333)}
