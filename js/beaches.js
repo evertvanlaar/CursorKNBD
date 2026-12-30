@@ -64,7 +64,7 @@
     }
 
     // ---------------------------------------------------------------- foto's vergroten (opmaak van de fotopagina, plus naam en licentie van de maker)
-    const FULL = { 'kala-nera-air': '/photogallery/full/AddText_08-06-05.25.05.webp', 'kala-nera-beach': '/photogallery/full/20260708_082748.webp', 'kala-nera-pier': '/photogallery/full/AISelect_20260701_091415_Facebook.webp' }; // grotere, onbijgesneden versie
+    const FULL = { 'kala-nera-air': '/photogallery/full/AddText_08-06-05.25.05.webp' }; // grotere, onbijgesneden versie
     function initZoom() {
         const imgs = Array.from(document.querySelectorAll('.bch-photo, .bch-hero'));
         if (!imgs.length || typeof HTMLDialogElement === 'undefined') return;
@@ -86,7 +86,7 @@
             at = (i + set.length) % set.length;
             const img = set[at];
             const name = (/([^/]+)\.webp$/.exec(img.getAttribute('src')) || [])[1];
-            big.src = FULL[name] || img.src;
+            big.src = FULL[name] || img.src.replace('/thumbs/', '/full/');
             big.alt = img.alt;
             text.textContent = `${at + 1} / ${set.length} · ${img.alt}`;
             const by = img.parentElement.nextElementSibling;
