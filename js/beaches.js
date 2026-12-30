@@ -64,7 +64,7 @@
     }
 
     // ---------------------------------------------------------------- foto's vergroten (opmaak van de fotopagina, plus naam en licentie van de maker)
-    const FULL = { 'kala-nera-air': '/photogallery/full/AddText_08-06-05.25.05.webp', 'kala-nera-beach': '/photogallery/full/20260708_082748.webp' }; // grotere, onbijgesneden versie
+    const FULL = { 'kala-nera-air': '/photogallery/full/AddText_08-06-05.25.05.webp' }; // grotere, onbijgesneden versie
     function initZoom() {
         const imgs = Array.from(document.querySelectorAll('.bch-photo, .bch-hero'));
         if (!imgs.length || typeof HTMLDialogElement === 'undefined') return;
