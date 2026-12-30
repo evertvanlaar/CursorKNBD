@@ -1,0 +1,92 @@
+/* Strandenpagina's (beaches.html, beach-kala-nera.html en -el, body.v2.page-beaches), licht en donker. */
+body.v2.page-beaches{background:var(--v2-bg)!important;background-image:none!important;color:var(--v2-ink)}
+html{--bch-water:#d3e4e9}
+html[data-theme="dark"]{--bch-water:#17333d}
+.bch{max-width:680px;margin:0 auto;padding:0 0 calc(var(--bottom-nav-h,64px) + 24px);box-sizing:border-box;font-size:16px;line-height:1.5;text-align:left}
+.bch p{margin:0;color:var(--v2-slate);text-align:left}
+.bch h1,.bch h2{margin:0;font-family:var(--v2-head);font-weight:600;letter-spacing:0;color:var(--v2-ink);text-align:left}
+.bch h1{font-size:30px;line-height:1.2}
+.bch h2{font-size:22px;line-height:1.3}
+.bch h3{margin:0;font-size:16px;font-weight:700;line-height:1.4;color:var(--v2-ink);text-align:left}
+.bch ul{margin:0;padding:0;list-style:none}
+.bch a{color:var(--v2-gulf)}
+.bch :is(a,button,summary):focus-visible{outline:2px solid var(--v2-olive);outline-offset:2px;border-radius:4px}
+.bch-head{display:flex;flex-direction:column;gap:8px;padding:24px 16px 16px}
+.bch-photo{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--v2-r-photo);background:var(--v2-stone)}
+.bch .bch-credit{margin-top:-4px;font-size:12px}
+.bch-credit a{color:var(--v2-slate)}
+.bch-flag{font-size:13px;font-weight:600;color:var(--v2-gulf);white-space:nowrap}
+.bch-flagline{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;font-size:14px}
+
+/* Keuzeknoppen */
+.bch-filter{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 20px}
+.bch-filter button{min-height:44px;padding:0 16px;border-radius:var(--v2-r-ctl);border:1px solid var(--v2-line);background:var(--v2-surface);color:var(--v2-ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.bch-filter button[aria-pressed="true"]{background:var(--v2-gulf);border-color:var(--v2-gulf);color:var(--v2-bg)}
+
+/* De kust als route */
+.bch-route{position:relative;display:flex;flex-direction:column;gap:32px;padding:24px 16px 32px 64px;border-top:1px solid var(--v2-line);border-bottom:1px solid var(--v2-line)}
+.bch-coast{position:absolute;left:0;top:0;height:100%}
+.bch-coast .w1{fill:var(--bch-water)}
+.bch-coast .w2{fill:none;stroke:var(--v2-gulf);stroke-width:2}
+.bch-stop{position:relative;display:flex;flex-direction:column;gap:10px;scroll-margin-top:90px}
+.bch-stop[hidden],.bch-subs li[hidden]{display:none}
+.bch-stop__head{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.bch-stop__head::before{content:"";position:absolute;left:-37px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--v2-bg);border:3px solid var(--v2-gulf)}
+.bch-stop__head>span{font-size:14px;color:var(--v2-slate);white-space:nowrap}
+.bch-stop--here .bch-stop__head::before{left:-38px;width:16px;height:16px;background:var(--v2-olive-ink);border-color:var(--v2-bg)}
+.bch-stop--here h2{font-size:26px}
+.bch-stop--here .bch-stop__head>span{font-weight:700;color:var(--v2-olive-ink)}
+.bch-subs{border-bottom:1px solid var(--v2-line)}
+.bch-subs li{position:relative;padding:12px 0;border-top:1px solid var(--v2-line)}
+.bch-subs li::before{content:"";position:absolute;left:-34px;top:18px;width:10px;height:10px;border-radius:50%;background:var(--v2-gulf)}
+.bch-sub__head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.bch-subs p{font-size:15px}
+.bch-bus{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:var(--v2-r-ctl);background:var(--v2-stone)}
+.bch .bch-bus__title{font-size:14px;font-weight:700;color:var(--v2-ink)}
+.bch .bch-bus__times{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--v2-olive-ink)}
+.bch-bus a{display:inline-flex;align-items:center;min-height:40px;font-size:15px;font-weight:600}
+
+/* Eten en drinken: alles, van A tot Z */
+.bch-eat summary{display:flex;align-items:center;gap:6px;min-height:44px;font-size:15px;font-weight:600;color:var(--v2-olive-ink);cursor:pointer;list-style:none}
+.bch-eat summary::-webkit-details-marker{display:none}
+.bch-eat summary::after{content:"";width:7px;height:7px;margin:-4px 0 0 4px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg)}
+.bch-eat[open] summary::after{margin-top:4px;transform:rotate(225deg)}
+.bch h3+.bch-places{margin:4px 0 16px}
+.bch .bch-places{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+.bch-places li{border-top:1px solid var(--v2-line)}
+.bch-places a{display:flex;align-items:center;min-height:46px;font-size:15px;font-weight:600;line-height:1.25;text-decoration:none}
+.bch-places a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* Knoppen */
+.bch .bch-btn{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:var(--v2-r-ctl);border:1px solid var(--v2-olive-ink);background:var(--v2-olive-ink);color:var(--v2-on-olive);font-weight:600;text-decoration:none}
+.bch .bch-btn--line{background:transparent;border-color:var(--v2-gulf);color:var(--v2-gulf)}
+
+/* Eén strand */
+.bch .bch-back{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;font-weight:600;text-decoration:none}
+.bch-hero{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:var(--v2-stone)}
+.bch-facts{margin:0 16px;border-top:1px solid var(--v2-line)}
+.bch-facts div{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--v2-line)}
+.bch-facts dt{flex:0 0 100px;color:var(--v2-slate)}
+.bch-facts dd{margin:0;font-weight:600;color:var(--v2-ink)}
+.bch .bch-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:24px 16px 0}
+.bch-strip img{aspect-ratio:1}
+.bch-strip span{display:block;margin-top:6px;font-size:14px;line-height:1.35;color:var(--v2-slate)}
+.bch-all{display:flex;flex-direction:column;gap:10px;padding:32px 16px 16px}
+.bch-actions{display:flex;flex-direction:column;gap:10px;padding:0 16px 24px}
+.bch-pager{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--v2-line);border-bottom:1px solid var(--v2-line)}
+.bch .bch-pager a{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:8px 16px;font-weight:600;text-decoration:none}
+.bch .bch-pager a+a{text-align:right;border-left:1px solid var(--v2-line)}
+.bch-pager small{font-size:13px;font-weight:400;color:var(--v2-slate)}
+.bch .bch-note{padding:16px;font-size:14px}
+
+@media (min-width:600px){
+  .bch{padding-top:16px}
+  .bch-hero{border-radius:var(--v2-r-photo)}
+  .bch-actions{flex-direction:row}
+  .bch-actions .bch-btn{flex:1}
+  .bch-route{border-left:0}
+}
+.bch-gr{font-weight:400;color:var(--v2-slate)}
+/* deelknop: binnen de marges van de kop */
+.v2 .bch-head[data-v2-share]{padding-right:72px}
+.v2 .bch-head .share-btn--v2-head{top:22px;right:16px}

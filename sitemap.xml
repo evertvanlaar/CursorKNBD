@@ -41,6 +41,26 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://kalanera.gr/beaches.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kalanera.gr/beaches-el.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kalanera.gr/beach-kala-nera.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kalanera.gr/beach-kala-nera-el.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://kalanera.gr/t-form.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>

@@ -780,7 +780,7 @@ function rewriteDomPixImagesToSameOrigin(root = document) {
 }
 
 // --- STAP 2: VERSIE-BEHEER (SLECHTS OP 1 PLEK AANPASSEN) ---
-const APP_VERSION = '3.2.14'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
+const APP_VERSION = '3.2.15'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
 let CURRENT_APP_VERSION = APP_VERSION; 
 
 if ('serviceWorker' in navigator) {
@@ -4121,7 +4121,7 @@ function renderMoreSheetContent(options) {
         travelFlights: isEl ? 'Πτήσεις (αεροδρόμιο Βόλου - VOL)' : 'Flights (Volos airport - VOL)',
         travelEvents: isEl ? 'Τοπικές εκδηλώσεις' : 'Regional events',
         travelWalking: isEl ? 'Περπατήματα (αγγλικός οδηγός)' : 'Walking routes (English guide)',
-        travelBeaches: isEl ? 'Παραλίες (BeachAtlas)' : 'Beaches (BeachAtlas)',
+        travelBeaches: isEl ? 'Παραλίες' : 'Beaches',
         travelExternal: isEl ? 'Εξωτερικός ιστότοπος' : 'External site',
         travelGallery: isEl ? 'Φωτογραφίες' : 'Photo gallery',
         travelGallerySub: isEl ? 'Καλά Νερά & περιοχή' : 'Kala Nera & area',
@@ -4138,7 +4138,6 @@ function renderMoreSheetContent(options) {
     const newBeaches = showWhatsNewLabels && isMoreWhatsNewKey('beaches');
     const newWalking = showWhatsNewLabels && isMoreWhatsNewKey('walking');
     const newGallery = showWhatsNewLabels && isMoreWhatsNewKey('gallery');
-    const beachesAside = `${moreNewLabelHtml(isEl, newBeaches)}<span class="more-link-aside-meta">${labels.travelExternal}</span>`;
     const walkingAside = `${moreNewLabelHtml(isEl, newWalking)}<span class="more-link-aside-meta">${labels.travelExternal}</span>`;
     const galleryAside = `${moreNewLabelHtml(isEl, newGallery)}<span class="more-link-aside-meta">${labels.travelGallerySub}</span>`;
 
@@ -4170,7 +4169,7 @@ function renderMoreSheetContent(options) {
     const galleryHref = isEl ? 'gallery-el.html' : 'gallery.html';
     const tFormHref = isEl ? 't-form-el.html' : 't-form.html';
     const walkingPelionHref = 'https://walking-pelion.blogspot.com/';
-    const beachAtlasHref = 'https://www.beachatlas.com/kala-nera';
+    const beachesHref = isEl ? 'beaches-el.html' : 'beaches.html';
 
     const formattedCopyright = (() => {
         // Avoid double copyright symbol (some pages already include "©")
@@ -4200,9 +4199,9 @@ function renderMoreSheetContent(options) {
                     <span class="more-link-leading"><i class="fa-solid fa-person-hiking"></i><span class="more-link-label">${labels.travelWalking}</span></span>
                     <small class="more-link-aside">${walkingAside}</small>
                 </a>
-                <a href="${beachAtlasHref}" target="_blank" rel="noopener noreferrer" onclick="trackExternalGuideClick('beachatlas','more_sheet')">
+                <a href="${pathPrefix}${beachesHref}">
                     <span class="more-link-leading"><i class="fa-solid fa-umbrella-beach"></i><span class="more-link-label">${labels.travelBeaches}</span></span>
-                    <small class="more-link-aside">${beachesAside}</small>
+                    <small class="more-link-aside">${moreNewLabelHtml(isEl, newBeaches)}</small>
                 </a>
             </div>
         </section>
