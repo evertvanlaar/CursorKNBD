@@ -1,5 +1,35 @@
 {
   "redirects": [
+    {
+      "source": "/install.html",
+      "has": [
+        { "type": "host", "value": "www.kalanera.gr" },
+        { "type": "header", "key": "accept-language", "value": "^[eE][lL]([-,;].*)?$" }
+      ],
+      "missing": [{ "type": "header", "key": "referer" }, { "type": "query", "key": "utm_source" }],
+      "destination": "https://kalanera.gr/install-el.html?utm_source=sticker-install&utm_medium=qr",
+      "permanent": false
+    },
+    {
+      "source": "/install.html",
+      "has": [{ "type": "host", "value": "www.kalanera.gr" }],
+      "missing": [{ "type": "header", "key": "referer" }, { "type": "query", "key": "utm_source" }],
+      "destination": "https://kalanera.gr/install.html?utm_source=sticker-install&utm_medium=qr",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "www.kalanera.gr" }],
+      "missing": [{ "type": "header", "key": "referer" }, { "type": "query", "key": "utm_source" }],
+      "destination": "https://kalanera.gr/?utm_source=www-direct&utm_medium=qr-or-typed",
+      "permanent": false
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "www.kalanera.gr" }],
+      "destination": "https://kalanera.gr/$1",
+      "permanent": true
+    },
     { "source": "/business/argi-tis-gefsis.html", "destination": "/business/archi-tis-gefsis.html", "permanent": true },
     { "source": "/business/argi-tis-gefsis-el.html", "destination": "/business/archi-tis-gefsis-el.html", "permanent": true },
     { "source": "/business/apostolis-barber.html", "destination": "/business/barbershop.html", "permanent": true },
