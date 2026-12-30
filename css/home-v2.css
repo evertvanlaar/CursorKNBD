@@ -328,3 +328,13 @@ html[data-theme="dark"] .home-v2 .hub-filter-scroll .loc-btn.active:not(.loc-btn
 @media (max-width:1023px){.home-v2 .v2-today__beaches{top:-2px;right:0}.home-v2 .v2-today__title{padding-right:104px}}
 @media (max-width:345px){.home-v2 .v2-today__beaches i{display:none}.home-v2 .v2-today__title{padding-right:78px}}
 @media (min-width:1024px){.home-v2 .v2-today{position:absolute}.home-v2 .v2-today__beaches{top:5px}}
+/* Dunne lijn tussen de titelregel en bus/weer/zee; de ruimte komt uit de randen, zodat het blok even hoog blijft */
+@media (max-width:1023px){
+  .home-v2 .v2-today{padding-top:8px;padding-bottom:9px}
+  .home-v2 .v2-today__title{margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid color-mix(in srgb,var(--v2-gulf) 22%,transparent)}
+  .home-v2 .v2-today__beaches{top:-5px}
+}
+@media (min-width:1024px){
+  .home-v2 .v2-today__title{padding-bottom:10px}
+  .home-v2 .v2-today__title + .v2-today__row{border-top:1px solid color-mix(in srgb,var(--v2-gulf) 18%,transparent)}
+}
