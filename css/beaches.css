@@ -90,3 +90,16 @@ html[data-theme="dark"]{--bch-water:#17333d}
 /* deelknop: binnen de marges van de kop */
 .v2 .bch-head[data-v2-share]{padding-right:72px}
 .v2 .bch-head .share-btn--v2-head{top:22px;right:16px}
+/* Foto's vergroten: knop om de foto en een groot venster (basis: .biz-detail-photo-lightbox in style.css) */
+.bch-zoombtn{position:relative;display:block;width:100%;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.bch-zoombtn svg{position:absolute;right:8px;bottom:8px;box-sizing:border-box;width:30px;height:30px;padding:7px;border-radius:50%;background:rgba(15,26,31,.62);color:#fff}
+.bch-strip .bch-zoombtn svg{right:5px;bottom:5px;width:26px;height:26px;padding:6px}
+.bch-hero{width:100%}
+.bch-zoom .biz-detail-photo-lightbox__figure{margin-bottom:0;max-height:calc(100dvh - 12rem)}
+.bch-zoom .biz-detail-photo-lightbox__img{max-width:100%;max-height:calc(100dvh - 12rem);object-fit:contain}
+.bch-zoom__foot{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom,0px));padding:0 20px;text-align:center;color:#fff}
+.bch-zoom__foot p{margin:0 auto;max-width:60ch;font-size:15px;line-height:1.4;color:#fff;text-align:center}
+.bch-zoom__foot .bch-zoom__credit{margin-top:4px;font-size:13px;color:#cfd8db}
+.bch-zoom__foot a{color:#cfe6ee}
+.bch-zoom [hidden]{display:none!important}
+.bch-zoom.biz-detail-photo-lightbox{background:rgba(6,12,15,.85)}
