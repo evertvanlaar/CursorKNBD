@@ -25,9 +25,9 @@ const BUS_UI_STRINGS_EMBEDDED = {
     "trustPrimaryToVolos": "Times shown are for the Kala Nera stop. Not an official timetable.",
     "trustUltraCompactToVolos": "Times for Kala Nera stop. Not official.",
     "linkOfficialKtelShort": "Official KTEL",
-    "linkOfficialKtelLong": "Open official KTEL timetables",
+    "linkOfficialKtelLong": "Open official KTEL timetables (in Greek)",
     "footnoteTimetablesLabel": "Timetables",
-    "footnoteKtelLink": "Official KTEL timetables",
+    "footnoteKtelLink": "Official KTEL timetables (in Greek)",
     "chipMoreStops": "+{n} stops",
     "chipMoreSuffix": "+{n} more",
     "ariaAdditionalDestinations": "{n} additional destinations on this departure",
@@ -112,8 +112,8 @@ function busText(key, { en, nl, el }) {
 }
 
 /** Officiële KTEL-routelijst — zelfde pad als bus.html / bus-el.html (fase 0.3). */
-const BUS_KTEL_TIMETABLE_URL_EN = 'https://ktelvolou.gr/en/routes/list/';
-const BUS_KTEL_TIMETABLE_URL_EL = 'https://ktelvolou.gr/el/routes/list/';
+const BUS_KTEL_TIMETABLE_URL_EN = 'https://ktelvolou.gr/el/routes/map/&map=magnesia';
+const BUS_KTEL_TIMETABLE_URL_EL = 'https://ktelvolou.gr/el/routes/map/&map=magnesia';
 
 function busKtelTimetableUrl() {
     return busLang() === 'el' ? BUS_KTEL_TIMETABLE_URL_EL : BUS_KTEL_TIMETABLE_URL_EN;
