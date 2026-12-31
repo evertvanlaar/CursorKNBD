@@ -121,6 +121,7 @@ body.v2.page-text,body.v2.page-tform,body.v2.page-install-landing{background:var
 .v2.page-install-landing .install-landing-help summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:6px 0!important;cursor:pointer;list-style:none;font-size:15px!important;font-weight:600!important;color:var(--v2-ink)!important;background:none!important}
 .v2.page-install-landing .install-landing-help summary::-webkit-details-marker{display:none}
 .v2.page-install-landing .install-landing-help summary::after{content:'';flex:0 0 auto;width:8px;height:8px;margin-right:4px;border-right:2px solid var(--v2-slate);border-bottom:2px solid var(--v2-slate);transform:rotate(45deg) translateY(-2px);transition:transform .2s ease}
+.v2.page-install-landing .install-landing-help--steps{padding-top:18px!important}
 .v2.page-install-landing .install-landing-help[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
 .v2.page-install-landing .install-landing-hint{margin:0 0 12px!important;font-size:14px!important;line-height:1.5!important;color:var(--v2-slate)!important;text-align:left!important}
 .v2.page-install-landing .install-landing-steps{margin:12px 0 8px 7px!important;padding:0 0 0 30px!important;border-left:2px solid var(--v2-line);text-align:left}

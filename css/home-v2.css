@@ -173,6 +173,12 @@ body.home-v2 .main-container--hub{background:transparent;padding-left:0!importan
 .home-v2 .v2-hero__caption{position:absolute;left:16px;right:16px;bottom:14px;color:#fff}
 .home-v2 .v2-hero__title{margin:0;font-family:var(--v2-head);font-weight:600;font-size:25px;line-height:1.15;text-align:left;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
 .home-v2 .v2-hero__sub{margin:4px 0 0;font-size:14px;line-height:1.35;color:rgba(255,255,255,.92);text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.home-v2 .v2-hero__app{position:absolute;left:12px;top:12px;z-index:2;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;box-sizing:border-box;border-radius:999px;background:rgba(10,20,24,.62);border:1px solid rgba(255,255,255,.35);color:#fff;font:600 13px/1 Inter,sans-serif;text-decoration:none;white-space:nowrap}
+.home-v2 .v2-hero__app[hidden]{display:none}
+/* Grieks: korte tekst alleen waar de lange niet naast de webcamknop past. */
+.home-v2 .v2-hero__app-short{display:none}
+@media (max-width:350px){.home-v2 .v2-hero__app-long{display:none}.home-v2 .v2-hero__app-short{display:inline}}
+@media (min-width:768px){.home-v2 .v2-hero__app{left:max(24px,calc((100vw - 1120px)/2 + 24px));top:20px}}
 /* Webcam: knop met tekst rechtsonder in de foto (mobiel); desktop houdt het bestaande voorbeeldbeeld */
 @media (max-width:767px){
 .home-v2 #floating-webcam{position:absolute!important;right:12px;top:12px!important;left:auto!important;bottom:auto!important;z-index:3}
@@ -259,7 +265,7 @@ html[data-theme="dark"] .home-v2 .hub-filter-scroll .loc-btn.active:not(.loc-btn
   .home-v2 .v2-hero__caption{left:max(24px,calc((100vw - 1120px)/2 + 24px));bottom:28px;right:auto;max-width:520px}
   .home-v2 .v2-hero__title{font-size:39px}
   .home-v2 .v2-hero__sub{font-size:17px}
-  .home-v2 #floating-webcam{right:max(24px,calc((100vw - 1120px)/2 + 24px))!important;top:20px!important;bottom:auto!important}
+  .home-v2 #floating-webcam{left:auto!important;right:max(24px,calc((100vw - 1120px)/2 + 24px))!important;top:20px!important;bottom:auto!important}
   .home-v2 .webcam-hub-panel{top:46px!important;bottom:auto!important}
   .home-v2 .v2-today,.home-v2 .v2-tools,.home-v2 .hub-filter-bar,.home-v2 #business-list{max-width:1120px;margin-left:auto!important;margin-right:auto!important;padding-left:24px;padding-right:24px;box-sizing:border-box}
   .home-v2 .v2-tools,.home-v2 .hub-filter-bar,.home-v2 #business-list{padding-left:24px!important;padding-right:24px!important}
