@@ -1,6 +1,6 @@
 // service-worker.js
-const VERSION = '3.2.21'; // Dit sturen we naar de Sheet
-const CACHE_NAME = 'kalanera-cache-v3.2.21'; // Per versie: app.js/style.css?v=…, manifest, iconen
+const VERSION = '3.2.22'; // Dit sturen we naar de Sheet
+const CACHE_NAME = 'kalanera-cache-v3.2.22'; // Per versie: app.js/style.css?v=…, manifest, iconen
 
 // Vaste namen (niet per versie): blijven na een deploy staan, zodat de app offline blijft werken.
 // Network-first houdt ze online actueel. Bij een wijziging van de cache-opbouw: -v1 ophogen.
@@ -10,6 +10,9 @@ const IMAGE_CACHE = 'kalanera-images-v1';  // overige eigen afbeeldingen (galeri
 const EXT_CACHE = 'kalanera-ext-v1';       // eigen lettertypen /fonts/ (naam uit de tijd van Google Fonts/cdnjs)
 const KEEP_CACHES = [CACHE_NAME, PAGES_CACHE, PIX_CACHE, IMAGE_CACHE, EXT_CACHE];
 
+// Foto's die onder dezelfde naam vervangen zijn: bij de update één keer uit de cache, zodat de nieuwe meteen zichtbaar is.
+// Namen zonder extensie; mag leeg. Latere vervangingen komen ook zonder deze lijst door, bij het tweede bezoek (o.revalidate).
+const PIX_REPLACED = ['gialoparmeno', 'naftilos072026']; // 31-12-2026
 const PIX_CACHE_MAX_ENTRIES = 600;   // originelen + kaart-varianten (w480/w960)
 const IMAGE_CACHE_MAX_ENTRIES = 300;
 const EXT_CACHE_MAX_ENTRIES = 60;
@@ -143,13 +146,15 @@ function cacheFirstVersioned(event) {
 /**
  * Bewaarde kopie direct tonen en op de achtergrond verversen (foto's: veranderen zelden; een vervangen foto
  * is bij het volgende bezoek zichtbaar). Niet bewaard: van het netwerk; lukt dat niet: o.fallback.
- * @param {object} o  cacheName, key, maxEntries, okTypes, fallback
+ * o.revalidate: bij de server navragen (304 als er niets veranderd is). Zonder dit geeft de browser zelf tot een dag
+ * lang (max-age van /pix/) de oude foto terug en ververst de bewaarde kopie dus niet echt.
+ * @param {object} o  cacheName, key, maxEntries, okTypes, fallback, revalidate
  */
 function cacheThenRefresh(event, o) {
   const key = o.key || event.request;
   event.respondWith(
     caches.open(o.cacheName).then((cache) => cache.match(key)).then((hit) => {
-      const update = fetch(event.request).then((res) => {
+      const update = fetch(o.revalidate ? new Request(event.request, { cache: 'no-cache' }) : event.request).then((res) => {
         if (res.ok && (!o.okTypes || o.okTypes.includes(res.type))) store(event, o.cacheName, key, res, o.maxEntries);
         return res;
       });
@@ -322,6 +327,9 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => !KEEP_CACHES.includes(k)).map((k) => caches.delete(k))))
+      .then(() => caches.open(PIX_CACHE)).then((c) => c.keys().then((reqs) => Promise.all(reqs
+        .filter((r) => PIX_REPLACED.includes(new URL(r.url).pathname.split('/').pop().replace(/\.[^.]+$/, '')))
+        .map((r) => c.delete(r)))))
       // Sinds 3.1.157 eigen lettertypen: oude Google Fonts-/cdnjs-bestanden uit de lettertype-cache halen.
       .then(() => caches.open(EXT_CACHE)).then((c) => c.keys().then((reqs) => Promise.all(reqs.filter((r) => new URL(r.url).origin !== self.location.origin).map((r) => c.delete(r)))))
       .then(() => self.clients.claim())
@@ -348,6 +356,7 @@ self.addEventListener('fetch', (event) => {
       key: path,
       maxEntries: PIX_CACHE_MAX_ENTRIES,
       okTypes: ['basic'],
+      revalidate: true,
       fallback: () => pixFallback(path, isImage)
     });
     return;
