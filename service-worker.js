@@ -10,9 +10,11 @@ const IMAGE_CACHE = 'kalanera-images-v1';  // overige eigen afbeeldingen (galeri
 const EXT_CACHE = 'kalanera-ext-v1';       // eigen lettertypen /fonts/ (naam uit de tijd van Google Fonts/cdnjs)
 const KEEP_CACHES = [CACHE_NAME, PAGES_CACHE, PIX_CACHE, IMAGE_CACHE, EXT_CACHE];
 
-// Foto's die onder dezelfde naam vervangen zijn: bij de update één keer uit de cache, zodat de nieuwe meteen zichtbaar is.
-// Namen zonder extensie; mag leeg. Latere vervangingen komen ook zonder deze lijst door, bij het tweede bezoek (o.revalidate).
-const PIX_REPLACED = ['gialoparmeno', 'naftilos072026']; // 31-12-2026
+// Foto's die onder dezelfde naam vervangen zijn ("naam:sha", nieuwste eerst): bij de update uit de cache, zodat de nieuwe
+// meteen zichtbaar is. Automatisch bijgehouden door tools/images/photos.mjs; niet met de hand bewerken. Door deze regel
+// verandert dit bestand, en dat is genoeg voor een update van de app: VERSION hoeft er niet voor omhoog.
+const PIX_REPLACED = ['gialoparmeno:9f5932c97367', 'naftilos072026:d2c9b6e476d3'];
+const PIX_REPLACED_NAMES = PIX_REPLACED.map((x) => x.split(':')[0]);
 const PIX_CACHE_MAX_ENTRIES = 600;   // originelen + kaart-varianten (w480/w960)
 const IMAGE_CACHE_MAX_ENTRIES = 300;
 const EXT_CACHE_MAX_ENTRIES = 60;
@@ -328,7 +330,7 @@ self.addEventListener('activate', (event) => {
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => !KEEP_CACHES.includes(k)).map((k) => caches.delete(k))))
       .then(() => caches.open(PIX_CACHE)).then((c) => c.keys().then((reqs) => Promise.all(reqs
-        .filter((r) => PIX_REPLACED.includes(new URL(r.url).pathname.split('/').pop().replace(/\.[^.]+$/, '')))
+        .filter((r) => PIX_REPLACED_NAMES.includes(new URL(r.url).pathname.split('/').pop().replace(/\.[^.]+$/, '')))
         .map((r) => c.delete(r)))))
       // Sinds 3.1.157 eigen lettertypen: oude Google Fonts-/cdnjs-bestanden uit de lettertype-cache halen.
       .then(() => caches.open(EXT_CACHE)).then((c) => c.keys().then((reqs) => Promise.all(reqs.filter((r) => new URL(r.url).origin !== self.location.origin).map((r) => c.delete(r)))))
