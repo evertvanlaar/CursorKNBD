@@ -15,6 +15,9 @@
  *                   Bedrijven met Status "Preview" worden daarvoor tijdelijk als "Active" geserveerd
  *                   en hun pagina's ter plekke gebouwd: er hoeft vooraf niets gebouwd te zijn.
  *
+ *   4. vervangen    een foto die onder dezelfde naam een nieuwe inhoud kreeg, komt in PIX_REPLACED in service-worker.js.
+ *                   De app haalt de oude dan bij de eerstvolgende keer openen uit zijn cache.
+ *
  * Daarna: node tools/build/build-site.mjs (zet het focuspunt in de bedrijfspagina's).
  *
  *   node tools/images/photos.mjs            doen
@@ -75,6 +78,8 @@ if (!targets.length) {
 }
 console.log(`${targets.length} foto('s) te doen${ALL ? ' (--all)' : ''}:`);
 for (const f of targets) console.log(`  pix/${f}  (${usage.get(f).map((r) => String(r.Name).trim()).join(', ')})${ALL ? '' : `: ${photoTodo(ROOT, f, focusPhotos).join(', ')}`}`);
+// Vervangen: stond al in photo-focus.json, maar met een andere inhoud
+const replaced = targets.filter((f) => focusPhotos[f]?.sha && photoTodo(ROOT, f, focusPhotos).includes('focuspunt') && focusPhotos[f].sha !== photoSha(path.join(PIX, f)));
 if (DRY) { console.log('\n--dry: niets geschreven.'); process.exit(0); }
 
 // 1 + 2. Verkleinen en varianten (bij --all alleen wat echt nodig is)
@@ -241,6 +246,24 @@ fs.writeFileSync(FOCUS_FILE, JSON.stringify({
   photos: sorted,
 }) + '\n');
 console.log(`\nphoto-focus.json: ${ok} focuspunt(en) vastgelegd · ${Object.keys(sorted).length} foto's in totaal`);
+
+// 4. Vervangen foto's: laat de app de oude weggooien (service worker, bij activeren)
+if (replaced.length) {
+  const SW_FILE = path.join(ROOT, 'service-worker.js');
+  const sw = fs.readFileSync(SW_FILE, 'utf8');
+  const m = sw.match(/^const PIX_REPLACED = \[(.*)\];/m);
+  if (!m) throw new Error('PIX_REPLACED niet gevonden in service-worker.js');
+  const base = (f) => f.replace(/\.[^.]+$/, '');
+  const names = replaced.map(base);
+  const old = [...m[1].matchAll(/'([^']+)'/g)].map((x) => x[1]).filter((x) => !names.includes(x.split(':')[0]));
+  // Hooguit 20: wie een update zo ver mist, krijgt de foto alsnog bij het tweede bezoek (revalidate).
+  const list = [...replaced.map((f) => `${base(f)}:${photoSha(path.join(PIX, f))}`), ...old].slice(0, 20);
+  fs.writeFileSync(SW_FILE, sw.replace(m[0], () => `const PIX_REPLACED = [${list.map((x) => `'${x}'`).join(', ')}];`));
+  console.log(`Vervangen, app gooit de oude weg: ${replaced.join(', ')}`);
+  const creditsFile = path.join(ROOT, 'data', 'photo-credits.json');
+  const credits = fs.existsSync(creditsFile) ? JSON.parse(fs.readFileSync(creditsFile, 'utf8')) : {};
+  for (const f of replaced) if (credits[f]) console.log(`  LET OP pix/${f}: onder de foto staat "${credits[f].en}". Klopt die fotograaf nog? Zie data/photo-credits.json`);
+}
 if (failed.length) {
   console.log(`Niet gelukt (de app rekent die dan zelf uit in de browser):\n  ${failed.map((f) => `pix/${f}`).join('\n  ')}`);
   process.exitCode = 1;

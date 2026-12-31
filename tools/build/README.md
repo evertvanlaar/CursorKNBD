@@ -39,8 +39,17 @@ Zet de foto in `pix/` met precies de naam uit PhotoURL. Het script pakt alleen f
 1. **verkleinen**: max. 1600 px, rotatie toegepast, metadata (o.a. GPS) eruit, JPEG kwaliteit 78. Bestandsnaam blijft gelijk.
 2. **varianten**: `pix/w480/<naam>.webp` en `pix/w960/<naam>.webp` voor de kaartjes.
 3. **focuspunt**: de site draait in headless Chrome en app.js rekent zelf met smartcrop; het script leest per schermbreedte (mobiel, tablet, desktop) de positie af voor het kaartje en de bedrijfspagina. Preview-bedrijven worden daarvoor tijdelijk als Active geserveerd en hun pagina ter plekke gebouwd, dus er hoeft vooraf niets gebouwd te zijn.
+4. **vervangen**: heeft de foto dezelfde naam maar een andere inhoud, dan komt hij in `PIX_REPLACED` in `service-worker.js`. De app haalt de oude foto dan bij de eerstvolgende update uit zijn cache.
 
 Daarna `build-site.mjs`: die zet het focuspunt in de bedrijfspagina's. `--dry` laat alleen zien wat er zou gebeuren; `--all` meet alle focuspunten opnieuw (~2 min). Chrome: standaardpad, of zet `CHROME_PATH`.
+
+## Een foto vervangen (standaard werkwijze)
+
+1. Zet de nieuwe foto in `pix/` met **precies dezelfde bestandsnaam** als de oude. De Sheet blijft zoals hij is.
+2. Klopt de fotograaf nog? Pas zo nodig `data/photo-credits.json` aan (naam onder de foto, EN en EL). Zonder vermelding komt er geen regel.
+3. Push naar `PLAYSTORE-START`. GitHub doet de rest: verkleinen, varianten, focuspunt, pagina's en de lijst met vervangen foto's.
+
+Een versienummer ophogen hoeft niet. `PIX_REPLACED` niet met de hand bewerken.
 
 ## Goed om te weten
 
