@@ -59,10 +59,15 @@ img.biz-detail-card__image[style*="--focus-m"]{object-position:var(--focus-m)}
 .biz-v2__row a:focus-visible{outline:2px solid var(--v2-olive);outline-offset:2px;border-radius:4px}
 .biz-v2__row--reg .biz-v2__row-value{color:var(--v2-ink);font-weight:500;font-variant-numeric:tabular-nums}
 
+/* Fotograaf onder de hoofdfoto (data/photo-credits.json) */
+.biz-v2__credit{margin:0;padding:8px 16px 0;font-size:13px;line-height:1.4;color:var(--v2-slate);text-align:right}
+.biz-v2__credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
 /* ---------- Groter scherm ---------- */
 @media (min-width:600px){
   .biz-v2{padding-left:24px;padding-right:24px;padding-top:24px}
   .biz-v2__photo{border-radius:var(--v2-r-photo)}
+  .biz-v2__credit{padding-inline:0}
   .biz-v2__body{padding:24px 0 0}
   .biz-v2__actions>*{flex:0 1 180px}
 }

@@ -13,6 +13,8 @@ import { fileURLToPath } from 'node:url';
 
 const SITE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PHOTO_WIDTHS = [480, 960, 1600];
+/** Naam van de fotograaf per bestand in pix/ (data/photo-credits.json); zonder vermelding komt er geen regel. */
+const PHOTO_CREDITS = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data', 'photo-credits.json'), 'utf8'));
 /**
  * Hoofdfoto in de maat die het scherm nodig heeft (pix/w480, w960, w1600; gemaakt door tools/images/photos.mjs):
  * AVIF via <picture>, anders WebP (srcset), anders het origineel (src). Alleen als alle drie de maten bestaan.
@@ -361,6 +363,9 @@ export function renderBusinessPages(row, { origin, appVersion, focus = null, pre
 
     const imgSrc = businessPixSrc(biz.PhotoURL);
     const photoPic = photoSources(imgSrc);
+    const credit = PHOTO_CREDITS[imgSrc.split('/').pop()];
+    const creditName = credit ? escapeHtml(isGreek ? credit.el : credit.en) : '';
+    const creditHtml = credit ? `\n        <p class="biz-v2__credit">${isGreek ? 'Φωτογραφία' : 'Photo'}: ${credit.url ? `<a href="${escapeHtml(credit.url)}" target="_blank" rel="noopener noreferrer">${creditName}</a>` : creditName}</p>` : '';
     const photoPicOpen = photoPic && photoPic.avif ? `<picture>${photoPic.avif}` : '';
     const photoPicClose = photoPicOpen ? '</picture>' : '';
     const imgSrcAbsolute = absoluteAssetUrl(biz.PhotoURL);
@@ -485,7 +490,7 @@ ${preview ? '  <meta name="robots" content="noindex, nofollow">\n' : ''}  ${CONS
     <article class="biz-v2__wrap">
       <div class="biz-v2__media">
         <button type="button" class="biz-detail-card__image-btn biz-v2__photo" aria-label="${escapeHtml(lblViewPhoto)}">${photoPicOpen}<img src="${escapeHtml(imgSrc)}"${photoPic ? photoPic.webp : ''} alt="${escapeHtml(imgAlt)}" class="biz-detail-card__image" width="800" height="500" loading="eager" fetchpriority="high" onerror="this.onerror=null;if(this.parentNode.tagName==='PICTURE')this.parentNode.querySelectorAll('source').forEach(function(s){s.remove()});this.removeAttribute('srcset');this.src='../pix/nophoto.jpg'"${focusStyle}>${photoPicClose}</button>
-        <button type="button" class="wishlist-btn biz-v2__save" data-biz-name="${escapeHtml(biz.Name)}" onclick="toggleWishlist('${gtagBiz}', this)" aria-label="${escapeHtml(lblSave)}" title="${escapeHtml(lblSave)}"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+        <button type="button" class="wishlist-btn biz-v2__save" data-biz-name="${escapeHtml(biz.Name)}" onclick="toggleWishlist('${gtagBiz}', this)" aria-label="${escapeHtml(lblSave)}" title="${escapeHtml(lblSave)}"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>${creditHtml}
       </div>
       <div class="biz-v2__body">
         <h1 class="biz-v2__title">${escapeHtml(name)}</h1>

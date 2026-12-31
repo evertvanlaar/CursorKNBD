@@ -1,0 +1,5 @@
+{
+  "_comment": "Fotograaf onder de hoofdfoto op de bedrijfspagina. Sleutel = bestandsnaam in pix/. url mag weg. Daarna: node tools/build/build-site.mjs",
+  "gialoparmeno.jpg": { "en": "Alexander Goerke", "el": "Alexander Goerke" },
+  "naftilos072026.jpg": { "en": "Konstantinos Tsergis", "el": "Κωνσταντίνος Τσέργης", "url": "https://www.instagram.com/konstantinos.tsergis_emwarone" }
+}
