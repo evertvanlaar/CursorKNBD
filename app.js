@@ -780,7 +780,7 @@ function rewriteDomPixImagesToSameOrigin(root = document) {
 }
 
 // --- STAP 2: VERSIE-BEHEER (SLECHTS OP 1 PLEK AANPASSEN) ---
-const APP_VERSION = '3.2.22'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
+const APP_VERSION = '3.2.23'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
 let CURRENT_APP_VERSION = APP_VERSION; 
 
 if ('serviceWorker' in navigator) {
@@ -1274,13 +1274,43 @@ function getInstallTrackingReferrerInfo() {
     }
 }
 
-function getInstallTrackingUtmParams() {
+/** Bron van dit bezoek (utm_… uit de QR-code of link), alleen voor dit tabblad: zo is hij op de installatiepagina nog bekend. */
+const INSTALL_SOURCE_SESSION_KEY = 'kn_install_source';
+
+function readInstallSourceFromUrl() {
     const q = new URLSearchParams(window.location.search);
-    return {
-        utm_source: q.get('utm_source') || '',
-        utm_medium: q.get('utm_medium') || '',
-        utm_campaign: q.get('utm_campaign') || '',
-    };
+    const clean = (k) => (q.get(k) || '').replace(/[^\w.\- ]/g, '').slice(0, 60);
+    return { utm_source: clean('utm_source'), utm_medium: clean('utm_medium'), utm_campaign: clean('utm_campaign') };
+}
+
+function rememberInstallSource() {
+    const src = readInstallSourceFromUrl();
+    if (!src.utm_source || isInstallTrackingExcludedPage()) return;
+    try { sessionStorage.setItem(INSTALL_SOURCE_SESSION_KEY, JSON.stringify(src)); } catch (e) { /* ignore */ }
+}
+
+function getInstallTrackingUtmParams() {
+    const src = readInstallSourceFromUrl();
+    if (src.utm_source) return src;
+    try {
+        const saved = JSON.parse(sessionStorage.getItem(INSTALL_SOURCE_SESSION_KEY) || 'null');
+        if (saved && saved.utm_source) {
+            return {
+                utm_source: String(saved.utm_source),
+                utm_medium: String(saved.utm_medium || ''),
+                utm_campaign: String(saved.utm_campaign || ''),
+            };
+        }
+    } catch (e) { /* ignore */ }
+    return src;
+}
+
+/** Play Store-link met de bron als referrer, zodat de Play Console installaties per sticker of kaartje kan tonen. */
+function getPlayStoreUrl() {
+    const src = getInstallTrackingUtmParams();
+    if (!src.utm_source) return PLAY_STORE_URL;
+    const ref = new URLSearchParams(Object.entries(src).filter(([, v]) => v)).toString();
+    return `${PLAY_STORE_URL}&referrer=${encodeURIComponent(ref)}`;
 }
 
 function buildInstallTrackingPayload(event, extra = {}) {
@@ -1384,13 +1414,14 @@ function wireInstallTrackingClickCapture() {
     document.addEventListener('click', (e) => {
         const el = e.target.closest('.js-play-store-promo');
         if (!el || el.hidden) return;
+        if (el.href) el.href = getPlayStoreUrl();
         trackPlayStoreClick(resolvePlayStoreClickSource(el));
     }, true);
 }
 
 function openPlayStoreListing(clickSource = 'menu_android') {
     trackPlayStoreClick(clickSource);
-    window.open(PLAY_STORE_URL, '_blank', 'noopener,noreferrer');
+    window.open(getPlayStoreUrl(), '_blank', 'noopener,noreferrer');
 }
 
 function syncInstallMenuItemLabel() {
@@ -4184,7 +4215,10 @@ function renderMoreSheetContent(options) {
 
     // 8: één lijst zonder dubbelingen met de onderbalk (Home, Bus, Favorieten, Gids):
     // Ontdekken, Praktisch, app, Over ons, en onderaan Voor ondernemers
+    // Installeren staat bovenaan zolang de app er nog niet op staat; daarna is het alleen een melding, lager in de lijst.
+    const installFirst = getMoreInstallPlatform() !== 'installed';
     container.innerHTML = `
+        ${installFirst ? getMoreInstallSectionHtml() : ''}
         <section class="more-section">
             <h3>${labels.discoverTitle}</h3>
             <div class="more-links">
@@ -4219,7 +4253,7 @@ function renderMoreSheetContent(options) {
             </div>
         </section>
 
-        ${getMoreInstallSectionHtml()}
+        ${installFirst ? '' : getMoreInstallSectionHtml()}
 
         <section class="more-section more-about">
             <h3>${labels.about}</h3>
@@ -4571,7 +4605,14 @@ function revealIosInstallPanel() {
     closeMoreSheet();
     applyInstallPlatformUi();
     const el = document.getElementById('ios-install-instructions');
-    if (!el) return;
+    if (!el) {
+        // Het paneel staat alleen op de homepage; elders naar de installatiepagina met de stappen.
+        if (!isInstallLandingPage()) {
+            const isEl = (document.documentElement.lang || '').toLowerCase().startsWith('el');
+            window.location.href = isEl ? '/install-el.html' : '/install.html';
+        }
+        return;
+    }
     el.hidden = false;
     el.style.display = 'block';
     el.classList.add('is-visible');
@@ -4883,6 +4924,7 @@ window.addEventListener('appinstalled', () => {
 /** Install-pad tracking: installpagina, Play Store-klik, PWA-install (geen homepage). */
 (function initInstallPathTracking() {
     if (isInstallTrackingExcludedPage()) return;
+    rememberInstallSource();
     window.addEventListener('load', () => {
         setTimeout(trackInstallLandingIfRelevant, 800);
     });
