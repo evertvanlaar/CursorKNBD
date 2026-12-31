@@ -1381,7 +1381,7 @@ function resolvePlayStoreClickSource(el) {
         return 'footer';
     }
     if (el.classList.contains('play-store-badge--landing')) return 'install_landing';
-    if (el.classList.contains('play-store-badge--hero')) return 'hero';
+    if (el.classList.contains('play-store-badge--hero') || el.classList.contains('v2-hero__app')) return 'hero';
     return 'unknown';
 }
 
@@ -4670,6 +4670,8 @@ function applyPlayStorePromoUi() {
             if (isQr) hide = !onDesktop;
             else if (isFooterBadge || el.classList.contains('play-store-badge--hero')) hide = false;
             else if (el.classList.contains('play-store-badge')) hide = onDesktop;
+            // Knop op de homepagefoto: alleen Android, en pas na de controle of de app er al op staat (geen flits).
+            else if (el.classList.contains('v2-hero__app')) hide = !_installDetectReady || getMoreInstallPlatform() !== 'android';
         }
         el.hidden = hide;
         el.setAttribute('aria-hidden', hide ? 'true' : 'false');
@@ -4808,6 +4810,7 @@ async function initInstallPromo() {
         || wantsInstallDeepLink()
         || isAppStandalone()
         || (isKalaneraProductionOrigin() && /Mobi|Android/i.test(navigator.userAgent))
+        || (isAndroidDevice() && document.querySelector('.v2-hero__app'))
     ) {
         await refreshInstallSituation();
     }
