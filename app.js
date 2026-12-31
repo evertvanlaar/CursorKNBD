@@ -780,7 +780,7 @@ function rewriteDomPixImagesToSameOrigin(root = document) {
 }
 
 // --- STAP 2: VERSIE-BEHEER (SLECHTS OP 1 PLEK AANPASSEN) ---
-const APP_VERSION = '3.2.19'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
+const APP_VERSION = '3.2.20'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
 let CURRENT_APP_VERSION = APP_VERSION; 
 
 if ('serviceWorker' in navigator) {
@@ -4108,14 +4108,14 @@ function renderMoreSheetContent(options) {
 
     const showWhatsNewLabels = !!(options && options.showWhatsNewLabels);
     const isEl = (document.documentElement.lang || 'en') === 'el';
-    const brandName = isEl ? 'ΚάντεΚλικ' : 'KanteKlik';
     const labels = {
         install: isEl ? 'Εγκατάσταση εφαρμογής' : 'Install App',
         about: isEl ? 'Σχετικά με εμάς' : 'About us',
         follow: isEl ? 'Ακολουθήστε μας' : 'Follow us',
         contact: isEl ? 'Επικοινωνία' : 'Contact',
         privacy: isEl ? 'Πολιτική απορρήτου' : 'Privacy policy',
-        developer: isEl ? 'Με την υποστήριξη' : 'Powered by',
+        developer: isEl ? 'Ανάπτυξη από την' : 'Developed by',
+        developerAsk: isEl ? 'Θέλετε κι εσείς μια ψηφιακή λύση για την επιχείρησή σας;' : 'Interested in a digital solution for your business too?',
         travelTitle: isEl ? 'Οδηγός Πηλίου' : 'Pelion guide',
         travelHub: isEl ? 'Οδηγός Πηλίου' : 'Pelion guide',
         travelFlights: isEl ? 'Πτήσεις (αεροδρόμιο Βόλου - VOL)' : 'Flights (Volos airport - VOL)',
@@ -4148,8 +4148,8 @@ function renderMoreSheetContent(options) {
     const year = new Date().getFullYear();
     const footerCopyright = getFooterCopyrightText();
     const copyrightFallback = isEl
-        ? `${year} Οδηγός Καλών Νερών E-Project όλα τα δικαιώματα διατηρούνται\nDeveloped by Evert van Laar`
-        : `${year} Kala Nera Guide E-Project all rights reserved\nDeveloped by Evert van Laar`;
+        ? `${year} Οδηγός Καλών Νερών E-Project όλα τα δικαιώματα διατηρούνται`
+        : `${year} Kala Nera Guide E-Project all rights reserved`;
     const copyrightRaw = (footerCopyright && footerCopyright.trim()) ? footerCopyright.trim() : copyrightFallback;
 
     const version = (typeof APP_VERSION !== 'undefined') ? APP_VERSION : '';
@@ -4170,13 +4170,13 @@ function renderMoreSheetContent(options) {
     const tFormHref = isEl ? 't-form-el.html' : 't-form.html';
     const walkingPelionHref = 'https://walking-pelion.blogspot.com/';
     const beachesHref = isEl ? 'beaches-el.html' : 'beaches.html';
+    const makerHref = `https://kanteklik.gr/?lang=${isEl ? 'el' : 'en'}`;
 
     const formattedCopyright = (() => {
         // Avoid double copyright symbol (some pages already include "©")
         const withoutLeading = copyrightRaw.replace(/^\s*©+\s*/g, '').trim();
         const withoutGuideDot = withoutLeading.replace(/(Kala Nera Guide|Οδηγός Καλών Νερών)\./g, '$1');
-        const withDeveloperBreak = withoutGuideDot.replace(/\s*-\s*Developed by Evert van Laar/g, '\nDeveloped by Evert van Laar');
-        const escaped = escapeHtml(withDeveloperBreak);
+        const escaped = escapeHtml(withoutGuideDot);
         return escaped
             .replace(/\n/g, '<br>')
             .replace(/\sE-Project\b/g, '<br>E-Project');
@@ -4259,11 +4259,12 @@ function renderMoreSheetContent(options) {
             <div class="more-links" style="margin-top:10px;">
                 <div class="more-card is-meta">
                     <div class="meta-row">
-                        <span class="more-link-label">${labels.developer}: ${brandName}</span>
+                        <span class="meta-maker">${labels.developer} <a class="meta-maker__link" href="${makerHref}" target="_blank" rel="noopener">Kanteklik.gr</a></span>
                         <div class="meta-right" aria-label="Version and developer logo">
                             <div class="meta-version"><code>v${version}</code></div>
                         </div>
                     </div>
+                    <a class="meta-maker__ask" href="${makerHref}#contact" target="_blank" rel="noopener">${labels.developerAsk}</a>
                     ${formattedCopyright ? `<div class="copyright-row"><span class="copyright-text">© ${formattedCopyright}</span><img class="meta-logo" src="${pathPrefix}logo-72x72.png" alt="Kalanera InPhoto" width="28" height="28" loading="lazy"></div>` : ``}
                 </div>
             </div>

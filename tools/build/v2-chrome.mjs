@@ -17,7 +17,9 @@ const TXT = {
     qrAria: 'Scan QR code — open Kala Nera Guide on Google Play', qrAlt: 'QR code: Google Play — Kala Nera Guide',
     iosAria: 'Install Kala Nera Guide on iPhone via Safari', iosTitle: 'Add via Safari', iosNote: 'Free · No App Store',
     fbAria: 'Kala Nera on Facebook',
-    legal: '© 2026 Kala Nera Guide. E-Project all rights reserved - Developed by Evert van Laar',
+    legal: '© 2026 Kala Nera Guide. E-Project all rights reserved',
+    creditBy: 'Developed by', creditAsk: 'interested in a digital solution for your business too?',
+    creditUrl: 'https://kanteklik.gr/?lang=en',
     langOther: '<span lang="el" aria-label="Ελληνικά">EL</span>',
   },
   el: {
@@ -32,7 +34,9 @@ const TXT = {
     qrAria: 'Σάρωση QR — Google Play Οδηγός Καλών Νερών', qrAlt: 'QR κωδικός: Google Play — Kala Nera Guide',
     iosAria: 'Εγκατάσταση στο iPhone μέσω Safari', iosTitle: 'Μέσω Safari', iosNote: 'Δωρεάν · Χωρίς App Store',
     fbAria: 'Καλά Νερά στο Facebook',
-    legal: '© 2026 Οδηγός Καλών Νερών. E-Project όλα τα δικαιώματα διατηρούνται - Developed by Evert van Laar',
+    legal: '© 2026 Οδηγός Καλών Νερών. E-Project όλα τα δικαιώματα διατηρούνται',
+    creditBy: 'Ανάπτυξη από την', creditAsk: 'θέλετε κι εσείς μια ψηφιακή λύση για την επιχείρησή σας;',
+    creditUrl: 'https://kanteklik.gr/?lang=el',
     langOther: '<span lang="en" aria-label="English">EN</span>',
   },
 };
@@ -133,6 +137,7 @@ export function v2Footer({ el = false, prefix = '' }) {
             <li class="footer-column"><h3 class="v2-sr">${t.social}</h3><span class="social-icons"><a href="https://www.facebook.com/kalanera.info" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="${t.fbAria}"><i class="fab fa-facebook-f" aria-hidden="true"></i></a></span></li>
         </ul>
         <p class="footer-legal">${t.legal}</p>
+        <p class="v2-footer__credit">${t.creditBy} <a class="v2-footer__maker" href="${t.creditUrl}" target="_blank" rel="noopener">Kanteklik.gr</a> — <a class="v2-footer__ask" href="${t.creditUrl}#contact" target="_blank" rel="noopener">${t.creditAsk}</a></p>
     </div>
 </footer>`;
 }

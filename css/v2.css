@@ -122,6 +122,12 @@ html[data-theme="dark"] .v2 .v2-footer__group a:hover,html[data-theme="dark"] .v
 .v2 .v2-footer__links .footer-column{display:inline;padding:0;margin:0;border:0;background:none}
 .v2 .v2-footer .social-icon{display:inline-flex!important;align-items:center;justify-content:center;width:34px!important;height:34px!important;border-radius:50%!important;border:1px solid var(--v2-line)!important;background:transparent!important;color:var(--v2-ink)!important;box-shadow:none!important}
 .v2 .v2-footer .footer-legal{margin:0!important;padding:0!important;border:0!important;font-size:13px!important;color:var(--v2-slate)!important;text-align:right!important}
+/* Maker-regel onder de footer: eigen rij, zodat de tekst op elke breedte rustig afbreekt */
+.v2 .v2-footer .v2-footer__credit{flex:1 0 100%;margin:4px 0 0!important;font-size:14px!important;line-height:1.55!important;color:var(--v2-slate)!important;text-align:left!important}
+.v2 .v2-footer .v2-footer__maker{font-weight:600}
+.v2 .v2-footer .v2-footer__ask{color:var(--v2-olive-ink)!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:3px}
+html[data-theme="dark"] .v2 .v2-footer .v2-footer__ask{color:var(--v2-olive)!important}
+.v2 .v2-footer .v2-footer__maker:hover{text-decoration:underline!important;text-underline-offset:3px}
 @media (min-width:992px) and (max-width:1279px){
   .v2 .v2-nav > li > a:not(.lang-link){padding:10px 8px!important;font-size:14px!important}
   .v2 .v2-nav > li > a:not(.lang-link)::after{left:8px;right:8px}
@@ -205,6 +211,12 @@ html[data-theme="dark"] .v2-theme__seg{background:var(--v2-bg)}
 /* Meer-menu: bijteksten (Local & emergency, Facebook, e-mail, copyright) leesbaar in licht en donker. */
 .v2 .more-sheet small,.v2 .more-sheet .copyright-text,.v2 .more-sheet .more-install-aware{color:var(--v2-slate)!important}
 .v2 .more-sheet .more-link--add-business small{color:rgba(255,255,255,.92)!important}
+/* Meer-menu: maker-regel (geen kaartstijl van .more-links a) */
+.v2 .more-sheet .meta-maker{flex:1 1 auto;min-width:0;font-size:14px;font-weight:600;color:var(--v2-ink)}
+.v2 .more-sheet .more-card a.meta-maker__link,.v2 .more-sheet .more-card a.meta-maker__ask{display:inline;min-height:0;padding:0;border:0;background:none!important;box-shadow:none;letter-spacing:0;text-decoration:underline;text-underline-offset:3px;color:var(--v2-olive-ink)!important}
+.v2 .more-sheet .more-card a.meta-maker__link{font-size:14px;font-weight:700}
+.v2 .more-sheet .more-card a.meta-maker__ask{display:block;padding:6px 0 8px;font-size:14px;font-weight:500;line-height:1.4}
+html[data-theme="dark"] .v2 .more-sheet .more-card a.meta-maker__link,html[data-theme="dark"] .v2 .more-sheet .more-card a.meta-maker__ask{color:var(--v2-olive)!important}
 /* Meer-menu: 'For businesses' in een kader zoals de andere blokken, kopje niet meer tegen de rand. */
 .v2 .more-section.more-section--cta{margin-top:12px;padding:12px;border:1px solid rgba(15,23,42,.08);background:rgba(148,163,184,.08)}
 
