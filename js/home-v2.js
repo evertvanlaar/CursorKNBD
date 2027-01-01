@@ -6,11 +6,11 @@
 
     const { EL, beaufort, compass, nextSun, onWeather, loadWeather, openWeather } = window.KNv2;
     const T = EL ? {
-        tomorrow: 'αύριο', inMin: (n) => `σε ${n} λ.`, inH: (h, m) => `σε ${h} ώ. ${m} λ.`, now: 'τώρα',
+        tomorrow: 'αύριο', inMin: (n) => `σε ${n} λ.`, inH: (h, m) => `σε ${h} ώ. ${m} λ.`, now: 'τώρα', then: (t) => `μετά ${t}`, late: 'ίσως καθυστερεί',
         bft: 'Μποφόρ', sunset: 'δύση', sunrise: 'ανατολή', seaNA: '—', close: 'Κλείσιμο',
         camTitle: 'Ζωντανή κάμερα', camAlt: 'Ζωντανή εικόνα από τη Μηλίνα, Πήλιο', camNote: 'Μηλίνα, Πήλιο. Η εικόνα ανανεώνεται κάθε 10 δευτερόλεπτα (meteology.gr).'
     } : {
-        tomorrow: 'tomorrow', inMin: (n) => `in ${n} min`, inH: (h, m) => `in ${h} h ${m} min`, now: 'now',
+        tomorrow: 'tomorrow', inMin: (n) => `in ${n} min`, inH: (h, m) => `in ${h} h ${m} min`, now: 'now', then: (t) => `then ${t}`, late: 'may be late',
         bft: 'Bft', sunset: 'sunset', sunrise: 'sunrise', seaNA: '—', close: 'Close',
         camTitle: 'Live webcam', camAlt: 'Live view from Milina, Pelion', camNote: 'Milina, Pelion. The image refreshes every 10 seconds (meteology.gr).'
     };
@@ -34,11 +34,13 @@
             const nowMin = minutesOf(busNowAthensParts().hm);
             const today = busFilterRawRowsToResponse(bundle.rows, 'volos', 0).items
                 .map((r) => hhmm(busDepTimeRaw(r))).filter(Boolean);
-            const next = today.find((t) => minutesOf(t) >= nowMin);
+            // Net vertrokken volgens de tijd: kan nog komen, dus blijft staan met de bus daarna erbij (zelfde regel als de buspagina)
+            const next = today.find((t) => minutesOf(t) >= nowMin - BUS_LATE_GRACE_MIN);
             if (next) {
                 const d = minutesOf(next) - nowMin;
                 timeEl.textContent = next;
-                etaEl.textContent = d <= 0 ? T.now : d < 60 ? T.inMin(d) : T.inH(Math.floor(d / 60), d % 60);
+                const after = d < 0 ? today.find((t) => minutesOf(t) >= nowMin) : null;
+                etaEl.textContent = d < 0 ? (after ? T.then(after) : T.late) : d === 0 ? T.now : d < 60 ? T.inMin(d) : T.inH(Math.floor(d / 60), d % 60);
             } else {
                 const tom = busFilterRawRowsToResponse(bundle.rows, 'volos', 1).items.map((r) => hhmm(busDepTimeRaw(r))).filter(Boolean);
                 timeEl.textContent = tom[0] || '–';

@@ -41,6 +41,8 @@ const BUS_UI_STRINGS_EMBEDDED = {
     "sheetFooterPlansChange": "Plans change — double-check before you travel.",
     "nextDepartMinutes": "In ~{n} min",
     "nextDepartSoon": "Due soon",
+    "nextMaybeLate": "May be running late",
+    "nextThen": "then {time}",
     "timeBandMorning": "Morning",
     "timeBandMorningRange": "05:00–11:59",
     "timeBandMidday": "Afternoon",
@@ -77,6 +79,8 @@ const BUS_UI_STRINGS_EMBEDDED = {
     "sheetFooterPlansChange": "Τα δρομολόγια αλλάζουν — επιβεβαιώστε πριν ταξιδέψετε.",
     "nextDepartMinutes": "Σε ~{n} λ.",
     "nextDepartSoon": "Σύντομα",
+    "nextMaybeLate": "Ίσως καθυστερεί",
+    "nextThen": "μετά {time}",
     "timeBandMorning": "Πρωί",
     "timeBandMorningRange": "05:00–11:59",
     "timeBandMidday": "Απόγευμα",
@@ -1277,6 +1281,15 @@ function busMinutesUntilDepartureToday(departureHHMM, dayOffset) {
     return delta >= 0 ? delta : null;
 }
 
+/** Vandaag, vertrektijd voorbij maar nog binnen BUS_LATE_GRACE_MIN. */
+function busIsMaybeLateToday(departureHHMM, dayOffset) {
+    if (busClampDayOffset(dayOffset) !== 0) return false;
+    const depMin = busParseHHMMToMinutes(departureHHMM);
+    const nowMin = busParseHHMMToMinutes(busNowAthensParts().hm);
+    if (depMin === null || nowMin === null) return false;
+    return depMin < nowMin && depMin >= nowMin - BUS_LATE_GRACE_MIN;
+}
+
 function busNextDepartEtaPlain(departureHHMM, dayOffset) {
     const mins = busMinutesUntilDepartureToday(departureHHMM, dayOffset);
     if (mins === null || mins > BUS_NEXT_ETA_MAX_MINUTES) return '';
@@ -1302,13 +1315,19 @@ function busRefreshNextEtaDom() {
 }
 
 let busEtaTickerId = null;
+/** Gezet door de pagina: tekent opnieuw als de volgende bus (of 'misschien te laat') veranderd is. */
+let busRerenderIfNextChanged = null;
+function busEtaTick() {
+    if (busRerenderIfNextChanged) busRerenderIfNextChanged();
+    busRefreshNextEtaDom();
+}
 let busEtaHooksInstalled = false;
 
 function busInitEtaDomHooks() {
     if (busEtaHooksInstalled) return;
     busEtaHooksInstalled = true;
     document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) busRefreshNextEtaDom();
+        if (!document.hidden) busEtaTick();
     });
 }
 
@@ -1321,7 +1340,7 @@ function busClearEtaTicker() {
 
 function busStartEtaTicker() {
     busClearEtaTicker();
-    busEtaTickerId = setInterval(busRefreshNextEtaDom, 60000);
+    busEtaTickerId = setInterval(busEtaTick, 60000);
 }
 
 function busSortByDeparture(buses) {
@@ -1521,7 +1540,7 @@ function busRenderTimelineList(container, buses, {
             if (makeKey(buses[i]) === k) { nextIdx = i; break; }
         }
     } else if (off === 0) {
-        nextIdx = busNextDepartureIndex(buses, 10);
+        nextIdx = busNextDepartureIndex(buses, BUS_LATE_GRACE_MIN);
     }
     const nextLblPlain = busText('bus_timeline_next_badge', {
         en: 'Next bus',
@@ -1584,8 +1603,16 @@ function busRenderTimelineList(container, buses, {
                 etaTimelineHtml = `<span class="${etaCls}" aria-live="polite"${etaHiddenAttr} data-bus-departure="${busEscapeHtml(rawDep)}" data-bus-off="${off}">${busEscapeHtml(etaPlainInit)}</span>`;
             }
         }
+        // Vertrektijd net voorbij: de bus kan nog komen. Zeg dat erbij, met de bus daarna.
+        const isMaybeLate = nextPreview && isNext && busIsMaybeLateToday(rawDep, off);
+        if (isMaybeLate) {
+            const after = busFilterRemainingToday([...buses], 0)[0];
+            etaTimelineHtml = after
+                ? `<span class="bus-next-eta bus-next-eta--inline">${busEscapeHtml(busUiString('nextThen', { time: String(after.departure).trim() }))}</span>`
+                : '';
+        }
         const nextBadgePlain = nextPreview && isNext
-            ? (off === 0 ? busText('bus_next_heading', { en: 'Next', nl: 'Volgende', el: busT('bus_next_heading', 'Επόμενο') })
+            ? (isMaybeLate ? busUiString('nextMaybeLate') : off === 0 ? busText('bus_next_heading', { en: 'Next', nl: 'Volgende', el: busT('bus_next_heading', 'Επόμενο') })
                 : busText('bus_first_departure_title', { en: 'First', nl: 'Eerste', el: busT('bus_first_departure_title', 'Πρώτο') }))
             : '';
         const nextBadgeHtml = nextBadgePlain ? `<span class="bus-timeline__badge" aria-hidden="true">${busEscapeHtml(nextBadgePlain)}</span>` : '';
@@ -2253,6 +2280,17 @@ async function initBusSchedule() {
     let lastSortedAllForBands = null;
     let lastTimeBandCounts = null;
     let lastNextDepartureKey = null;
+    let lastNextState = null;
+    const nextStateOf = (sortedAll) => {
+        if (busClampDayOffset(activeDayOffset) !== 0) return null;
+        const idx = busNextDepartureIndex(sortedAll || [], BUS_LATE_GRACE_MIN);
+        return idx < 0 ? 'none' : `${idx}:${busIsMaybeLateToday(sortedAll[idx].departure, 0)}`;
+    };
+    busRerenderIfNextChanged = () => {
+        if (!lastNormalizedForRerender || !lastSortedAllForBands) return;
+        if (nextStateOf(lastSortedAllForBands) === lastNextState) return;
+        renderFromNormalized(lastNormalizedForRerender, lastSavedAtForRerender, lastDataSourceForRerender);
+    };
 
     const renderFromNormalized = (normalized, savedAtIso, dataSource) => {
         lastNormalizedForRerender = normalized;
@@ -2264,13 +2302,14 @@ async function initBusSchedule() {
         if (isCombinedBusPage) {
             const sortedAll = busSortByDeparture([...merged]);
             lastSortedAllForBands = sortedAll;
+            lastNextState = nextStateOf(sortedAll);
             lastTimeBandCounts = sortedAll.reduce((acc, b) => {
                 const k = busTimeBandForDeparture(b.departure);
                 acc[k] = (acc[k] || 0) + 1;
                 return acc;
             }, { night: 0, morning: 0, midday: 0, evening: 0 });
             lastNextDepartureKey = (() => {
-                const idx = off === 0 ? busNextDepartureIndex(sortedAll, 10) : (sortedAll.length ? 0 : -1);
+                const idx = off === 0 ? busNextDepartureIndex(sortedAll, BUS_LATE_GRACE_MIN) : (sortedAll.length ? 0 : -1);
                 const b = idx >= 0 ? sortedAll[idx] : null;
                 if (!b) return null;
                 const tid = String(b.trip_id || '').trim();
@@ -2280,7 +2319,7 @@ async function initBusSchedule() {
                 return `dep:${dep}::${dest}`;
             })();
             const upcoming = (off === 0)
-                ? busSortByDeparture(busFilterRemainingToday([...merged], 10))
+                ? busSortByDeparture(busFilterRemainingToday([...merged], BUS_LATE_GRACE_MIN))
                 : sortedAll;
             if (nextContainer) {
                 busRenderTimelineList(nextContainer, upcoming, {
@@ -2300,7 +2339,7 @@ async function initBusSchedule() {
                 // This avoids browser/timezone quirks and always yields a non-empty band when possible.
                 let autoBand = null;
                 if (bandKey === 'auto') {
-                    const idx = off === 0 ? busNextDepartureIndex(sortedAll, 10) : (sortedAll.length ? 0 : -1);
+                    const idx = off === 0 ? busNextDepartureIndex(sortedAll, BUS_LATE_GRACE_MIN) : (sortedAll.length ? 0 : -1);
                     const raw = idx >= 0 ? String(sortedAll[idx].departure || '').trim() : '';
                     autoBand = raw ? busTimeBandForDeparture(raw) : null;
                     // Vandaag geen bus meer: toon de hele dag, anders lijkt een vroege (al vertrokken) nachtbus van morgen.
@@ -2337,7 +2376,7 @@ async function initBusSchedule() {
         } else {
             const filtered = (viewMode === 'full')
                 ? merged
-                : (off === 0 ? busFilterRemainingToday(merged, 10) : merged);
+                : (off === 0 ? busFilterRemainingToday(merged, BUS_LATE_GRACE_MIN) : merged);
             busRenderList(container, busSortByDeparture(filtered), {
                 limit: viewMode === 'full' ? 500 : 8,
                 routeDir: activeDir,
