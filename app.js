@@ -780,7 +780,7 @@ function rewriteDomPixImagesToSameOrigin(root = document) {
 }
 
 // --- STAP 2: VERSIE-BEHEER (SLECHTS OP 1 PLEK AANPASSEN) ---
-const APP_VERSION = '3.2.25'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
+const APP_VERSION = '3.2.26'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
 let CURRENT_APP_VERSION = APP_VERSION; 
 
 if ('serviceWorker' in navigator) {
@@ -3114,6 +3114,12 @@ function busDepTimeRaw(row) {
         ?? row.Time_KalaNera ?? row.departure ?? row.Departure ?? row.Time ?? '';
 }
 
+/** "7:40" → "07:40"; al het andere blijft zoals het is. Overal dezelfde schrijfwijze. */
+function busPadTime(hm) {
+    const s = String(hm ?? '').trim();
+    return /^\d:\d\d(?!\d)/.test(s) ? `0${s}` : s;
+}
+
 function busRowMatchesDirLegacy(row, dir) {
     const d = String(
         busSheetField(row, ['dir', 'direction', 'route']) ?? row.dir ?? row.Direction ?? row.Route ?? '',
@@ -4211,7 +4217,7 @@ function renderMoreSheetContent(options) {
 
     const formattedCopyright = (() => {
         // Avoid double copyright symbol (some pages already include "©")
-        const withoutLeading = copyrightRaw.replace(/^\s*©+\s*/g, '').trim();
+        const withoutLeading = copyrightRaw.replace(/^\s*©+\s*/g, '').trim().replace(/^20\d\d/, String(year));
         const withoutGuideDot = withoutLeading.replace(/(Kala Nera Guide|Οδηγός Καλών Νερών)\./g, '$1');
         const escaped = escapeHtml(withoutGuideDot);
         return escaped

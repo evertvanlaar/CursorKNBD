@@ -7,7 +7,6 @@
 // Query fallback: from, dir, remaining=0|1, dayOffset=0..6 (Athens calendar).
 const N8N_WEBHOOK_URL_BUS_SCHEDULE_NEXT = 'https://n8n.vanlaar.cloud/webhook/bus-schedule-next';
 const BUS_CACHE_TTL_MS = 2 * 60 * 1000; // 2 minutes
-const BUS_NEXT_ETA_MAX_MINUTES = 90;
 const BUS_DAY_OFFSET_STORAGE_KEY = 'kalanera_bus_day_offset';
 /** Toon chauffeur-waarschuwing (lage frequentie) voor deze bestemmingen — uitbreidbaar. */
 const BUS_LOW_FREQ_DIRS = new Set(['trikeri', 'katigiorgis', 'platanias']);
@@ -40,6 +39,7 @@ const BUS_UI_STRINGS_EMBEDDED = {
     "btnDone": "Done",
     "sheetFooterPlansChange": "Plans change — double-check before you travel.",
     "nextDepartMinutes": "In ~{n} min",
+    "nextDepartHours": "In ~{h} h {n} min",
     "nextDepartSoon": "Due soon",
     "nextMaybeLate": "May be running late",
     "nextThen": "then {time}",
@@ -78,6 +78,7 @@ const BUS_UI_STRINGS_EMBEDDED = {
     "btnDone": "Έτοιμο",
     "sheetFooterPlansChange": "Τα δρομολόγια αλλάζουν — επιβεβαιώστε πριν ταξιδέψετε.",
     "nextDepartMinutes": "Σε ~{n} λ.",
+    "nextDepartHours": "Σε ~{h} ώ. {n} λ.",
     "nextDepartSoon": "Σύντομα",
     "nextMaybeLate": "Ίσως καθυστερεί",
     "nextThen": "μετά {time}",
@@ -154,6 +155,7 @@ function busUiString(key, repl = {}) {
         s = fb[key] != null ? fb[key] : key;
     }
     if (repl.n != null) s = String(s).replace(/\{n\}/g, String(repl.n));
+    if (repl.h != null) s = String(s).replace(/\{h\}/g, String(repl.h));
     if (repl.time != null) s = String(s).replace(/\{time\}/g, String(repl.time));
     if (repl.destination != null) s = String(s).replace(/\{destination\}/g, String(repl.destination));
     return s;
@@ -1027,7 +1029,7 @@ async function busAppendFirstNextDay(container, routeDir) {
         if (!box || box.querySelector('.bus-empty__next')) return;
         for (let d = 1; d <= Math.min(7, BUS_DAY_OFFSET_MAX); d += 1) {
             const items = busFilterRawRowsToResponse(bundle.rows, routeDir, d).items;
-            const first = items.map((r) => String(busDepTimeRaw(r) || '').trim()).find(Boolean);
+            const first = items.map((r) => busPadTime(busDepTimeRaw(r))).find(Boolean);
             if (!first) continue;
             let when;
             if (d === 1) {
@@ -1089,8 +1091,8 @@ function busFormatLastUpdated(isoString, dataSource) {
 function busNormalizeItem(item) {
     // Accept either "stable API contract" OR raw sheet columns.
     const j = item && item.json ? item.json : item;
-    const departure = busSheetField(j, ['time_kalanera', 'Time_KalaNera', 'departure', 'Departure', 'Time', 'Time_KalaNera_Departure'])
-        || j.Time_KalaNera || j.departure || j.Departure || j.Time || j.Time_KalaNera_Departure || '';
+    const departure = busPadTime(busSheetField(j, ['time_kalanera', 'Time_KalaNera', 'departure', 'Departure', 'Time', 'Time_KalaNera_Departure'])
+        || j.Time_KalaNera || j.departure || j.Departure || j.Time || j.Time_KalaNera_Departure || '');
     const origin = j.origin || j.Origin || 'Kala Nera';
     const destination = j.destination || j.Destination || j.Final || j.Arrival_Final || '';
     const arrival = j.arrival || j.Arrival || j.Arrival_Final || '';
@@ -1292,8 +1294,9 @@ function busIsMaybeLateToday(departureHHMM, dayOffset) {
 
 function busNextDepartEtaPlain(departureHHMM, dayOffset) {
     const mins = busMinutesUntilDepartureToday(departureHHMM, dayOffset);
-    if (mins === null || mins > BUS_NEXT_ETA_MAX_MINUTES) return '';
+    if (mins === null) return '';
     if (mins <= 10) return busUiString('nextDepartSoon');
+    if (mins >= 60) return busUiString('nextDepartHours', { h: Math.floor(mins / 60), n: mins % 60 });
     return busUiString('nextDepartMinutes', { n: mins });
 }
 

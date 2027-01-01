@@ -172,7 +172,7 @@ body.home-v2 .main-container--hub{background:transparent;padding-left:0!importan
 }
 .home-v2 .v2-hero__caption{position:absolute;left:16px;right:16px;bottom:14px;color:#fff}
 .home-v2 .v2-hero__title{margin:0;font-family:var(--v2-head);font-weight:600;font-size:25px;line-height:1.15;text-align:left;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
-.home-v2 .v2-hero__sub{margin:4px 0 0;font-size:14px;line-height:1.35;color:rgba(255,255,255,.92);text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.home-v2 .v2-hero__sub{margin:4px 0 0;text-wrap:balance;font-size:14px;line-height:1.35;color:rgba(255,255,255,.92);text-shadow:0 1px 6px rgba(0,0,0,.4)}
 .home-v2 .v2-hero__app{position:absolute;left:12px;top:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;box-sizing:border-box;border-radius:999px;background:rgba(10,20,24,.56);color:#fff;font:600 12px/1 Inter,sans-serif;text-decoration:none;white-space:nowrap}
 /* Tikvlak 44 px hoog, zonder dat de knop groter oogt (ook de webcamknop) */
 .home-v2 .v2-hero__app::after{content:'';position:absolute;inset:-6px 0}
