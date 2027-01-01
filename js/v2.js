@@ -256,5 +256,10 @@
     const wxOpen = $('weather-open');
     if (wxOpen) wxOpen.addEventListener('click', (e) => { e.preventDefault(); openWeather(); });
 
+    // Jaartal in de voettekst loopt vanzelf mee; het jaar in de HTML is alleen voor wie geen JavaScript heeft
+    document.querySelectorAll('.footer-legal').forEach((p) => {
+        p.textContent = p.textContent.replace(/©\s*20\d\d/, `© ${new Date().getFullYear()}`);
+    });
+
     window.KNv2 = { EL, beaufort, compass, nextSun, onWeather, loadWeather, openWeather };
 })();
