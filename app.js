@@ -780,7 +780,7 @@ function rewriteDomPixImagesToSameOrigin(root = document) {
 }
 
 // --- STAP 2: VERSIE-BEHEER (SLECHTS OP 1 PLEK AANPASSEN) ---
-const APP_VERSION = '3.2.24'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
+const APP_VERSION = '3.2.25'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
 let CURRENT_APP_VERSION = APP_VERSION; 
 
 if ('serviceWorker' in navigator) {
@@ -2890,6 +2890,12 @@ function ensureBottomNavOrder() {
 
 
 
+
+/**
+ * Zo lang na de vertrektijd kan een bus nog komen: de tijden bij de halte zijn berekend vanaf Volos.
+ * Homepage ("Vandaag") en buspagina gebruiken allebei deze waarde, zodat ze dezelfde bus tonen.
+ */
+const BUS_LATE_GRACE_MIN = 10;
 
 function busNowAthensParts(date = new Date()) {
     // Use Europe/Athens so "today" and time comparisons match local reality.
