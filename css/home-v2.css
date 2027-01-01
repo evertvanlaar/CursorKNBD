@@ -290,6 +290,11 @@ html[data-theme="dark"] .home-v2 .hub-filter-scroll .loc-btn.active:not(.loc-btn
 .v2-cam{width:min(900px,calc(100vw - 24px))}
 .v2-cam__frame{position:relative;margin-top:14px;border-radius:12px;overflow:hidden;background:#0b1418;aspect-ratio:16/9}
 .v2-cam__frame img{display:block;width:100%;height:100%;object-fit:cover}
+.v2-cam__frame iframe{display:block;width:100%;height:100%;border:0}
+.v2-cam__tabs{display:flex;gap:4px;margin-top:14px;padding:4px;border-radius:12px;background:var(--v2-stone)}
+.v2-cam__tab{flex:1;min-height:44px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:var(--v2-slate);font:inherit;font-weight:600;cursor:pointer}
+.v2-cam__tab[aria-pressed="true"]{background:var(--v2-surface);color:var(--v2-ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.v2-cam__tab:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .v2-cam__dot{display:inline-block;width:10px;height:10px;margin-right:10px;border-radius:50%;background:#e5484d;vertical-align:middle;position:relative;top:-2px}
 
 .home-v2 .webcam-live-badge{white-space:nowrap}

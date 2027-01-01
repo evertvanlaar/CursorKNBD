@@ -8,11 +8,15 @@
     const T = EL ? {
         tomorrow: 'αύριο', inMin: (n) => `σε ${n} λ.`, inH: (h, m) => `σε ${h} ώ. ${m} λ.`, now: 'τώρα', then: (t) => `μετά ${t}`, late: 'ίσως καθυστερεί',
         bft: 'Μποφόρ', sunset: 'δύση', sunrise: 'ανατολή', seaNA: '—', close: 'Κλείσιμο',
-        camTitle: 'Ζωντανή κάμερα', camAlt: 'Ζωντανή εικόνα από τη Μηλίνα, Πήλιο', camNote: 'Μηλίνα, Πήλιο. Η εικόνα ανανεώνεται κάθε 10 δευτερόλεπτα (meteology.gr).'
+        camTitle: 'Ζωντανή κάμερα', camAlt: 'Ζωντανή εικόνα από τη Μηλίνα, Πήλιο', camNote: 'Μηλίνα, Πήλιο. Η εικόνα ανανεώνεται κάθε 10 δευτερόλεπτα (meteology.gr).',
+        camPick: 'Επιλογή κάμερας', milina: 'Μηλίνα', vizitsa: 'Βυζίτσα', vizAlt: 'Εικόνα από τη Βυζίτσα, Πήλιο',
+        vizNote: 'Βυζίτσα, Πήλιο. Νέα εικόνα κάθε 2 λεπτά. Πατήστε την εικόνα για ζωντανό βίντεο στο SkylineWebcams.'
     } : {
         tomorrow: 'tomorrow', inMin: (n) => `in ${n} min`, inH: (h, m) => `in ${h} h ${m} min`, now: 'now', then: (t) => `then ${t}`, late: 'may be late',
         bft: 'Bft', sunset: 'sunset', sunrise: 'sunrise', seaNA: '—', close: 'Close',
-        camTitle: 'Live webcam', camAlt: 'Live view from Milina, Pelion', camNote: 'Milina, Pelion. The image refreshes every 10 seconds (meteology.gr).'
+        camTitle: 'Live webcam', camAlt: 'Live view from Milina, Pelion', camNote: 'Milina, Pelion. The image refreshes every 10 seconds (meteology.gr).',
+        camPick: 'Choose a camera', milina: 'Milina', vizitsa: 'Vizitsa', vizAlt: 'View from Vizitsa, Pelion',
+        vizNote: 'Vizitsa, Pelion. New image every 2 minutes. Tap the image for live video on SkylineWebcams.'
     };
     const $ = (id) => document.getElementById(id);
 
@@ -70,7 +74,34 @@
     // ---------------------------------------------------------------- webcam
     // Eén net venster (mobiel en desktop) in plaats van het uitklappende paneel uit app.js
     const CAM_SRC = 'https://www.meteology.gr/cam/milina/index.php';
+    // Officiële insluitcode van SkylineWebcams: ongewijzigd laten (hun voorwaarden). Het beeld ververst bij hen elke 2 minuten;
+    // live video mag alleen op hun eigen site. In een iframe, zodat de code letterlijk blijft en toch opnieuw geladen kan worden.
+    const VIZITSA_EMBED = '<a href="https://www.skylinewebcams.com/en/webcam/ellada/thessalia/magnesia/vizitsa-pelion.html" target="_blank"><img src="https://embed.skylinewebcams.com/img/2861.jpg" alt="【LIVE】 Live Cam Vizítsa - Pelion | SkylineWebcams"></a>';
+    const VIZITSA_DOC = `<!doctype html><html lang="en"><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:#0b1418;overflow:hidden}a,img{display:block;width:100%;height:100%}img{object-fit:contain}a:focus-visible{outline:3px solid #fff;outline-offset:-3px}</style>${VIZITSA_EMBED}</html>`;
     let camTimer = null;
+    function showCam(dlg, cam) {
+        const frame = dlg.querySelector('.v2-cam__frame');
+        dlg.querySelectorAll('.v2-cam__tab').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cam === cam)));
+        dlg.querySelector('.v2-cam__note').textContent = cam === 'vizitsa' ? T.vizNote : T.camNote;
+        frame.replaceChildren();
+        clearInterval(camTimer);
+        let load;
+        if (cam === 'vizitsa') {
+            load = () => {
+                const fr = document.createElement('iframe');
+                fr.title = T.vizAlt;
+                fr.srcdoc = VIZITSA_DOC;
+                frame.replaceChildren(fr);
+            };
+        } else {
+            const img = document.createElement('img');
+            img.alt = T.camAlt; img.width = 1280; img.height = 720;
+            frame.append(img);
+            load = () => { img.src = `${CAM_SRC}?t=${Date.now()}`; };
+        }
+        load();
+        camTimer = setInterval(() => { if (document.visibilityState === 'visible') load(); }, cam === 'vizitsa' ? 120000 : 10000);
+    }
     function openWebcam() {
         let dlg = $('v2-cam-dialog');
         if (!dlg) {
@@ -79,19 +110,20 @@
             dlg.className = 'v2-weather v2-cam';
             dlg.innerHTML = `<div class="v2-weather__inner">
                 <div class="v2-weather__head"><h2><span class="v2-cam__dot" aria-hidden="true"></span>${T.camTitle}</h2><button type="button" class="v2-weather__close" aria-label="${T.close}">✕</button></div>
-                <div class="v2-cam__frame"><img alt="${T.camAlt}" width="1280" height="720"></div>
-                <p class="v2-weather__note">${T.camNote}</p>
+                <div class="v2-cam__tabs" role="group" aria-label="${T.camPick}"><button type="button" class="v2-cam__tab" data-cam="milina">${T.milina}</button><button type="button" class="v2-cam__tab" data-cam="vizitsa">${T.vizitsa}</button></div>
+                <div class="v2-cam__frame"></div>
+                <p class="v2-weather__note v2-cam__note" aria-live="polite"></p>
             </div>`;
             document.body.appendChild(dlg);
-            dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+            dlg.addEventListener('click', (e) => {
+                if (e.target === dlg) return dlg.close();
+                const tab = e.target.closest('.v2-cam__tab');
+                if (tab && tab.getAttribute('aria-pressed') !== 'true') showCam(dlg, tab.dataset.cam);
+            });
             dlg.querySelector('.v2-weather__close').onclick = () => dlg.close();
             dlg.addEventListener('close', () => { clearInterval(camTimer); camTimer = null; });
         }
-        const img = dlg.querySelector('img');
-        const load = () => { img.src = `${CAM_SRC}?t=${Date.now()}`; };
-        load();
-        clearInterval(camTimer);
-        camTimer = setInterval(load, 10000);
+        showCam(dlg, 'milina');
         if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
     }
     const camWrap = $('floating-webcam');
