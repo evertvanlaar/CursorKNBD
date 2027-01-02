@@ -11,7 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { v2Nav, v2Footer, v2LangLabel, V2_THEME_SCRIPT } from './v2-chrome.mjs';
+import { v2Nav, v2Footer, v2BottomNav, v2FavLink, v2LangLabel, V2_THEME_SCRIPT } from './v2-chrome.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const CHECK = process.argv.includes('--check');
@@ -21,6 +21,8 @@ const VERSION = fs.readFileSync(path.join(ROOT, 'asset-version.txt'), 'utf8').tr
 const DARK_READY = new Set(['index', 'bus', 'wishlist', 'info', 'events', 'gallery', 'flights', 'useful-numbers', 'about', 'privacy', 't-form', 'install', 'beaches', 'beach-kala-nera']);
 /** Welk menu-item hoort bij welke pagina. */
 const CURRENT = { bus: 'bus', events: 'events', flights: 'flights', beaches: 'beaches', 'beach-kala-nera': 'beaches', info: 'guide', gallery: 'photos', 'useful-numbers': 'numbers', wishlist: 'fav' };
+/** Welk tabblad in de mobiele onderbalk oplicht. */
+const TAB = { index: 'home', bus: 'bus', events: 'events', info: 'guide', beaches: 'guide', 'beach-kala-nera': 'guide' };
 const SKIP = new Set(['offline.html']);
 
 const files = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html') && !SKIP.has(f));
@@ -53,6 +55,15 @@ for (const file of files) {
 
   // mobiele taalknop als tekst (EL / EN)
   c = c.replace(/(<a [^>]*class="lang-link-mobile"[^>]*>)[\s\S]*?<\/a>/, `$1${v2LangLabel(el)}</a>`);
+
+  // mobiel: hartje (favorieten) links van de taalknop, en de onderbalk
+  c = c.replace(/<a [^>]*class="fav-link-mobile"[\s\S]*?<\/a>\s*(?=<a [^>]*class="lang-link-mobile")/g, '');
+  c = c.replace(/([ \t]*)(<a [^>]*class="lang-link-mobile")/, `$1${v2FavLink({ el, current: CURRENT[base] || '' })}\n$1$2`);
+  const bStart = c.indexOf('<nav class="bottom-nav"');
+  if (bStart >= 0) {
+    const bEnd = c.indexOf('</nav>', bStart) + 6;
+    c = c.slice(0, bStart) + v2BottomNav({ el, current: TAB[base] || '' }) + c.slice(bEnd);
+  }
 
   // weer in de kop opent het weervenster
   if (!c.includes('id="weather-open"')) c = c.replace('<a href="https://www.meteoblue.com', '<a id="weather-open" href="https://www.meteoblue.com');

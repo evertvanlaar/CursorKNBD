@@ -72,7 +72,16 @@ html[data-theme="dark"] .v2-weather__icon .fa-cloud{color:#a9b6bb!important}
 @media (max-width:991px){
   .v2 .lang-link-mobile{display:inline-flex!important;align-items:center;justify-content:center;width:auto!important;min-width:44px;height:36px!important;padding:0 10px!important;margin:0 8px 0 auto!important;box-sizing:border-box;border-radius:var(--v2-r-ctl);border:1px solid var(--v2-line);color:var(--v2-ink)!important;font-weight:700;font-size:14px;text-decoration:none}
   .v2 .lang-link-mobile img{display:none}
+  .v2 .nav-container:has(.fav-link-mobile){grid-template-columns:minmax(0,1fr) auto auto auto!important}
+  .v2 .fav-link-mobile{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:44px;height:36px;padding:0 9px;box-sizing:border-box;border-radius:var(--v2-r-ctl);border:1px solid var(--v2-line);color:var(--v2-ink)!important;font-weight:700;font-size:14px;text-decoration:none;font-variant-numeric:tabular-nums}
+  .v2 .fav-link-mobile i{color:#c2364b;font-size:15px}
+  .v2 .fav-link-mobile[aria-current="page"]{background:var(--v2-stone)}
+  .v2 .fav-link-mobile:focus-visible{outline:2px solid var(--v2-olive);outline-offset:2px}
 }
+@media (min-width:992px){.fav-link-mobile{display:none!important}}
+/* Smalle telefoons: logo, hartje en taalknop passen, het weer niet meer (dat staat op de homepage in Vandaag) */
+@media (max-width:479px){.v2 .nav-container:has(.fav-link-mobile) > #weather-open{display:none!important}.v2 .fav-link-mobile + .lang-link-mobile{margin-right:-4px!important}}
+@media (max-width:349px){.v2 .logo--with-tag .logo-main{font-size:.9em!important}.v2 .logo--with-tag .logo-tag{font-size:1rem!important}}
 html[data-theme="dark"] .v2 .more-links a i,html[data-theme="dark"] .v2 .more-links button i,html[data-theme="dark"] .v2 .more-sheet-title i{color:var(--v2-olive)!important}
 html[data-theme="dark"] .v2 .more-link-aside,html[data-theme="dark"] .v2 .more-link-aside *{color:var(--v2-slate)!important}
 

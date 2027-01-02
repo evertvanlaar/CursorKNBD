@@ -5,7 +5,7 @@
  * Hier wijzigen; daarna `node tools/build/build-site.mjs` draaien.
  */
 
-import { v2Nav, v2Footer, v2LangLabel } from './v2-chrome.mjs';
+import { v2Nav, v2Footer, v2BottomNav, v2FavLink, v2LangLabel } from './v2-chrome.mjs';
 import { CONSENT_COMMENT, CONSENT_GA_SCRIPT } from './consent-ga.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -292,11 +292,6 @@ export function renderBusinessPages(row, { origin, appVersion, focus = null, pre
     const locEn = t(biz.Location, false);
     const catIcon = categoryFaSolid(catEn);
 
-    const tabHome = isGreek ? 'Αρχική' : 'Home';
-    const tabFav = isGreek ? 'Αγαπημένα' : 'Favorites';
-    const tabGuide = isGreek ? 'Οδηγός' : 'Guide';
-    const tabMore = isGreek ? 'Περισσότερα' : 'More';
-    const tabBus = isGreek ? 'Λεωφορείο' : 'Bus';
     const navMenuAria = isGreek ? 'Άνοιγμα μενού' : 'Open menu';
 
     const lblCategory = isGreek ? 'Κατηγορία' : 'Category';
@@ -315,7 +310,6 @@ export function renderBusinessPages(row, { origin, appVersion, focus = null, pre
     const lblShare = isGreek ? 'Κοινοποίηση' : 'Share';
     const lblSave = isGreek ? 'Προσθήκη στα αγαπημένα' : 'Save to favorites';
     const lblContact = isGreek ? 'Στοιχεία επικοινωνίας' : 'Contact details';
-    const bottomNavAria = isGreek ? 'Κύρια πλοήγηση' : 'Primary';
 
     const ix = isGreek ? 'index-el.html' : 'index.html';
     const langAltPath = isGreek ? `${slug}.html` : `${slug}-el.html`;
@@ -481,6 +475,7 @@ ${preview ? '  <meta name="robots" content="noindex, nofollow">\n' : ''}  ${CONS
 <body class="biz-detail-page v2 v2-dark">
   <header class="site-header"><nav class="main-nav"><div class="nav-container">
         <a href="../${escapeHtml(ix)}" class="logo logo--with-tag" aria-label="${isGreek ? 'Οδηγός Καλών Νερών — αρχική' : 'Kala Nera Guide — home'}"><span class="logo-main">${isGreek ? 'Καλά <span>Νερά</span>' : 'Kala <span>Nera</span>'}</span><span class="logo-tag" aria-hidden="true">Guide</span></a>
+        ${v2FavLink({ el: isGreek, prefix: '../' })}
         <a href="${escapeHtml(langAltPath)}" class="lang-link-mobile">${v2LangLabel(isGreek)}</a>
         <a id="weather-open" href="https://www.meteoblue.com/en/weather/forecast/week/kal%c3%a1-ner%c3%a1_greece_261556" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="weather-icon-container"><span id="weather-icon"></span><span id="weather-temp">--°C</span></div></a>
         <button class="menu-toggle" id="mobile-menu" type="button" aria-label="${escapeHtml(navMenuAria)}" title="${escapeHtml(navMenuAria)}"><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
@@ -500,13 +495,7 @@ ${descriptionHtml}${contactListHtml}      </div>
     </article>
   </main>
   ${v2Footer({ el: isGreek, prefix: '../' })}
-  <nav class="bottom-nav" aria-label="${escapeHtml(bottomNavAria)}"><div class="bottom-nav-inner">
-      <a href="../${escapeHtml(ix)}"><i class="fa-solid fa-house"></i><span>${escapeHtml(tabHome)}</span></a>
-      <a href="../bus${isGreek ? '-el' : ''}.html"><i class="fa-solid fa-bus"></i><span>${escapeHtml(tabBus)}</span></a>
-      <a href="../wishlist${isGreek ? '-el' : ''}.html"><i class="fa-solid fa-heart"></i><span>${escapeHtml(tabFav)}</span></a>
-      <a href="../info${isGreek ? '-el' : ''}.html"><i class="fa-solid fa-compass"></i><span>${escapeHtml(tabGuide)}</span></a>
-      <a href="#" data-more><i class="fa-solid fa-ellipsis"></i><span>${escapeHtml(tabMore)}</span></a>
-    </div></nav>
+  ${v2BottomNav({ el: isGreek, prefix: '../', indent: '  ' })}
   <script src="../app.js?v=${appVersion}"></script>
   <script src="../js/v2.js?v=${appVersion}"></script>
 </body>

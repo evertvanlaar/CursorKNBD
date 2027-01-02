@@ -780,7 +780,7 @@ function rewriteDomPixImagesToSameOrigin(root = document) {
 }
 
 // --- STAP 2: VERSIE-BEHEER (SLECHTS OP 1 PLEK AANPASSEN) ---
-const APP_VERSION = '3.2.29'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
+const APP_VERSION = '3.2.30'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
 let CURRENT_APP_VERSION = APP_VERSION; 
 
 if ('serviceWorker' in navigator) {
@@ -2764,7 +2764,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 3a. Bottom nav: vaste volgorde Home → Bus → Favorites → Guide → More
+    // 3a. Bottom nav: vaste volgorde Home → Bus → Events → Guide → More
     ensureBottomNavOrder();
 
     // 3b. Mobile "More" tab (bottom nav)
@@ -2817,9 +2817,9 @@ function ensureBottomNavOrder() {
         ? (isEl ? '../bus-el.html' : '../bus.html')
         : (isEl ? 'bus-el.html' : 'bus.html');
 
-    const favHref = isInSubdir
-        ? (isEl ? '../wishlist-el.html' : '../wishlist.html')
-        : (isEl ? 'wishlist-el.html' : 'wishlist.html');
+    const eventsHref = isInSubdir
+        ? (isEl ? '../events-el.html' : '../events.html')
+        : (isEl ? 'events-el.html' : 'events.html');
 
     const guideHref = isInSubdir
         ? (isEl ? '../info-el.html' : '../info.html')
@@ -2836,7 +2836,7 @@ function ensureBottomNavOrder() {
         getByExactHref(busHref) ||
         inner.querySelector('a[href$="bus.html"], a[href$="bus-el.html"]');
 
-    const favA = getByExactHref(favHref) || inner.querySelector('a[href$="wishlist.html"], a[href$="wishlist-el.html"]');
+    const eventsA = getByExactHref(eventsHref) || inner.querySelector('a[href$="events.html"], a[href$="events-el.html"]');
     const guideA =
         getByExactHref(guideHref) ||
         inner.querySelector('a[href$="info.html"], a[href$="info-el.html"]');
@@ -2854,7 +2854,7 @@ function ensureBottomNavOrder() {
     }
 
     // Force exact order (Guide must be included — old code targeted t-form and left Guide first in DOM)
-    const ordered = [homeA, busA, favA, guideA, moreA].filter(Boolean);
+    const ordered = [homeA, busA, eventsA, guideA, moreA].filter(Boolean);
     ordered.forEach(a => inner.appendChild(a));
 
     // Mark current tab for bus pages
@@ -4162,7 +4162,6 @@ function renderMoreSheetContent(options) {
         travelTitle: isEl ? 'Οδηγός Πηλίου' : 'Pelion guide',
         travelHub: isEl ? 'Οδηγός Πηλίου' : 'Pelion guide',
         travelFlights: isEl ? 'Πτήσεις (αεροδρόμιο Βόλου - VOL)' : 'Flights (Volos airport - VOL)',
-        travelEvents: isEl ? 'Τοπικές εκδηλώσεις' : 'Regional events',
         travelWalking: isEl ? 'Περπατήματα (αγγλικός οδηγός)' : 'Walking routes (English guide)',
         travelBeaches: isEl ? 'Παραλίες' : 'Beaches',
         travelExternal: isEl ? 'Εξωτερικός ιστότοπος' : 'External site',
@@ -4207,7 +4206,6 @@ function renderMoreSheetContent(options) {
     const privacyHref = isEl ? 'privacy-el.html' : 'privacy.html';
     const aboutHref = isEl ? 'about-el.html' : 'about.html';
     const flightsHref = isEl ? 'flights-el.html' : 'flights.html';
-    const eventsHref = isEl ? 'events-el.html' : 'events.html';
     const usefulNumbersHref = isEl ? 'useful-numbers-el.html' : 'useful-numbers.html';
     const galleryHref = isEl ? 'gallery-el.html' : 'gallery.html';
     const tFormHref = isEl ? 't-form-el.html' : 't-form.html';
@@ -4225,17 +4223,15 @@ function renderMoreSheetContent(options) {
             .replace(/\sE-Project\b/g, '<br>E-Project');
     })();
 
-    // 8: één lijst zonder dubbelingen met de onderbalk (Home, Bus, Favorieten, Gids):
-    // Ontdekken, Praktisch, app, Over ons, en onderaan Voor ondernemers
-    // Installeren staat bovenaan zolang de app er nog niet op staat; daarna is het alleen een melding, lager in de lijst.
-    const installFirst = getMoreInstallPlatform() !== 'installed';
+    // 8: één lijst zonder dubbelingen met de onderbalk (Home, Bus, Events, Gids) en het hartje in de kop:
+    // Ontdekken, Praktisch, app, weergave (js/v2.js), Over ons, en onderaan Voor ondernemers
     container.innerHTML = `
-        ${installFirst ? getMoreInstallSectionHtml() : ''}
         <section class="more-section">
             <h3>${labels.discoverTitle}</h3>
             <div class="more-links">
-                <a href="${pathPrefix}${eventsHref}">
-                    <span class="more-link-leading"><i class="fa-solid fa-calendar-days"></i><span class="more-link-label">${labels.travelEvents}</span></span>
+                <a href="${pathPrefix}${beachesHref}">
+                    <span class="more-link-leading"><i class="fa-solid fa-umbrella-beach"></i><span class="more-link-label">${labels.travelBeaches}</span></span>
+                    <small class="more-link-aside">${moreNewLabelHtml(isEl, newBeaches)}</small>
                 </a>
                 <a href="${pathPrefix}${galleryHref}" onclick="acknowledgeMoreWhatsNewForLink('gallery')">
                     <span class="more-link-leading"><i class="fa-solid fa-images"></i><span class="more-link-label">${labels.travelGallery}</span></span>
@@ -4244,10 +4240,6 @@ function renderMoreSheetContent(options) {
                 <a href="${walkingPelionHref}" target="_blank" rel="noopener noreferrer" onclick="trackExternalGuideClick('walking_pelion','more_sheet')">
                     <span class="more-link-leading"><i class="fa-solid fa-person-hiking"></i><span class="more-link-label">${labels.travelWalking}</span></span>
                     <small class="more-link-aside">${walkingAside}</small>
-                </a>
-                <a href="${pathPrefix}${beachesHref}">
-                    <span class="more-link-leading"><i class="fa-solid fa-umbrella-beach"></i><span class="more-link-label">${labels.travelBeaches}</span></span>
-                    <small class="more-link-aside">${moreNewLabelHtml(isEl, newBeaches)}</small>
                 </a>
             </div>
         </section>
@@ -4265,7 +4257,7 @@ function renderMoreSheetContent(options) {
             </div>
         </section>
 
-        ${installFirst ? '' : getMoreInstallSectionHtml()}
+        ${getMoreInstallSectionHtml()}
 
         <section class="more-section more-about">
             <h3>${labels.about}</h3>
@@ -4509,7 +4501,7 @@ function updateWishlistCount() {
 
     // Alleen echte favorieten-navlinks (niet de taalvlag: die href ook "wishlist" bevat)
     const wishlistLinks = document.querySelectorAll(
-        '#nav-list a[href*="wishlist"], .bottom-nav-inner a[href*="wishlist"]',
+        '#nav-list a[href*="wishlist"], a.fav-link-mobile',
     );
     wishlistLinks.forEach((wishlistLink) => {
         if (
@@ -4520,9 +4512,10 @@ function updateWishlistCount() {
         }
         wishlistLink.href = targetPage;
         const countSuffix = count > 0 ? ` (${count})` : '';
-        const inBottomNav = Boolean(wishlistLink.closest('.bottom-nav-inner'));
-        if (inBottomNav) {
-            wishlistLink.innerHTML = `<i class="fa-solid fa-heart"></i><span>${label}${countSuffix}</span>`;
+        if (wishlistLink.classList.contains('fav-link-mobile')) {
+            // Mobiele kop: hartje met het aantal; de naam staat in het aria-label
+            wishlistLink.setAttribute('aria-label', `${label}${countSuffix}`);
+            wishlistLink.innerHTML = `<i class="fa-solid fa-heart" aria-hidden="true"></i>${count > 0 ? `<span class="fav-link-mobile__count" aria-hidden="true">${count}</span>` : ''}`;
         } else {
             // Desktopmenu: alleen het hartje met het aantal; de naam blijft voor schermlezers en als tooltip
             wishlistLink.title = `${label}${countSuffix}`;
