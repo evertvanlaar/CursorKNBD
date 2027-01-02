@@ -43,7 +43,7 @@
         sourceNote: 'Ελέγξτε την ημερομηνία με το χωριό πριν πάτε.',
         loadErr: 'Δεν ήταν δυνατή η φόρτωση της λίστας εκδηλώσεων. Δοκιμάστε ξανά αργότερα.',
         asideAria: 'Πηγές',
-        creditLinkText: 'Around Pelion — Cultural events',
+        creditName: 'Around Pelion',
         resultsLoading: 'Φόρτωση…',
         resultsAlphaTail: 'αλφαβητικά (χωριό)',
         expandAll: 'Άνοιγμα όλων',
@@ -68,7 +68,7 @@
         sourceNote: 'Check the date with the village before you go.',
         loadErr: 'Could not load the events list. Please try again later.',
         asideAria: 'Sources',
-        creditLinkText: 'Around Pelion — Cultural events',
+        creditName: 'Around Pelion',
         resultsLoading: 'Loading…',
         resultsAlphaTail: 'A–Z by village',
         expandAll: 'Open all',
@@ -654,9 +654,8 @@
       '">' +
       '<p class="events-footnote__line">' +
       esc(S.sourceLead) +
-      ' <a href="https://www.aroundpelion.com/cultural-events" target="_blank" rel="noopener noreferrer">' +
-      esc(S.creditLinkText) +
-      '</a>' +
+      ' ' +
+      esc(S.creditName) +
       esc(S.sourceRest) +
       esc(S.sourceNote) +
       '</p>' +
