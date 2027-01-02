@@ -182,10 +182,10 @@ body.home-v2 .main-container--hub{background:transparent;padding-left:0!importan
 @media (max-width:767px){
 .home-v2 #floating-webcam{position:absolute!important;right:12px;top:12px!important;left:auto!important;bottom:auto!important;z-index:3}
 .home-v2 #floating-webcam:not(.is-open){overflow:visible}
-.home-v2 .webcam-hub-trigger{position:relative;width:32px!important;height:32px!important;min-width:0!important;min-height:0!important;padding:0!important;border:0!important;border-radius:50%!important;display:inline-flex!important;align-items:center;justify-content:center;background:rgba(10,20,24,.56)!important;color:#fff!important;box-shadow:none!important}
+.home-v2 .webcam-hub-trigger{position:relative;width:32px!important;height:32px!important;min-width:0!important;min-height:0!important;padding:0!important;border:2px solid #fff!important;border-radius:50%!important;display:inline-flex!important;align-items:center;justify-content:center;background:rgba(10,20,24,.56)!important;color:#fff!important;box-shadow:0 2px 8px rgba(0,0,0,.45)!important}
 .home-v2 .webcam-hub-trigger::after{content:'';position:absolute;inset:-6px}
 .home-v2 .webcam-hub-trigger .fa-video{font-size:13px!important}
-.home-v2 .webcam-hub-trigger .webcam-live-dot{position:absolute!important;top:1px;right:1px;width:7px;height:7px;border:0;border-radius:50%;background:#ff4d52;box-shadow:none!important}
+.home-v2 .webcam-hub-trigger .webcam-live-dot{position:absolute!important;top:-4px;right:-4px;width:11px;height:11px;box-sizing:border-box;border:2px solid #fff;border-radius:50%;background:#ff4d52;box-shadow:none!important}
 .home-v2 .webcam-hub-trigger > span:not(.webcam-live-dot){display:none}
 .home-v2 .webcam-hub-panel{top:44px!important;right:0!important;left:auto!important;bottom:auto!important}
 }
