@@ -4,7 +4,7 @@
     'use strict';
     if (!document.body.classList.contains('home-v2') || !window.KNv2) return;
 
-    const { EL, beaufort, compass, nextSun, onWeather, loadWeather, openWeather } = window.KNv2;
+    const { EL, beaufort, compass, nextSun, isNight, onWeather, loadWeather, openWeather } = window.KNv2;
     const T = EL ? {
         tomorrow: 'αύριο', inMin: (n) => `σε ${n} λ.`, inH: (h, m) => `σε ${h} ώ. ${m} λ.`, now: 'τώρα', then: (t) => `μετά ${t}`, late: 'ίσως καθυστερεί',
         bft: 'Μποφόρ', sunset: 'δύση', sunrise: 'ανατολή', seaNA: '—', close: 'Κλείσιμο',
@@ -64,6 +64,8 @@
     let lastWeather = null;
     function renderSun() {
         const s = nextSun(lastWeather);
+        // Icoon hier, zodat de zon bij zonsondergang vanzelf een maan wordt
+        $('v2-wx-icon').innerHTML = lastWeather && typeof weatherIconHtml === 'function' ? weatherIconHtml(lastWeather.code, isNight(lastWeather)) : '';
         $('v2-sunset').textContent = s ? `${T[s.kind]} ${s.time}` : '';
     }
 

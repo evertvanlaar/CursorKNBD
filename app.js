@@ -780,7 +780,7 @@ function rewriteDomPixImagesToSameOrigin(root = document) {
 }
 
 // --- STAP 2: VERSIE-BEHEER (SLECHTS OP 1 PLEK AANPASSEN) ---
-const APP_VERSION = '3.2.26'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
+const APP_VERSION = '3.2.27'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
 let CURRENT_APP_VERSION = APP_VERSION; 
 
 if ('serviceWorker' in navigator) {
@@ -4352,8 +4352,12 @@ function escapeHtml(str) {
 const WEATHER_CACHE_KEY = 'kalanera_weather_cache_v1';
 const WEATHER_CACHE_TTL_MS = 30 * 60 * 1000;
 
-function weatherIconHtml(code) {
+function weatherIconHtml(code, night = false) {
     const c = Number(code) || 0;
+    // Helder of licht bewolkt in de nacht: maan als SVG, want die zit niet in de ingekorte Font Awesome
+    if (night && c < 3) {
+        return '<svg class="wx-moon" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" style="color:#7c8fc9"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+    }
     if (c > 60) {
         return '<i class="fa-solid fa-cloud-rain" aria-hidden="true" style="color:#0ea5e9"></i>';
     }

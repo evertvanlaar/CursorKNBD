@@ -199,6 +199,12 @@ body.home-v2 .main-container--hub{background:transparent;padding-left:0!importan
 .home-v2 .v2-today__row:focus-visible{outline:2px solid var(--v2-gulf);outline-offset:2px;border-radius:6px}
 .home-v2 .v2-today__label{font-size:14px;color:var(--v2-slate)}
 .home-v2 .v2-today__value{font-size:18px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;color:var(--v2-ink);white-space:nowrap}
+/* Kop zonder weer (staat in Vandaag): taalknop uitlijnen met de inhoud */
+@media (max-width:991px){.v2.home-v2 .lang-link-mobile{margin-right:-4px!important}}
+.home-v2 .v2-today__icon{display:inline-block;margin-right:.3em;font-size:.9em;line-height:1}
+.home-v2 .v2-today__icon:empty{display:none}
+.home-v2 .v2-today__icon .wx-moon{vertical-align:-.1em}
+html[data-theme="dark"] .home-v2 .v2-today__icon .fa-cloud{color:#a9b6bb!important}
 .home-v2 .v2-today__meta{font-size:13px;font-weight:600;color:var(--v2-gulf);white-space:nowrap;text-align:right;overflow:hidden;text-overflow:ellipsis}
 .home-v2 .v2-today__row--bus .v2-today__meta::after{content:" ›"}
 
