@@ -85,6 +85,8 @@
         if (next) return { kind: next.kind, time: next.at.slice(11, 16) };
         return w.sunset ? { kind: 'sunset', time: w.sunset } : null; // oud bewaard weer zonder zonsopkomst
     }
+    // Nacht = de eerstvolgende is de zonsopkomst; rekent met de klok, dus klopt ook met bewaard weer
+    function isNight(w) { const s = nextSun(w); return !!s && s.kind === 'sunrise'; }
     function onWeather(cb) { listeners.push(cb); cb(weather); }
 
     function openWeather() {
@@ -103,7 +105,7 @@
             const time = w ? new Intl.DateTimeFormat(EL ? 'el-GR' : 'en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Athens' }).format(new Date(w.at)) : '';
             dlg.innerHTML = `<div class="v2-weather__inner">
             <div class="v2-weather__head"><h2>${T.weatherTitle}</h2><button type="button" class="v2-weather__close" aria-label="${T.close}">✕</button></div>
-            ${w ? `<div class="v2-weather__now">${typeof weatherIconHtml === 'function' ? `<span class="v2-weather__icon">${weatherIconHtml(w.code)}</span>` : ''}<span class="v2-weather__temp">${fmt(w.temp)}</span><span class="v2-weather__desc">${wmoText(w.code)}</span></div>
+            ${w ? `<div class="v2-weather__now">${typeof weatherIconHtml === 'function' ? `<span class="v2-weather__icon">${weatherIconHtml(w.code, isNight(w))}</span>` : ''}<span class="v2-weather__temp">${fmt(w.temp)}</span><span class="v2-weather__desc">${wmoText(w.code)}</span></div>
             <dl>
               <dt>${T.today}</dt><dd>${fmt(w.min)} – ${fmt(w.max)}</dd>
               <dt>${T.windLong}</dt><dd>${beaufort(w.wind)} ${T.bft} ${compass(w.dir)} (${Math.round(w.wind)} km/h)</dd>
@@ -261,5 +263,5 @@
         p.textContent = p.textContent.replace(/©\s*20\d\d/, `© ${new Date().getFullYear()}`);
     });
 
-    window.KNv2 = { EL, beaufort, compass, nextSun, onWeather, loadWeather, openWeather };
+    window.KNv2 = { EL, beaufort, compass, nextSun, isNight, onWeather, loadWeather, openWeather };
 })();
