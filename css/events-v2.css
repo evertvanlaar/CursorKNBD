@@ -138,7 +138,7 @@ body.v2.page-events{background:var(--v2-bg)!important;background-image:none!impo
 .ev-controls{margin:20px 0 0}
 .ev-seg{display:inline-flex;padding:3px;border-radius:calc(var(--v2-r-ctl) + 3px);background:var(--v2-stone);gap:2px}
 .ev-seg__btn{min-height:40px;padding:0 18px;border:0;border-radius:var(--v2-r-ctl);background:transparent;color:var(--v2-slate);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
-.ev-seg__btn[aria-selected="true"]{background:var(--v2-surface);color:var(--v2-ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.ev-seg__btn:is([aria-selected="true"],[aria-pressed="true"]){background:var(--v2-surface);color:var(--v2-ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
 .ev-seg__btn:focus-visible{outline:2px solid var(--v2-olive);outline-offset:2px}
 .ev-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:14px 0 0;padding:0 0 10px;border-bottom:1px solid var(--v2-line)}
 .ev-count{margin:0;font-size:14px;color:var(--v2-slate)}
@@ -208,7 +208,11 @@ body.v2.page-events{background:var(--v2-bg)!important;background-image:none!impo
 .events-v2 .events-period-details:not([open])>.events-period-summary .events-period-title{color:var(--v2-ink)!important;opacity:.92}
 /* Keuzeknoppen gelijk aan bus en flights: gekozen knop duidelijk lichter (ook donker), niet-gekozen rustiger. */
 .ev-seg__btn{font-weight:500}
-.ev-seg__btn[aria-selected="true"]{font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.14)}
-html[data-theme="dark"] .ev-seg__btn[aria-selected="true"]{background:#2b4048;box-shadow:none}
+.ev-seg__btn:is([aria-selected="true"],[aria-pressed="true"]){font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+html[data-theme="dark"] .ev-seg__btn:is([aria-selected="true"],[aria-pressed="true"]){background:#2b4048;box-shadow:none}
 /* De oude style.css-regel maakte de balk achter de keuzeknoppen doorzichtig: balk terug, zoals op bus en flights. */
 .events-v2 .ev-seg.events-sort-toggle{display:inline-flex!important;align-items:stretch!important;gap:2px!important;width:auto!important;max-width:100%!important;padding:3px!important;border-radius:calc(var(--v2-r-ctl) + 3px)!important;background:var(--v2-stone)!important}
+/* Gebied (heel Pilion / dichtbij Kala Nera) en sortering: op brede schermen naast elkaar, op mobiel onder elkaar */
+.ev-controls{display:flex;flex-wrap:wrap;gap:10px 14px}
+.ev-controls .ev-meta{flex:1 1 100%;margin-top:4px}
+@media (max-width:480px){.events-v2 .ev-seg.ev-area,.events-v2 .ev-seg.events-sort-toggle{display:flex!important;width:100%!important}.ev-controls .ev-seg__btn{flex:1 1 0;padding:0 8px}.ev-controls .ev-area .ev-seg__btn{flex:1 1 auto;white-space:nowrap}}

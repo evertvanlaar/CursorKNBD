@@ -7,6 +7,7 @@
   if (!root) return;
 
   var LS_SORT = 'kalanera_events_sort';
+  var LS_AREA = 'kalanera_events_area';
   var cachedRows = null;
   var railCleanup = null;
   var periodOpenMode = 'auto';
@@ -19,6 +20,8 @@
     July: 7,
     August: 8,
     September: 9,
+    October: 10,
+    November: 11,
   };
 
   var isEl = document.documentElement.getAttribute('lang') === 'el';
@@ -35,10 +38,11 @@
         desktopPeriodsAria: 'Πίνακας ανά περίοδο — ανοίξτε μια ενότητα για τον πίνακα',
         desktopAlphaAria: 'Πίνακας αλφαβητικά',
         alphaRailAria: 'Γρήγορη μετάβαση ανά γράμμα',
-        sourceLead: 'Πηγή:',
+        sourceLead: 'Πηγές:',
+        sourceRest: ', Δήμος Νοτίου Πηλίου, Δήμος Ζαγοράς-Μουρεσίου, Περιφέρεια Θεσσαλίας και τοπικός Τύπος. ',
         sourceNote: 'Ελέγξτε την ημερομηνία με το χωριό πριν πάτε.',
         loadErr: 'Δεν ήταν δυνατή η φόρτωση της λίστας εκδηλώσεων. Δοκιμάστε ξανά αργότερα.',
-        asideAria: 'Πηγή',
+        asideAria: 'Πηγές',
         creditLinkText: 'Around Pelion — Cultural events',
         resultsLoading: 'Φόρτωση…',
         resultsAlphaTail: 'αλφαβητικά (χωριό)',
@@ -59,10 +63,11 @@
         desktopPeriodsAria: 'Table by period — open a section to see rows',
         desktopAlphaAria: 'Table A–Z by village',
         alphaRailAria: 'Jump by letter',
-        sourceLead: 'Source:',
+        sourceLead: 'Sources:',
+        sourceRest: ', the municipalities of South Pelion and Zagora–Mouresi, the Region of Thessaly and local news. ',
         sourceNote: 'Check the date with the village before you go.',
         loadErr: 'Could not load the events list. Please try again later.',
-        asideAria: 'Source',
+        asideAria: 'Sources',
         creditLinkText: 'Around Pelion — Cultural events',
         resultsLoading: 'Loading…',
         resultsAlphaTail: 'A–Z by village',
@@ -196,6 +201,38 @@
     updateSortToggleUi();
   }
 
+  /** Gebied: alle dorpen of alleen die met "near": true in de data. Blijft onthouden op dit toestel. */
+  function getArea() {
+    try {
+      return localStorage.getItem(LS_AREA) === 'near' ? 'near' : 'all';
+    } catch (e) {
+      return 'all';
+    }
+  }
+
+  function updateAreaUi() {
+    var near = getArea() === 'near';
+    var a = document.getElementById('events-area-all');
+    var n = document.getElementById('events-area-near');
+    if (a) a.setAttribute('aria-pressed', near ? 'false' : 'true');
+    if (n) n.setAttribute('aria-pressed', near ? 'true' : 'false');
+  }
+
+  function wireArea() {
+    ['all', 'near'].forEach(function (area) {
+      var b = document.getElementById('events-area-' + area);
+      if (!b) return;
+      b.addEventListener('click', function () {
+        try {
+          localStorage.setItem(LS_AREA, area);
+        } catch (e) {}
+        updateAreaUi();
+        if (cachedRows) render(cachedRows);
+      });
+    });
+    updateAreaUi();
+  }
+
   function syncEventsBulkActions(mode) {
     var bar = document.getElementById('events-bulk-actions');
     if (!bar) return;
@@ -219,7 +256,7 @@
     });
   }
 
-  /** Maand van vandaag als die evenementen heeft ("This month"), anders de eerstvolgende maand ("Coming up"); na september weer maart. */
+  /** Maand van vandaag als die evenementen heeft ("This month"), anders de eerstvolgende maand ("Coming up"); na november weer april. */
   function getCurrentPeriod(groups) {
     if (!groups.length) return { key: null, now: false };
     var month = new Date().getMonth() + 1;
@@ -591,8 +628,10 @@
     return { listHtml: listHtml };
   }
 
-  function render(rows) {
+  function render(allRows) {
     teardownEventsAlphaRail();
+
+    var rows = getArea() === 'near' ? allRows.filter(function (r) { return r.near === true; }) : allRows;
 
     var mode = getSortMode();
     var mainEl = document.querySelector('main.events-page');
@@ -617,7 +656,8 @@
       esc(S.sourceLead) +
       ' <a href="https://www.aroundpelion.com/cultural-events" target="_blank" rel="noopener noreferrer">' +
       esc(S.creditLinkText) +
-      '</a>. ' +
+      '</a>' +
+      esc(S.sourceRest) +
       esc(S.sourceNote) +
       '</p>' +
       '</footer>';
@@ -655,6 +695,7 @@
 
   function init() {
     wireSortToggle();
+    wireArea();
     wireBulkActions();
     var line = document.getElementById('events-results-line');
     if (line) line.textContent = S.resultsLoading;
