@@ -7,7 +7,7 @@
 const TXT = {
   en: {
     bus: 'Bus', events: 'Events', flights: 'Flights', guide: 'Pelion guide', photos: 'Photos', fav: 'Favorites',
-    numbers: 'Useful numbers', biz: 'List your business', about: 'About', privacy: 'Privacy', contact: 'Contact',
+    beaches: 'Beaches', numbers: 'Useful numbers', numbersNav: 'Useful numbers', biz: 'List your business', about: 'About', privacy: 'Privacy', contact: 'Contact',
     install: 'Install App', navLabel: 'Main menu', brand: 'Kala Nera Guide',
     lead: 'Where to eat, stay and shop in Kala Nera and the wider Pelion area, with the local bus times and events.',
     discover: 'Discover', practical: 'Practical', owners: 'For businesses',
@@ -24,7 +24,7 @@ const TXT = {
   },
   el: {
     bus: 'Λεωφορείο', events: 'Εκδηλώσεις', flights: 'Πτήσεις', guide: 'Οδηγός Πηλίου', photos: 'Φωτογραφίες', fav: 'Αγαπημένα',
-    numbers: 'Χρήσιμα τηλέφωνα', biz: 'Προσθήκη επιχείρησης', about: 'Σχετικά', privacy: 'Απόρρητο', contact: 'Επικοινωνία',
+    beaches: 'Παραλίες', numbers: 'Χρήσιμα τηλέφωνα', numbersNav: 'Τηλέφωνα', biz: 'Προσθήκη επιχείρησης', about: 'Σχετικά', privacy: 'Απόρρητο', contact: 'Επικοινωνία',
     install: 'Εγκατάσταση Εφαρμογής', navLabel: 'Κύριο μενού', brand: 'Οδηγός Καλών Νερών',
     lead: 'Πού θα φάτε, θα μείνετε και θα ψωνίσετε στα Καλά Νερά και στο Πήλιο, με τα δρομολόγια του λεωφορείου και τις εκδηλώσεις.',
     discover: 'Ανακαλύψτε', practical: 'Πρακτικά', owners: 'Για επιχειρήσεις',
@@ -48,7 +48,7 @@ function hrefs(el, prefix) {
   const p = (b) => prefix + page(b, el);
   return {
     home: prefix + (el ? 'index-el.html' : 'index.html'),
-    bus: p('bus'), events: p('events'), flights: p('flights'), guide: p('info'), photos: p('gallery'),
+    bus: p('bus'), events: p('events'), flights: p('flights'), beaches: p('beaches'), guide: p('info'), photos: p('gallery'),
     fav: p('wishlist'), numbers: p('useful-numbers'), biz: p('t-form'), about: p('about'), privacy: p('privacy'),
     install: p('install'),
   };
@@ -61,21 +61,23 @@ export function v2LangLabel(el) {
 
 /**
  * Desktopmenu (vervangt <ul class="nav-links" id="nav-list">…</ul>).
- * current: bus | events | flights | guide | photos | fav | '' (actieve pagina krijgt aria-current)
+ * current: bus | events | flights | beaches | guide | photos | numbers | fav | '' (actieve pagina krijgt aria-current)
  */
 export function v2Nav({ el = false, prefix = '', current = '', langAltHref, indent = '            ' }) {
   const t = TXT[el ? 'el' : 'en'];
   const h = hrefs(el, prefix);
   const cur = (k) => (current === k ? ' aria-current="page"' : '');
-  const li = (k, cls = '') => `<li${cls ? ` class="${cls}"` : ''}><a href="${h[k]}"${cur(k)}>${t[k]}</a></li>`;
+  const li = (k, cls = '', label = t[k]) => `<li${cls ? ` class="${cls}"` : ''}><a href="${h[k]}"${cur(k)}>${label}</a></li>`;
   return [
     `<ul class="nav-links v2-nav" id="nav-list" aria-label="${t.navLabel}">`,
     `    ${li('bus')}`,
     `    ${li('events')}`,
     `    ${li('flights')}`,
+    `    ${li('beaches')}`,
     `    ${li('guide')}`,
     `    ${li('photos', 'v2-nav__photos')}`,
-    `    <li class="v2-nav__fav"><a href="${h.fav}"${cur('fav')}><i class="fa-solid fa-heart menu-heart" aria-hidden="true"></i> ${t.fav}</a></li>`,
+    `    ${li('numbers', 'v2-nav__numbers', t.numbersNav)}`,
+    `    <li class="v2-nav__fav"><a href="${h.fav}"${cur('fav')} title="${t.fav}"><i class="fa-solid fa-heart menu-heart" aria-hidden="true"></i><span class="v2-sr">${t.fav}</span></a></li>`,
     `    <li id="menu-install-item" class="mobile-only-item"><a href="#" onclick="triggerManualInstall(event)"><i class="fa fa-download" style="color: var(--install-color) !important;" aria-hidden="true"></i> ${t.install}</a></li>`,
     `    <li class="v2-nav__lang"><a href="${langAltHref}" class="lang-link">${t.langOther}</a></li>`,
     `</ul>`,

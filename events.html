@@ -15,9 +15,9 @@
     <link rel="manifest" href="/manifest.json">
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <script>try{var p=localStorage.getItem('kalanera_theme')||'auto';document.documentElement.setAttribute('data-theme',p==='dark'||(p==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light')}catch(e){}</script>
-    <link id="main-stylesheet" rel="stylesheet" href="style.css?v=3.2.28">
-    <link rel="stylesheet" href="css/v2.css?v=3.2.28">
-    <link rel="stylesheet" href="css/events-v2.css?v=3.2.28">
+    <link id="main-stylesheet" rel="stylesheet" href="style.css?v=3.2.29">
+    <link rel="stylesheet" href="css/v2.css?v=3.2.29">
+    <link rel="stylesheet" href="css/events-v2.css?v=3.2.29">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
@@ -49,9 +49,11 @@
                 <li><a href="bus.html">Bus</a></li>
                 <li><a href="events.html" aria-current="page">Events</a></li>
                 <li><a href="flights.html">Flights</a></li>
+                <li><a href="beaches.html">Beaches</a></li>
                 <li><a href="info.html">Pelion guide</a></li>
                 <li class="v2-nav__photos"><a href="gallery.html">Photos</a></li>
-                <li class="v2-nav__fav"><a href="wishlist.html"><i class="fa-solid fa-heart menu-heart" aria-hidden="true"></i> Favorites</a></li>
+                <li class="v2-nav__numbers"><a href="useful-numbers.html">Useful numbers</a></li>
+                <li class="v2-nav__fav"><a href="wishlist.html" title="Favorites"><i class="fa-solid fa-heart menu-heart" aria-hidden="true"></i><span class="v2-sr">Favorites</span></a></li>
                 <li id="menu-install-item" class="mobile-only-item"><a href="#" onclick="triggerManualInstall(event)"><i class="fa fa-download" style="color: var(--install-color) !important;" aria-hidden="true"></i> Install App</a></li>
                 <li class="v2-nav__lang"><a href="events-el.html" class="lang-link"><span lang="el" aria-label="Ελληνικά">EL</span></a></li>
             </ul>
@@ -139,9 +141,9 @@
     <i class="fa-solid fa-map-location-dot"></i>
 </a>
 
-<script src="app.js?v=3.2.28"></script>
-<script src="js/v2.js?v=3.2.28"></script>
-<script src="events-page.js?v=3.2.28" defer></script>
+<script src="app.js?v=3.2.29"></script>
+<script src="js/v2.js?v=3.2.29"></script>
+<script src="events-page.js?v=3.2.29" defer></script>
 <nav class="bottom-nav" aria-label="Primary">
     <div class="bottom-nav-inner">
         <a href="index.html"><i class="fa-solid fa-house"></i><span>Home</span></a>

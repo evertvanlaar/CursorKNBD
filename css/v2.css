@@ -90,8 +90,11 @@ html[data-theme="dark"] .v2 .more-link-aside,html[data-theme="dark"] .v2 .more-l
   .v2 .v2-nav > li > a:not(.lang-link):hover::after,.v2 .v2-nav > li > a[aria-current="page"]::after{transform:scaleX(1)}
   .v2 .v2-nav > li > a:not(.lang-link):focus-visible{outline:2px solid var(--v2-olive);outline-offset:2px}
   .v2 .v2-nav .v2-nav__fav{margin-left:10px!important;padding-left:14px;border-left:1px solid var(--v2-line)}
-  .v2 .v2-nav .v2-nav__fav i{color:#c2364b!important;font-size:14px}
+  .v2 .v2-nav .v2-nav__fav i{color:#c2364b!important;font-size:16px;margin-right:0!important}
   .v2 .v2-nav .v2-nav__lang{margin-left:8px!important}
+  /* Grieks heeft langere woorden: minder ruimte tussen de onderdelen */
+  html[lang="el"] .v2 .v2-nav > li > a:not(.lang-link){padding:10px 8px!important}
+  html[lang="el"] .v2 .v2-nav > li > a:not(.lang-link)::after{left:8px;right:8px}
 }
 @media (prefers-reduced-motion:reduce){.v2 .v2-nav > li > a::after{transition:none}}
 
@@ -133,6 +136,15 @@ html[data-theme="dark"] .v2 .v2-footer .v2-footer__ask{color:var(--v2-olive)!imp
   .v2 .v2-nav > li > a:not(.lang-link)::after{left:8px;right:8px}
   .v2 .v2-nav .v2-nav__fav{margin-left:4px!important;padding-left:8px}
   .v2 .v2-nav .v2-nav__photos{display:none!important}
+}
+/* Te weinig ruimte: eerst Foto's weg, dan Nuttige nummers. Stranden blijft altijd staan. Grieks heeft langere woorden. */
+@media (min-width:992px) and (max-width:1359px){html[lang="el"] .v2 .v2-nav .v2-nav__photos{display:none!important}}
+@media (min-width:992px) and (max-width:1169px){html[lang="el"] .v2 .v2-nav .v2-nav__numbers{display:none!important}}
+@media (min-width:992px) and (max-width:1069px){
+  .v2 .v2-nav .v2-nav__numbers{display:none!important}
+  html[lang="el"] .v2 .v2-nav{gap:2px!important}
+  html[lang="el"] .v2 .v2-nav > li > a:not(.lang-link){padding:10px 6px!important;font-size:13px!important}
+  html[lang="el"] .v2 .v2-nav > li > a:not(.lang-link)::after{left:6px;right:6px}
 }
 @media (min-width:992px){.v2 .weather-icon-container{white-space:nowrap;flex-wrap:nowrap!important;flex-direction:row!important}}
 
