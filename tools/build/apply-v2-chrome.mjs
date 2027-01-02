@@ -20,7 +20,7 @@ const VERSION = fs.readFileSync(path.join(ROOT, 'asset-version.txt'), 'utf8').tr
 /** Pagina's die al helemaal (ook inhoud) op licht én donker zijn ingericht. */
 const DARK_READY = new Set(['index', 'bus', 'wishlist', 'info', 'events', 'gallery', 'flights', 'useful-numbers', 'about', 'privacy', 't-form', 'install', 'beaches', 'beach-kala-nera']);
 /** Welk menu-item hoort bij welke pagina. */
-const CURRENT = { bus: 'bus', events: 'events', flights: 'flights', info: 'guide', gallery: 'photos', wishlist: 'fav' };
+const CURRENT = { bus: 'bus', events: 'events', flights: 'flights', beaches: 'beaches', 'beach-kala-nera': 'beaches', info: 'guide', gallery: 'photos', 'useful-numbers': 'numbers', wishlist: 'fav' };
 const SKIP = new Set(['offline.html']);
 
 const files = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html') && !SKIP.has(f));

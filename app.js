@@ -780,7 +780,7 @@ function rewriteDomPixImagesToSameOrigin(root = document) {
 }
 
 // --- STAP 2: VERSIE-BEHEER (SLECHTS OP 1 PLEK AANPASSEN) ---
-const APP_VERSION = '3.2.28'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
+const APP_VERSION = '3.2.29'; // <--- Pas VOORTAAN alleen nog maar dit getal aan!
 let CURRENT_APP_VERSION = APP_VERSION; 
 
 if ('serviceWorker' in navigator) {
@@ -4524,7 +4524,9 @@ function updateWishlistCount() {
         if (inBottomNav) {
             wishlistLink.innerHTML = `<i class="fa-solid fa-heart"></i><span>${label}${countSuffix}</span>`;
         } else {
-            wishlistLink.innerHTML = `<i class="fa-solid fa-heart menu-heart"></i> ${label}${countSuffix}`;
+            // Desktopmenu: alleen het hartje met het aantal; de naam blijft voor schermlezers en als tooltip
+            wishlistLink.title = `${label}${countSuffix}`;
+            wishlistLink.innerHTML = `<i class="fa-solid fa-heart menu-heart" aria-hidden="true"></i>${count > 0 ? `<span class="v2-nav__count" aria-hidden="true">${count}</span>` : ''}<span class="v2-sr">${label}${countSuffix}</span>`;
         }
     });
 }
