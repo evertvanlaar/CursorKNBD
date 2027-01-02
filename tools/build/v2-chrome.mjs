@@ -20,6 +20,7 @@ const TXT = {
     legal: '© 2027 Kala Nera Guide. E-Project all rights reserved',
     creditBy: 'Developed by', creditAsk: 'interested in a digital solution for your business too?',
     creditUrl: 'https://kanteklik.gr/?lang=en',
+    tabsLabel: 'Primary', tabHome: 'Home', tabGuide: 'Guide', tabMore: 'More',
     langOther: '<span lang="el" aria-label="Ελληνικά">EL</span>',
   },
   el: {
@@ -37,6 +38,7 @@ const TXT = {
     legal: '© 2027 Οδηγός Καλών Νερών. E-Project όλα τα δικαιώματα διατηρούνται',
     creditBy: 'Ανάπτυξη από την', creditAsk: 'θέλετε κι εσείς μια ψηφιακή λύση για την επιχείρησή σας;',
     creditUrl: 'https://kanteklik.gr/?lang=el',
+    tabsLabel: 'Κύρια πλοήγηση', tabHome: 'Αρχική', tabGuide: 'Οδηγός', tabMore: 'Περισσότερα',
     langOther: '<span lang="en" aria-label="English">EN</span>',
   },
 };
@@ -81,6 +83,33 @@ export function v2Nav({ el = false, prefix = '', current = '', langAltHref, inde
     `    <li id="menu-install-item" class="mobile-only-item"><a href="#" onclick="triggerManualInstall(event)"><i class="fa fa-download" style="color: var(--install-color) !important;" aria-hidden="true"></i> ${t.install}</a></li>`,
     `    <li class="v2-nav__lang"><a href="${langAltHref}" class="lang-link">${t.langOther}</a></li>`,
     `</ul>`,
+  ].join('\n' + indent);
+}
+
+/** Hartje in de mobiele kop, links van de taalknop (Favorieten staat niet meer in de onderbalk). app.js zet het aantal erbij. */
+export function v2FavLink({ el = false, prefix = '', current = '' }) {
+  const t = TXT[el ? 'el' : 'en'];
+  return `<a href="${hrefs(el, prefix).fav}" class="fav-link-mobile"${current === 'fav' ? ' aria-current="page"' : ''} aria-label="${t.fav}"><i class="fa-solid fa-heart" aria-hidden="true"></i></a>`;
+}
+
+/**
+ * Onderbalk op mobiel: Home, Bus, Events, Gids, More.
+ * current: home | bus | events | guide | ''
+ */
+export function v2BottomNav({ el = false, prefix = '', current = '', indent = '' }) {
+  const t = TXT[el ? 'el' : 'en'];
+  const h = hrefs(el, prefix);
+  const tab = (k, icon, label) => `        <a href="${h[k]}"${current === k ? ' aria-current="page"' : ''}><i class="fa-solid ${icon}"></i><span>${label}</span></a>`;
+  return [
+    `<nav class="bottom-nav" aria-label="${t.tabsLabel}">`,
+    `    <div class="bottom-nav-inner">`,
+    tab('home', 'fa-house', t.tabHome),
+    tab('bus', 'fa-bus', t.bus),
+    tab('events', 'fa-calendar-days', t.events),
+    tab('guide', 'fa-compass', t.tabGuide),
+    `        <a href="#" data-more><i class="fa-solid fa-ellipsis"></i><span>${t.tabMore}</span></a>`,
+    `    </div>`,
+    `</nav>`,
   ].join('\n' + indent);
 }
 

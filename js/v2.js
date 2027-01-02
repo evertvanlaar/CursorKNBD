@@ -162,10 +162,10 @@
         return sec;
     }
     if (darkReady) {
-        // In het More-menu: bovenaan de keuze licht/donker (het menu wordt bij elke opening opnieuw opgebouwd)
+        // In het More-menu: de keuze licht/donker, onder de app en boven Over ons (het menu wordt bij elke opening opnieuw opgebouwd)
         new MutationObserver(() => {
             const c = $('more-sheet-content');
-            if (c && c.childElementCount && !c.querySelector('.v2-theme')) c.prepend(themeSection());
+            if (c && c.childElementCount && !c.querySelector('.v2-theme')) c.insertBefore(themeSection(), c.querySelector('.more-about'));
         }).observe(document.body, { childList: true, subtree: true });
         // Desktop: zon/maan-knop in de kop, naast de taalknop
         const navList = $('nav-list');
